@@ -478,5 +478,360 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "f_trend=50は件数が激減し学習期間が赤字(PF0.59)で悪化。MAクロスへのトレンド絞り込みは100/50とも不採用。次はボリンジャー逆張りなど平均回帰系で絞り込みを試す。"
+ },
+ {
+  "id": 5,
+  "time": 1796315101,
+  "title": "ボリンジャー逆張りにトレンド100絞り",
+  "hypothesis": "平均回帰系でトレンド逆行の負けが多い。ボリンジャーにf_trend=100を足すと改善するか",
+  "base": {
+   "strat": "bollinger",
+   "params": {},
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger",
+   "params": {
+    "f_trend": 100
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "bollinger（／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "bollinger（f_trend=100／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 0,
+     "net": 0,
+     "win_rate": 0,
+     "pf": 0,
+     "avg_win": 0,
+     "avg_loss": 0,
+     "expectancy": 0,
+     "ret_pct_per_pair": 0.0
+    },
+    "test": {
+     "n": 0,
+     "net": 0,
+     "win_rate": 0,
+     "pf": 0,
+     "avg_win": 0,
+     "avg_loss": 0,
+     "expectancy": 0,
+     "ret_pct_per_pair": 0.0
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 0,
+     "net": 0,
+     "win_rate": 0,
+     "pf": 0,
+     "avg_win": 0,
+     "avg_loss": 0,
+     "expectancy": 0,
+     "ret_pct_per_pair": 0.0
+    },
+    "test": {
+     "n": 0,
+     "net": 0,
+     "win_rate": 0,
+     "pf": 0,
+     "avg_win": 0,
+     "avg_loss": 0,
+     "expectancy": 0,
+     "ret_pct_per_pair": 0.0
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 0,
+    "variant": 0
+   },
+   "EURJPY": {
+    "base": 0,
+    "variant": 0
+   },
+   "GBPJPY": {
+    "base": 0,
+    "variant": 0
+   },
+   "AUDJPY": {
+    "base": 0,
+    "variant": 0
+   },
+   "EURUSD": {
+    "base": 0,
+    "variant": 0
+   },
+   "GBPUSD": {
+    "base": 0,
+    "variant": 0
+   },
+   "AUDUSD": {
+    "base": 0,
+    "variant": 0
+   }
+  },
+  "verdict": "判定保留",
+  "verdict_reason": "改良版の検証期間の取引が10件未満で、判断材料が足りない",
+  "adopted": false,
+  "lesson": ""
+ },
+ {
+  "id": 6,
+  "time": 1796315106,
+  "title": "ボリンジャー逆張りに高ボラ限定",
+  "hypothesis": "実トレードで低ボラが負け(PF0.78)・高ボラが勝ち(PF1.9)。ボリンジャー逆張りで高ボラ限定にすると改善するか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 290,
+     "net": -27028,
+     "win_rate": 41.4,
+     "pf": 0.91,
+     "avg_win": 2379,
+     "avg_loss": -1838,
+     "expectancy": -93,
+     "ret_pct_per_pair": -1.93
+    },
+    "test": {
+     "n": 124,
+     "net": 51579,
+     "win_rate": 55.6,
+     "pf": 1.49,
+     "avg_win": 2259,
+     "avg_loss": -1897,
+     "expectancy": 416,
+     "ret_pct_per_pair": 3.68
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 132,
+     "net": -7903,
+     "win_rate": 41.7,
+     "pf": 0.94,
+     "avg_win": 2418,
+     "avg_loss": -1829,
+     "expectancy": -60,
+     "ret_pct_per_pair": -0.56
+    },
+    "test": {
+     "n": 67,
+     "net": 67998,
+     "win_rate": 68.7,
+     "pf": 2.73,
+     "avg_win": 2334,
+     "avg_loss": -1875,
+     "expectancy": 1015,
+     "ret_pct_per_pair": 4.86
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 3665,
+    "variant": 10257
+   },
+   "EURJPY": {
+    "base": 15147,
+    "variant": 16574
+   },
+   "GBPJPY": {
+    "base": 8224,
+    "variant": 7653
+   },
+   "AUDJPY": {
+    "base": 3647,
+    "variant": 3981
+   },
+   "EURUSD": {
+    "base": 19504,
+    "variant": 10058
+   },
+   "GBPUSD": {
+    "base": 779,
+    "variant": 11045
+   },
+   "AUDUSD": {
+    "base": 613,
+    "variant": 8430
+   }
+  },
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善",
+  "adopted": true,
+  "lesson": "ボリンジャー逆張りは高ボラ限定で学習・検証とも改善(検証PF1.49→2.73)。MAクロスでは悪化だったが平均回帰系では有効。gridに追加。次はf_vol=highにsl/tpや他手法(RSI逆張り)を組み合わせる。"
+ },
+ {
+  "id": 7,
+  "time": 1796315106,
+  "title": "ボリンジャー逆張りにトレンド100絞り",
+  "hypothesis": "逆張りだがトレンド逆行の負けが多い。f_trend=100で改善するか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_trend": 100
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_trend=100／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 290,
+     "net": -27028,
+     "win_rate": 41.4,
+     "pf": 0.91,
+     "avg_win": 2379,
+     "avg_loss": -1838,
+     "expectancy": -93,
+     "ret_pct_per_pair": -1.93
+    },
+    "test": {
+     "n": 124,
+     "net": 51579,
+     "win_rate": 55.6,
+     "pf": 1.49,
+     "avg_win": 2259,
+     "avg_loss": -1897,
+     "expectancy": 416,
+     "ret_pct_per_pair": 3.68
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 104,
+     "net": -7017,
+     "win_rate": 42.3,
+     "pf": 0.94,
+     "avg_win": 2353,
+     "avg_loss": -1843,
+     "expectancy": -67,
+     "ret_pct_per_pair": -0.5
+    },
+    "test": {
+     "n": 49,
+     "net": 28234,
+     "win_rate": 59.2,
+     "pf": 1.75,
+     "avg_win": 2265,
+     "avg_loss": -1873,
+     "expectancy": 576,
+     "ret_pct_per_pair": 2.02
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 3665,
+    "variant": 1305
+   },
+   "EURJPY": {
+    "base": 15147,
+    "variant": 7362
+   },
+   "GBPJPY": {
+    "base": 8224,
+    "variant": 6433
+   },
+   "AUDJPY": {
+    "base": 3647,
+    "variant": -2094
+   },
+   "EURUSD": {
+    "base": 19504,
+    "variant": 13293
+   },
+   "GBPUSD": {
+    "base": 779,
+    "variant": 6780
+   },
+   "AUDUSD": {
+    "base": 613,
+    "variant": -4845
+   }
+  },
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "トレンド100絞りは検証期間で件数半減しPFは上がるが損益が減り判定保留。次はf_trend=200や高ボラとの併用を試す。"
  }
 ]
