@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FX バックテスト ダッシュボード</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10);
+  --series-1: #257de0; --pos: #257de0; --neg: #ec4647; --mid: #efefef;
+  --up-text: #006c10; --down-text: #c42b2c; --chip: #f1f1f1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --pos: #338ced; --neg: #eb6263; --mid: #383838;
+    --up-text: #53c556; --down-text: #f07a7a; --chip: #262626;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+header { padding: 20px 24px 8px; max-width: 1200px; margin: 0 auto; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+.sub { color: var(--ink2); font-size: 13px; }
+main { max-width: 1200px; margin: 0 auto; padding: 8px 24px 40px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.card h2 { font-size: 15px; margin: 0 0 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.tile .k { color: var(--ink2); font-size: 12px; }
+.tile .v { font-size: 22px; font-weight: 600; margin-top: 2px; }
+.tile .d { font-size: 12px; color: var(--ink2); }
+.up { color: var(--up-text); } .down { color: var(--down-text); }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 12px; }
+.tabs button { border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit; }
+.tabs button[aria-selected="true"] { background: var(--ink); color: var(--surface); }
+.panel { display: none; } .panel.on { display: block; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { white-space: nowrap; color: var(--ink2); font-weight: 500; position: sticky; top: 0; background: var(--surface); }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll { max-height: 520px; overflow: auto; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: none; white-space: nowrap; }
+.chip { display: inline-block; background: var(--chip); border-radius: 6px; padding: 1px 8px; font-size: 12px; margin: 1px 2px 1px 0; }
+.mk { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.mk .card { margin: 0; }
+.mk .pair { font-weight: 600; font-size: 15px; }
+.mk .px { font-size: 20px; font-weight: 600; }
+.note { white-space: pre-wrap; }
+.empty { color: var(--ink2); padding: 12px 0; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--ink2); margin-top: 6px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+footer { color: var(--ink2); font-size: 12px; max-width: 1200px; margin: 0 auto; padding: 0 24px 32px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FX バックテスト ダッシュボード</h1>
+  <div class="sub" id="meta">読み込み中…</div>
+</header>
+<main>
+  <div class="tiles" id="tiles"></div>
+
+  <div class="card">
+    <h2>資産の推移（決済ごとの口座残高）</h2>
+    <div class="chart" id="equity"></div>
+  </div>
+
+  <div class="tabs" role="tablist" id="tabs">
+    <button role="tab" data-p="daily" aria-selected="true">日別</button>
+    <button role="tab" data-p="monthly">月別</button>
+    <button role="tab" data-p="runs">実行ごと</button>
+    <button role="tab" data-p="trades">トレード一覧</button>
+    <button role="tab" data-p="improve">振り返り・改善</button>
+    <button role="tab" data-p="strategy">手法・検証</button>
+    <button role="tab" data-p="market">相場</button>
+  </div>
+
+  <section class="panel on" id="p-daily">
+    <div class="card"><h2>日別の損益（直近30日）</h2><div class="chart" id="dailyChart"></div>
+      <div class="legend"><span><i style="background:var(--pos)"></i>利益</span><span><i style="background:var(--neg)"></i>損失</span></div></div>
+    <div class="card"><h2>日別の成績</h2><div class="scroll" id="dailyTable"></div></div>
+  </section>
+  <section class="panel" id="p-monthly">
+    <div class="card"><h2>月別の損益</h2><div class="chart" id="monthlyChart"></div>
+      <div class="legend"><span><i style="background:var(--pos)"></i>利益</span><span><i style="background:var(--neg)"></i>損失</span></div></div>
+    <div class="card"><h2>月別の成績</h2><div class="scroll" id="monthlyTable"></div></div>
+  </section>
+  <section class="panel" id="p-runs">
+    <div class="card"><h2>実行ごとの記録（4時間ごと）</h2><div class="scroll" id="runsTable"></div></div>
+  </section>
+  <section class="panel" id="p-trades">
+    <div class="card"><h2>保有中のポジション</h2><div id="openTable"></div></div>
+    <div class="card"><h2>決済済みトレード</h2><div class="scroll" id="tradesTable"></div></div>
+  </section>
+  <section class="panel" id="p-improve">
+    <div class="tiles" id="expTiles"></div>
+    <div class="card"><h2>振り返り：良かった点・悪かった点</h2><div id="findings"></div></div>
+    <div class="card"><h2>切り口別の成績</h2>
+      <div class="tabs" id="dimTabs"></div><div class="scroll" id="dimTable"></div></div>
+    <div class="card"><h2>改善の実験（仮説 → バックテストで比較 → 判定）</h2><div id="experiments"></div></div>
+  </section>
+  <section class="panel" id="p-strategy">
+    <div class="card"><h2>現在採用中の手法</h2><div id="activeList"></div></div>
+    <div class="card"><h2>手法別の通算成績</h2><div id="byStrat"></div></div>
+    <div class="card"><h2>最新の総当たり検証 上位10件</h2><div class="scroll" id="topTable"></div></div>
+    <div class="card"><h2>調査メモ（取り入れた手法・相場の見立て）</h2><div id="journal"></div></div>
+  </section>
+  <section class="panel" id="p-market">
+    <div class="mk" id="market"></div>
+  </section>
+</main>
+<footer>
+  すべて過去・直近の価格データを使ったシミュレーションで、実際の注文は行っていません。結果は将来の利益を保証するものではなく、投資の助言でもありません。
+  前提: 初期資金・レバレッジ上限は口座設定のとおり、1トレードのリスクは残高の1%、スプレッドは国内業者の標準的な水準を想定。
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const yen = (v, sign) => (sign && v > 0 ? "+" : "") + Math.round(v).toLocaleString("ja-JP") + " 円";
+const pct = (v, sign) => v == null ? "–" : (sign && v > 0 ? "+" : "") + v.toFixed(2) + "%";
+const cls = (v) => v > 0 ? "up" : v < 0 ? "down" : "";
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const jst = (t) => new Date((t + 9 * 3600) * 1000);
+const fmtT = (t) => { const d = jst(t); return `${d.getUTCFullYear()}/${String(d.getUTCMonth()+1).padStart(2,"0")}/${String(d.getUTCDate()).padStart(2,"0")} ${String(d.getUTCHours()).padStart(2,"0")}:${String(d.getUTCMinutes()).padStart(2,"0")}`; };
+const dayKey = (t) => fmtT(t).slice(0, 10);
+const monKey = (t) => fmtT(t).slice(0, 7);
+const side = (s) => s === 1 ? "買い" : "売り";
+
+async function get(name, fallback) {
+  try { const r = await fetch(`data/${name}?v=${Date.now()}`); if (!r.ok) throw 0; return await r.json(); }
+  catch { return fallback; }
+}
+
+function stats(list) {
+  const n = list.length, w = list.filter(t => t.pnl > 0);
+  const gw = w.reduce((a, t) => a + t.pnl, 0), gl = -list.filter(t => t.pnl <= 0).reduce((a, t) => a + t.pnl, 0);
+  return { n, wins: w.length, net: list.reduce((a, t) => a + t.pnl, 0), wr: n ? w.length / n * 100 : 0,
+    pf: gl > 0 ? gw / gl : (gw > 0 ? Infinity : 0) };
+}
+const pfTxt = (pf) => pf === Infinity ? "∞" : pf.toFixed(2);
+
+function table(el, cols, rows, empty) {
+  if (!rows.length) { el.innerHTML = `<div class="empty">${empty || "まだデータがありません"}</div>`; return; }
+  el.innerHTML = `<table><thead><tr>${cols.map(c => `<th class="${c.n ? "n" : ""}">${c.h}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r => `<tr>${cols.map(c => `<td class="${c.n ? "n" : ""}">${c.f(r)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+// ---- 折れ線（資産推移）: 十字線＋ツールチップ
+function lineChart(el, pts, base) {
+  if (pts.length < 2) { el.innerHTML = '<div class="empty">決済が2件以上になると表示されます</div>'; return; }
+  const W = 1000, H = 280, L = 70, R = 16, T = 12, B = 28;
+  const xs = pts.map(p => p.t), ys = pts.map(p => p.v).concat([base]);
+  let y0 = Math.min(...ys), y1 = Math.max(...ys); const pad = (y1 - y0) * 0.1 || 1000; y0 -= pad; y1 += pad;
+  const x0 = xs[0], x1 = xs[xs.length - 1] || x0 + 1;
+  const X = (t) => L + (t - x0) / (x1 - x0 || 1) * (W - L - R), Y = (v) => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
+  const ticks = 4, grid = [];
+  for (let i = 0; i <= ticks; i++) { const v = y0 + (y1 - y0) * i / ticks;
+    grid.push(`<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)" style="font-variant-numeric:tabular-nums">${Math.round(v / 1000).toLocaleString()}千</text>`); }
+  const xl = [0, 0.5, 1].map(f => { const t = x0 + (x1 - x0) * f; return `<text x="${X(t)}" y="${H - 8}" text-anchor="${f === 0 ? "start" : f === 1 ? "end" : "middle"}" font-size="11" fill="var(--ink2)">${fmtT(t).slice(5, 16)}</text>`; });
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join("");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="口座残高の推移">${grid.join("")}
+    <line x1="${L}" x2="${W - R}" y1="${Y(base)}" y2="${Y(base)}" stroke="var(--axis)" stroke-dasharray="4 4"/>
+    <text x="${L + 6}" y="${Y(base) - 5}" font-size="11" fill="var(--ink2)">初期資金</text>
+    <path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2" stroke-linejoin="round"/>
+    ${xl.join("")}
+    <line id="xh" y1="${T}" y2="${H - B}" stroke="var(--axis)" visibility="hidden"/>
+    <circle id="dot" r="5" fill="var(--series-1)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>
+    <rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/></svg><div class="tip"></div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = svg.querySelector("#xh"), dot = svg.querySelector("#dot");
+  svg.querySelector("#hit").addEventListener("mousemove", (e) => {
+    const r = svg.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width * W;
+    let best = pts[0]; for (const p of pts) if (Math.abs(X(p.t) - mx) < Math.abs(X(best.t) - mx)) best = p;
+    xh.setAttribute("x1", X(best.t)); xh.setAttribute("x2", X(best.t)); xh.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", X(best.t)); dot.setAttribute("cy", Y(best.v)); dot.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${yen(best.v)}</b><br>${fmtT(best.t)}${best.label ? "<br>" + esc(best.label) : ""}`;
+    tip.style.display = "block";
+    const px = X(best.t) / W * r.width; tip.style.left = Math.min(px + 12, r.width - tip.offsetWidth - 4) + "px"; tip.style.top = (Y(best.v) / H * r.height - 10) + "px";
+  });
+  svg.querySelector("#hit").addEventListener("mouseleave", () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
+}
+
+// ---- 棒（損益）: 0を基準に上下、4px角丸、ホバーでツールチップ
+function barChart(el, items) {
+  if (!items.length) { el.innerHTML = '<div class="empty">まだデータがありません</div>'; return; }
+  const W = 1000, H = 220, L = 70, R = 16, T = 12, B = 28;
+  const vals = items.map(i => i.v); let lo = Math.min(0, ...vals), hi = Math.max(0, ...vals);
+  if (lo === hi) { hi = 1000; lo = -1000; } const pad = (hi - lo) * 0.08; hi += pad; lo -= pad;
+  const Y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const slot = (W - L - R) / items.length, bw = Math.max(3, Math.min(36, slot - 2));
+  const grid = [];
+  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4;
+    grid.push(`<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)" style="font-variant-numeric:tabular-nums">${Math.round(v).toLocaleString()}</text>`); }
+  const bars = items.map((it, i) => {
+    const x = L + slot * i + (slot - bw) / 2, y0 = Y(0), y1 = Y(it.v), h = Math.max(1, Math.abs(y1 - y0)), top = Math.min(y0, y1);
+    const r = Math.min(4, bw / 2, h);
+    const path = it.v >= 0
+      ? `M${x},${y0} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${y0} Z`
+      : `M${x},${y0} V${top + h - r} Q${x},${top + h} ${x + r},${top + h} H${x + bw - r} Q${x + bw},${top + h} ${x + bw},${top + h - r} V${y0} Z`;
+    return `<path d="${path}" fill="${it.v >= 0 ? "var(--pos)" : "var(--neg)"}"/><rect x="${L + slot * i}" y="${T}" width="${slot}" height="${H - T - B}" fill="transparent" data-i="${i}"/>`;
+  });
+  const step = Math.ceil(items.length / 8);
+  const labels = items.map((it, i) => i % step ? "" : `<text x="${L + slot * i + slot / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${esc(it.short)}</text>`);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="損益の棒グラフ">${grid.join("")}<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--axis)"/>${bars.join("")}${labels.join("")}</svg><div class="tip"></div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip");
+  svg.querySelectorAll("rect[data-i]").forEach(rc => {
+    rc.addEventListener("mousemove", (e) => { const it = items[+rc.dataset.i], r = svg.getBoundingClientRect();
+      tip.innerHTML = `<b>${esc(it.label)}</b><br>損益 ${yen(it.v, true)}<br>${it.n} 件・勝率 ${it.wr.toFixed(0)}%`; tip.style.display = "block";
+      tip.style.left = Math.min(e.clientX - r.left + 12, r.width - tip.offsetWidth - 4) + "px"; tip.style.top = (e.clientY - r.top - 40) + "px"; });
+    rc.addEventListener("mouseleave", () => tip.style.display = "none");
+  });
+}
+
+function spark(vals) {
+  const W = 240, H = 48, lo = Math.min(...vals), hi = Math.max(...vals);
+  const d = vals.map((v, i) => `${i ? "L" : "M"}${(i / (vals.length - 1) * W).toFixed(1)},${(H - 2 - (v - lo) / (hi - lo || 1) * (H - 4)).toFixed(1)}`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:48px" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--series-1)" stroke-width="2"/></svg>`;
+}
+
+function groupBy(trades, keyFn) {
+  const m = new Map(); for (const t of trades) { const k = keyFn(t.exit_t); if (!m.has(k)) m.set(k, []); m.get(k).push(t); } return m;
+}
+
+async function main() {
+  const [S, trades, runs, market, journal, A, exps] = await Promise.all([
+    get("summary.json", null), get("trades.json", []), get("runs.json", []), get("market.json", null), get("journal.json", []),
+    get("analysis.json", null), get("experiments.json", [])]);
+  if (!S) { $("meta").textContent = "まだ1回も実行されていません。最初の実行後に表示されます。"; return; }
+  const init = S.initial_balance;
+  $("meta").innerHTML = `最終更新 ${fmtT(S.updated)}（日本時間）・実行 ${S.run_count} 回・開始 ${fmtT(S.started).slice(0, 10)}・初期資金 ${yen(init)}・レバレッジ上限 ${S.leverage} 倍`;
+
+  const tot = stats(trades), net = S.balance - init;
+  const today = trades.filter(t => dayKey(t.exit_t) === dayKey(S.updated)), td = stats(today);
+  const month = trades.filter(t => monKey(t.exit_t) === monKey(S.updated)), md = stats(month);
+  const lastRun = runs[runs.length - 1];
+  const tiles = [
+    ["口座残高", yen(S.balance), `含み損益 <span class="${cls(S.unrealized)}">${yen(S.unrealized, true)}</span>`],
+    ["通算損益", `<span class="${cls(net)}">${yen(net, true)}</span>`, `<span class="${cls(net)}">${pct(net / init * 100, true)}</span>（初期資金比）`],
+    ["今日の損益", `<span class="${cls(td.net)}">${yen(td.net, true)}</span>`, `${td.n} 件決済`],
+    ["今月の損益", `<span class="${cls(md.net)}">${yen(md.net, true)}</span>`, `${md.n} 件決済`],
+    ["前回の実行", lastRun ? `<span class="${cls(lastRun.pnl)}">${yen(lastRun.pnl, true)}</span>` : "–", lastRun ? `#${lastRun.run_id}・${lastRun.trades} 件決済` : ""],
+    ["勝率（通算）", tot.n ? tot.wr.toFixed(1) + "%" : "–", `${tot.wins} 勝 ${tot.n - tot.wins} 敗`],
+    ["プロフィットファクター", tot.n ? pfTxt(tot.pf) : "–", "総利益 ÷ 総損失"],
+    ["最大ドローダウン", pct(S.total.max_dd_pct), "残高の最大下落率"],
+  ];
+  $("tiles").innerHTML = tiles.map(([k, v, d]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+
+  const eq = [{ t: S.started, v: init, label: "開始" }].concat(trades.map(t => ({ t: t.exit_t, v: t.balance_after, label: `#${t.id} ${t.pair} ${side(t.side)} ${yen(t.pnl, true)}` })));
+  lineChart($("equity"), eq, init);
+
+  // 日別
+  const days = [...groupBy(trades, dayKey)].map(([k, l]) => ({ k, ...stats(l), bal: l[l.length - 1].balance_after }));
+  barChart($("dailyChart"), days.slice(-30).map(d => ({ label: d.k, short: d.k.slice(5), v: d.net, n: d.n, wr: d.wr })));
+  table($("dailyTable"), [
+    { h: "日付", f: r => r.k }, { h: "決済", n: 1, f: r => r.n }, { h: "勝ち", n: 1, f: r => r.wins },
+    { h: "勝率", n: 1, f: r => r.wr.toFixed(0) + "%" }, { h: "PF", n: 1, f: r => pfTxt(r.pf) },
+    { h: "損益", n: 1, f: r => `<span class="${cls(r.net)}">${yen(r.net, true)}</span>` },
+    { h: "日末残高", n: 1, f: r => yen(r.bal) }], days.slice().reverse());
+
+  // 月別
+  const mons = [...groupBy(trades, monKey)].map(([k, l]) => ({ k, ...stats(l), bal: l[l.length - 1].balance_after }));
+  let prev = init; mons.forEach(m => { m.ret = (m.bal - prev) / prev * 100; prev = m.bal; });
+  barChart($("monthlyChart"), mons.map(m => ({ label: m.k, short: m.k, v: m.net, n: m.n, wr: m.wr })));
+  table($("monthlyTable"), [
+    { h: "月", f: r => r.k }, { h: "決済", n: 1, f: r => r.n }, { h: "勝率", n: 1, f: r => r.wr.toFixed(0) + "%" },
+    { h: "PF", n: 1, f: r => pfTxt(r.pf) }, { h: "損益", n: 1, f: r => `<span class="${cls(r.net)}">${yen(r.net, true)}</span>` },
+    { h: "月間リターン", n: 1, f: r => `<span class="${cls(r.ret)}">${pct(r.ret, true)}</span>` },
+    { h: "月末残高", n: 1, f: r => yen(r.bal) }], mons.slice().reverse());
+
+  // 実行ごと
+  table($("runsTable"), [
+    { h: "#", n: 1, f: r => r.run_id }, { h: "時刻", f: r => fmtT(r.time) },
+    { h: "決済", n: 1, f: r => r.trades }, { h: "損益", n: 1, f: r => `<span class="${cls(r.pnl)}">${yen(r.pnl, true)}</span>` },
+    { h: "残高", n: 1, f: r => yen(r.balance) }, { h: "時価評価", n: 1, f: r => yen(r.equity) },
+    { h: "保有", n: 1, f: r => r.open_positions }, { h: "検証数", n: 1, f: r => `${r.passed}/${r.tested}` },
+    { h: "採用手法", f: r => (r.active_changed ? '<span class="chip">入れ替え</span>' : "") + r.active.map(a => `<div>${esc(a)}</div>`).join("") },
+    { h: "メモ", f: r => `<div class="note">${esc(r.note)}</div>${(r.errors || []).length ? `<div class="down">${esc(r.errors.join(" / "))}</div>` : ""}` }],
+    runs.slice().reverse());
+
+  // トレード
+  table($("openTable"), [
+    { h: "ペア", f: r => r.pair }, { h: "売買", f: r => side(r.side) }, { h: "数量", n: 1, f: r => r.units.toLocaleString() },
+    { h: "建値", n: 1, f: r => r.entry_px }, { h: "現在値", n: 1, f: r => r.last_px }, { h: "損切り", n: 1, f: r => r.sl }, { h: "利確", n: 1, f: r => r.tp },
+    { h: "含み損益", n: 1, f: r => `<span class="${cls(r.unrealized)}">${yen(r.unrealized, true)}</span>` },
+    { h: "建てた時刻", f: r => fmtT(r.entry_t) }, { h: "手法", f: r => esc(r.desc) }], S.open_positions || [], "保有中のポジションはありません");
+  table($("tradesTable"), [
+    { h: "#", n: 1, f: r => r.id }, { h: "ペア", f: r => r.pair }, { h: "売買", f: r => side(r.side) },
+    { h: "数量", n: 1, f: r => r.units.toLocaleString() }, { h: "建てた時刻", f: r => fmtT(r.entry_t) }, { h: "決済時刻", f: r => fmtT(r.exit_t) },
+    { h: "建値", n: 1, f: r => r.entry_px }, { h: "決済値", n: 1, f: r => r.exit_px }, { h: "理由", f: r => r.reason },
+    { h: "pips", n: 1, f: r => `<span class="${cls(r.pips)}">${r.pips > 0 ? "+" : ""}${r.pips}</span>` },
+    { h: "損益", n: 1, f: r => `<span class="${cls(r.pnl)}">${yen(r.pnl, true)}</span>` },
+    { h: "残高", n: 1, f: r => yen(r.balance_after) }, { h: "手法", f: r => esc(r.desc) }], trades.slice().reverse());
+
+  // 手法
+  table($("activeList"), [{ h: "ペア", f: r => r.pair }, { h: "手法", f: r => esc(r.desc) }, { h: "スコア", n: 1, f: r => r.score }],
+    S.active || [], "検証に合格した手法がないため、今は新規の売買を休んでいます");
+  const bs = new Map(); for (const t of trades) { const k = t.label || t.strat; const lb = (t.desc || k).split("（")[0]; if (!bs.has(lb)) bs.set(lb, []); bs.get(lb).push(t); }
+  table($("byStrat"), [{ h: "手法", f: r => esc(r.k) }, { h: "決済", n: 1, f: r => r.n }, { h: "勝率", n: 1, f: r => r.wr.toFixed(0) + "%" },
+    { h: "PF", n: 1, f: r => pfTxt(r.pf) }, { h: "損益", n: 1, f: r => `<span class="${cls(r.net)}">${yen(r.net, true)}</span>` }],
+    [...bs].map(([k, l]) => ({ k, ...stats(l) })).sort((a, b) => b.net - a.net));
+  const top = lastRun ? lastRun.top : [];
+  table($("topTable"), [{ h: "ペア", f: r => r.pair }, { h: "手法", f: r => esc(r.desc) }, { h: "スコア", n: 1, f: r => r.score },
+    { h: "学習期間", n: 1, f: r => `${pct(r.train.ret_pct, true)}<br><span class="sub">${r.train.trades}件・勝率${r.train.win_rate}%</span>` },
+    { h: "検証期間", n: 1, f: r => `${pct(r.test.ret_pct, true)}<br><span class="sub">${r.test.trades}件・PF ${r.test.pf}</span>` },
+    { h: "最大DD（検証）", n: 1, f: r => pct(r.test.max_dd_pct) }], top, "合格した組み合わせはありません");
+  $("journal").innerHTML = journal.length ? journal.slice().reverse().map(j =>
+    `<div style="padding:8px 0;border-bottom:1px solid var(--grid)"><b>${esc(j.title)}</b> <span class="sub">${fmtT(j.time)}</span> ${j.adopted ? '<span class="chip">手法に追加</span>' : ""}<div class="note">${esc(j.body)}</div></div>`).join("")
+    : '<div class="empty">まだメモはありません</div>';
+
+  // 振り返り・改善
+  const vc = (v) => v === "改善" ? "up" : v === "悪化" ? "down" : "";
+  const cnt = (v) => exps.filter(e => e.verdict === v).length;
+  $("expTiles").innerHTML = [
+    ["実験の回数", exps.length + " 回", "仮説をバックテストで検証"],
+    ["改善", `<span class="up">${cnt("改善")} 件</span>`, "両方の期間で成績が向上"],
+    ["悪化", `<span class="down">${cnt("悪化")} 件</span>`, "両方の期間で成績が低下"],
+    ["判定保留", cnt("判定保留") + " 件", "片方だけ改善・件数不足"],
+    ["取り入れた改良", exps.filter(e => e.adopted).length + " 件", "手法の候補に追加済み"],
+  ].map(([k, v, d]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+  if (A) {
+    $("findings").innerHTML = A.findings.length ? `<ul style="margin:0;padding-left:20px">${A.findings.map(f => {
+      const c = f.startsWith("良い点") ? "up" : f.startsWith("悪い点") ? "down" : "";
+      return `<li class="${c}" style="margin:4px 0"><span style="color:var(--ink)">${esc(f)}</span></li>`; }).join("")}</ul>`
+      : '<div class="empty">まだ気づきはありません</div>';
+    const dims = Object.keys(A.breakdown);
+    const showDim = (name) => {
+      $("dimTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.d === name));
+      table($("dimTable"), [{ h: name, f: r => esc(r.group) }, { h: "件数", n: 1, f: r => r.n },
+        { h: "勝率", n: 1, f: r => r.win_rate + "%" }, { h: "PF", n: 1, f: r => r.pf === 99 ? "∞" : r.pf },
+        { h: "平均利益", n: 1, f: r => yen(r.avg_win) }, { h: "平均損失", n: 1, f: r => yen(r.avg_loss) },
+        { h: "1件平均", n: 1, f: r => `<span class="${cls(r.expectancy)}">${yen(r.expectancy, true)}</span>` },
+        { h: "損益", n: 1, f: r => `<span class="${cls(r.net)}">${yen(r.net, true)}</span>` }], A.breakdown[name]);
+    };
+    $("dimTabs").innerHTML = dims.map(d => `<button data-d="${esc(d)}">${esc(d)}</button>`).join("");
+    $("dimTabs").querySelectorAll("button").forEach(b => b.addEventListener("click", () => showDim(b.dataset.d)));
+    if (dims.length) showDim(dims[0]);
+  } else {
+    $("findings").innerHTML = '<div class="empty">まだ分析されていません</div>';
+  }
+  const wrow = (lab, b, v) => `<tr><td>${lab}</td><td class="n"><span class="${cls(b.net)}">${yen(b.net, true)}</span></td><td class="n"><span class="${cls(v.net)}">${yen(v.net, true)}</span></td>
+    <td class="n">${b.n} → ${v.n}</td><td class="n">${b.win_rate}% → ${v.win_rate}%</td><td class="n">${b.pf === 99 ? "∞" : b.pf} → ${v.pf === 99 ? "∞" : v.pf}</td></tr>`;
+  $("experiments").innerHTML = exps.length ? exps.slice().reverse().map(e => `
+    <div style="padding:12px 0;border-bottom:1px solid var(--grid)">
+      <div><b>#${e.id} ${esc(e.title)}</b> <span class="chip ${vc(e.verdict)}">${e.verdict}</span>${e.adopted ? ' <span class="chip">取り入れ済み</span>' : ""} <span class="sub">${fmtT(e.time)}</span></div>
+      <div class="sub" style="margin:4px 0">仮説: ${esc(e.hypothesis)}</div>
+      <div class="sub">今のやり方: ${esc(e.base_desc)}<br>改良版: ${esc(e.variant_desc)}<br>対象: ${e.pairs.join(", ")}</div>
+      <div style="overflow-x:auto"><table style="margin-top:6px;max-width:720px;white-space:nowrap"><thead><tr><th>期間</th><th class="n">今のやり方</th><th class="n">改良版</th><th class="n">件数</th><th class="n">勝率</th><th class="n">PF</th></tr></thead><tbody>
+        ${wrow("学習期間", e.result.base.train, e.result.variant.train)}${wrow("検証期間", e.result.base.test, e.result.variant.test)}</tbody></table></div>
+      <div class="sub" style="margin-top:4px">判定理由: ${esc(e.verdict_reason)}</div>
+      ${e.lesson ? `<div class="note" style="margin-top:4px">学び: ${esc(e.lesson)}</div>` : ""}
+    </div>`).join("") : '<div class="empty">まだ実験はありません</div>';
+
+  // 相場
+  $("market").innerHTML = market && market.pairs.length ? market.pairs.map(p => `<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="pair">${p.pair.slice(0, 3)}/${p.pair.slice(3)}</span><span class="chip">${p.trend}</span></div>
+    <div class="px">${p.price}</div>
+    <div class="sub">24時間 <span class="${cls(p.chg_24h)}">${pct(p.chg_24h, true)}</span>・5日 <span class="${cls(p.chg_5d)}">${pct(p.chg_5d, true)}</span></div>
+    ${spark(p.spark)}
+    <div class="sub">RSI(14) ${p.rsi ?? "–"}・ATR ${p.atr_pips ?? "–"} pips・直近120時間</div></div>`).join("") : '<div class="empty">まだデータがありません</div>';
+
+  document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + b.dataset.p));
+  }));
+}
+main();
+</script>
+</body>
+</html>

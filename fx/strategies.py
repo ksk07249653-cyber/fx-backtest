@@ -1,0 +1,129 @@
+"""売買手法（ストラテジー）の定義。
+
+各手法は「足ごとのシグナル配列」を返す関数です。
+  +1 = 買い, -1 = 売り, 0 = 何もしない
+シグナルは i 本目の足の終値時点で確定し、エンジンは i+1 本目の始値で約定させます。
+（i 本目より未来のデータは使わないこと＝先読み禁止）
+
+新しい手法を追加するとき:
+  1. シグナル関数を書く（引数: bars, **params / 戻り値: len(bars) の list）
+  2. STRATEGIES に {"label": 日本語名, "func": 関数, "grid": [パラメータの候補...]} を追加
+  3. python run.py --selftest で動作確認
+
+改善を取り入れるとき（experiment.py で「改善」と判定されたものだけ）:
+  - 絞り込み条件: grid の候補に f_session / f_trend / f_vol を足す（fx/filters.py 参照）
+  - 決済方法: その手法に "exits": [...] を足す（無ければ EXIT_GRID を使う）。
+      使えるキー: sl_atr, tp_atr（必須）, trail_atr（トレーリングストップ）, max_bars（最長保有本数）
+  - 1手法あたり grid × exits は 24 通り以内に保つ。増えすぎたら成績の悪い候補から外す。
+"""
+
+from fx.indicators import sma, ema, rsi, stdev, highest, lowest
+
+
+def ma_cross(bars, fast, slow):
+    """移動平均クロス: 短期EMAが長期EMAを上抜けで買い、下抜けで売り。"""
+    c = [b["c"] for b in bars]
+    f, s = ema(c, fast), ema(c, slow)
+    sig = [0] * len(c)
+    for i in range(1, len(c)):
+        if None in (f[i], s[i], f[i - 1], s[i - 1]):
+            continue
+        if f[i - 1] <= s[i - 1] and f[i] > s[i]:
+            sig[i] = 1
+        elif f[i - 1] >= s[i - 1] and f[i] < s[i]:
+            sig[i] = -1
+    return sig
+
+
+def rsi_reversion(bars, period, low, high, trend):
+    """RSI逆張り: 売られすぎで買い、買われすぎで売り。
+    trend>0 のときは、その期間のSMAの方向にだけ入る（順張りフィルター）。"""
+    c = [b["c"] for b in bars]
+    r = rsi(c, period)
+    t = sma(c, trend) if trend else None
+    sig = [0] * len(c)
+    for i in range(1, len(c)):
+        if r[i] is None or r[i - 1] is None:
+            continue
+        up_ok = dn_ok = True
+        if t is not None:
+            if t[i] is None:
+                continue
+            up_ok, dn_ok = c[i] > t[i], c[i] < t[i]
+        if r[i - 1] < low <= r[i] and up_ok:
+            sig[i] = 1
+        elif r[i - 1] > high >= r[i] and dn_ok:
+            sig[i] = -1
+    return sig
+
+
+def breakout(bars, lookback):
+    """ドンチャン・ブレイクアウト: 過去N本の高値を終値で抜けたら買い、安値を割ったら売り。"""
+    h = [b["h"] for b in bars]
+    l = [b["l"] for b in bars]
+    c = [b["c"] for b in bars]
+    hh, ll = highest(h, lookback), lowest(l, lookback)
+    sig = [0] * len(c)
+    for i in range(1, len(c)):
+        if hh[i - 1] is None:
+            continue
+        if c[i] > hh[i - 1]:
+            sig[i] = 1
+        elif c[i] < ll[i - 1]:
+            sig[i] = -1
+    return sig
+
+
+def bollinger_reversion(bars, period, k):
+    """ボリンジャーバンド逆張り: -kσの外から内に戻ったら買い、+kσの外から戻ったら売り。"""
+    c = [b["c"] for b in bars]
+    m, sd = sma(c, period), stdev(c, period)
+    sig = [0] * len(c)
+    for i in range(1, len(c)):
+        if m[i] is None or m[i - 1] is None:
+            continue
+        lo0, hi0 = m[i - 1] - k * sd[i - 1], m[i - 1] + k * sd[i - 1]
+        lo1, hi1 = m[i] - k * sd[i], m[i] + k * sd[i]
+        if c[i - 1] < lo0 and c[i] >= lo1:
+            sig[i] = 1
+        elif c[i - 1] > hi0 and c[i] <= hi1:
+            sig[i] = -1
+    return sig
+
+
+def _grid(**axes):
+    keys = list(axes)
+    out = [{}]
+    for k in keys:
+        out = [dict(d, **{k: v}) for d in out for v in axes[k]]
+    return out
+
+
+STRATEGIES = {
+    "ma_cross": {
+        "label": "移動平均クロス",
+        "func": ma_cross,
+        "grid": [p for p in _grid(fast=[5, 10, 20], slow=[30, 50, 100]) if p["fast"] < p["slow"]],
+    },
+    "rsi_reversion": {
+        "label": "RSI逆張り",
+        "func": rsi_reversion,
+        "grid": _grid(period=[14], low=[25, 30], high=[70, 75], trend=[0, 200]),
+    },
+    "breakout": {
+        "label": "ブレイクアウト",
+        "func": breakout,
+        "grid": _grid(lookback=[20, 40, 60, 120]),
+    },
+    "bollinger_reversion": {
+        "label": "ボリンジャー逆張り",
+        "func": bollinger_reversion,
+        "grid": _grid(period=[20, 40], k=[2.0, 2.5]),
+    },
+}
+
+# 決済ルールの候補（ATRの何倍で損切り・利確するか）。全手法に掛け合わせて検証します。
+EXIT_GRID = [
+    {"sl_atr": 1.5, "tp_atr": 2.0},
+    {"sl_atr": 2.0, "tp_atr": 3.0},
+]
