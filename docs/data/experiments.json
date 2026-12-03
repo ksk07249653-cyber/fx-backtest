@@ -833,5 +833,247 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "トレンド100絞りは検証期間で件数半減しPFは上がるが損益が減り判定保留。次はf_trend=200や高ボラとの併用を試す。"
+ },
+ {
+  "id": 8,
+  "time": 1796329522,
+  "title": "ボリンジャー高ボラの利確拡大",
+  "hypothesis": "高ボラ限定のボリンジャーは値幅が出るので、tp_atrを3.0に広げると利益が伸びるか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 132,
+     "net": -8961,
+     "win_rate": 40.9,
+     "pf": 0.94,
+     "avg_win": 2461,
+     "avg_loss": -1818,
+     "expectancy": -68,
+     "ret_pct_per_pair": -0.64
+    },
+    "test": {
+     "n": 67,
+     "net": 71228,
+     "win_rate": 68.7,
+     "pf": 2.81,
+     "avg_win": 2404,
+     "avg_loss": -1875,
+     "expectancy": 1063,
+     "ret_pct_per_pair": 5.09
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 128,
+     "net": -36738,
+     "win_rate": 29.7,
+     "pf": 0.77,
+     "avg_win": 3303,
+     "avg_loss": -1803,
+     "expectancy": -287,
+     "ret_pct_per_pair": -2.62
+    },
+    "test": {
+     "n": 67,
+     "net": 106140,
+     "win_rate": 65.7,
+     "pf": 3.42,
+     "avg_win": 3408,
+     "avg_loss": -1905,
+     "expectancy": 1584,
+     "ret_pct_per_pair": 7.58
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 11238,
+    "variant": 9391
+   },
+   "EURJPY": {
+    "base": 17307,
+    "variant": 21424
+   },
+   "GBPJPY": {
+    "base": 7617,
+    "variant": 13560
+   },
+   "AUDJPY": {
+    "base": 4707,
+    "variant": 10654
+   },
+   "EURUSD": {
+    "base": 10058,
+    "variant": 17348
+   },
+   "GBPUSD": {
+    "base": 11045,
+    "variant": 19085
+   },
+   "AUDUSD": {
+    "base": 9256,
+    "variant": 14678
+   }
+  },
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "tp3.0は検証期間のみPF2.81→3.42と改善、学習期間は悪化(0.94→0.77)で判定保留。期間で割れるため不採用。次はtp2.5や学習期間の赤字原因(高ボラでも損切り多発)をsl_atr拡大で確認。"
+ },
+ {
+  "id": 9,
+  "time": 1796329522,
+  "title": "ボリンジャー高ボラ+k2.5",
+  "hypothesis": "高ボラ限定でバンド幅kを2.5に広げ、より極端な逸脱だけ逆張りすれば質が上がるか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.5,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 132,
+     "net": -8961,
+     "win_rate": 40.9,
+     "pf": 0.94,
+     "avg_win": 2461,
+     "avg_loss": -1818,
+     "expectancy": -68,
+     "ret_pct_per_pair": -0.64
+    },
+    "test": {
+     "n": 67,
+     "net": 71228,
+     "win_rate": 68.7,
+     "pf": 2.81,
+     "avg_win": 2404,
+     "avg_loss": -1875,
+     "expectancy": 1063,
+     "ret_pct_per_pair": 5.09
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 61,
+     "net": -24325,
+     "win_rate": 34.4,
+     "pf": 0.67,
+     "avg_win": 2360,
+     "avg_loss": -1847,
+     "expectancy": -399,
+     "ret_pct_per_pair": -1.74
+    },
+    "test": {
+     "n": 34,
+     "net": 27425,
+     "win_rate": 61.8,
+     "pf": 2.13,
+     "avg_win": 2459,
+     "avg_loss": -1863,
+     "expectancy": 807,
+     "ret_pct_per_pair": 1.96
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 11238,
+    "variant": 5712
+   },
+   "EURJPY": {
+    "base": 17307,
+    "variant": 3991
+   },
+   "GBPJPY": {
+    "base": 7617,
+    "variant": 3112
+   },
+   "AUDJPY": {
+    "base": 4707,
+    "variant": 6380
+   },
+   "EURUSD": {
+    "base": 10058,
+    "variant": -792
+   },
+   "GBPUSD": {
+    "base": 11045,
+    "variant": 10051
+   },
+   "AUDUSD": {
+    "base": 9256,
+    "variant": -1029
+   }
+  },
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "k=2.5は件数半減し両期間悪化。バンドを広げても質は上がらない。k=2.0維持。次はperiod(10/30)や高ボラ+sl_atr2.0を試す。"
  }
 ]

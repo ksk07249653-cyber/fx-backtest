@@ -1,5 +1,5 @@
 {
- "updated": 1796315095,
+ "updated": 1796329513,
  "initial_balance": 200000,
  "leverage": 10,
  "balance": 208502,
@@ -74,7 +74,7 @@
    "score": 11.27
   }
  ],
- "run_count": 63,
+ "run_count": 64,
  "started": 1795082569,
  "total": {
   "trades": 35,
