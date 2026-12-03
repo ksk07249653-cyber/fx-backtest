@@ -1,0 +1,1153 @@
+[
+ {
+  "pair": "GBPJPY",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 5000,
+  "entry_t": 1795082400,
+  "entry_px": 210.191,
+  "sl": 209.83935,
+  "tp": 210.65986,
+  "entry_atr": 0.23443058558872767,
+  "bars_held": 6,
+  "ctx": {
+   "hour": 19,
+   "session": "ロンドン",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 1,
+  "exit_t": 1795100400,
+  "exit_px": 209.83935,
+  "reason": "損切り",
+  "pnl": -1758,
+  "pips": -35.2,
+  "balance_after": 198242,
+  "run_id": 3,
+  "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 40,
+   "k": 2.0
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 10000,
+  "entry_t": 1795096800,
+  "entry_px": 159.868,
+  "sl": 160.06525,
+  "tp": 159.60499,
+  "entry_atr": 0.13150133405412948,
+  "bars_held": 9,
+  "ctx": {
+   "hour": 23,
+   "session": "NY",
+   "trend": "上昇",
+   "vol": "低"
+  },
+  "id": 2,
+  "exit_t": 1795125600,
+  "exit_px": 159.60499,
+  "reason": "利確",
+  "pnl": 2630,
+  "pips": 26.3,
+  "balance_after": 200872,
+  "run_id": 5,
+  "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "breakout",
+  "params": {
+   "lookback": 20
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 7000,
+  "entry_t": 1795190400,
+  "entry_px": 0.66472,
+  "sl": 0.66636,
+  "tp": 0.66253,
+  "entry_atr": 0.0010946605886731828,
+  "bars_held": 3,
+  "ctx": {
+   "hour": 1,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 3,
+  "exit_t": 1795197600,
+  "exit_px": 0.66253,
+  "reason": "利確",
+  "pnl": 2435,
+  "pips": 21.9,
+  "balance_after": 203307,
+  "run_id": 10,
+  "desc": "ブレイクアウト（lookback=20／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 40,
+   "k": 2.0
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 4000,
+  "entry_t": 1795186800,
+  "entry_px": 158.91,
+  "sl": 158.474,
+  "tp": 159.56399,
+  "entry_atr": 0.2179990495954241,
+  "bars_held": 5,
+  "ctx": {
+   "hour": 0,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 4,
+  "exit_t": 1795201200,
+  "exit_px": 158.474,
+  "reason": "損切り",
+  "pnl": -1744,
+  "pips": -43.6,
+  "balance_after": 201563,
+  "run_id": 10,
+  "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "breakout",
+  "params": {
+   "lookback": 20
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 7000,
+  "entry_t": 1795204800,
+  "entry_px": 0.66221,
+  "sl": 0.66392,
+  "tp": 0.65992,
+  "entry_atr": 0.001142514603478568,
+  "bars_held": 4,
+  "ctx": {
+   "hour": 5,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 5,
+  "exit_t": 1795392000,
+  "exit_px": 0.66437,
+  "reason": "損切り",
+  "pnl": -2402,
+  "pips": -21.6,
+  "balance_after": 199161,
+  "run_id": 11,
+  "desc": "ブレイクアウト（lookback=20／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "GBPUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 5000,
+  "entry_t": 1795413600,
+  "entry_px": 1.31243,
+  "sl": 1.31032,
+  "tp": 1.3156,
+  "entry_atr": 0.0010554279599870955,
+  "bars_held": 6,
+  "ctx": {
+   "hour": 15,
+   "session": "東京",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 6,
+  "exit_t": 1795431600,
+  "exit_px": 1.31032,
+  "reason": "損切り",
+  "pnl": -1678,
+  "pips": -21.1,
+  "balance_after": 197483,
+  "run_id": 14,
+  "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 40,
+   "k": 2.0
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 4000,
+  "entry_t": 1795208400,
+  "entry_px": 158.50401,
+  "sl": 158.00301,
+  "tp": 159.2555,
+  "entry_atr": 0.2504980904715402,
+  "bars_held": 15,
+  "ctx": {
+   "hour": 6,
+   "session": "早朝",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 7,
+  "exit_t": 1795438800,
+  "exit_px": 159.2555,
+  "reason": "利確",
+  "pnl": 3006,
+  "pips": 75.1,
+  "balance_after": 200489,
+  "run_id": 14,
+  "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "GBPJPY",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 1000,
+  "entry_t": 1795424400,
+  "entry_px": 209.02601,
+  "sl": 208.5789,
+  "tp": 209.62215,
+  "entry_atr": 0.2980706351143973,
+  "bars_held": 2,
+  "ctx": {
+   "hour": 18,
+   "session": "ロンドン",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 8,
+  "exit_t": 1795428000,
+  "exit_px": 208.5789,
+  "reason": "損切り",
+  "pnl": -447,
+  "pips": -44.7,
+  "balance_after": 200042,
+  "run_id": 14,
+  "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "GBPUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": -1,
+  "units": 4000,
+  "entry_t": 1795438800,
+  "entry_px": 1.30832,
+  "sl": 1.31102,
+  "tp": 1.30427,
+  "entry_atr": 0.0013503687722342356,
+  "bars_held": 3,
+  "ctx": {
+   "hour": 22,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 9,
+  "exit_t": 1795446000,
+  "exit_px": 1.30427,
+  "reason": "利確",
+  "pnl": 2583,
+  "pips": 40.5,
+  "balance_after": 202625,
+  "run_id": 15,
+  "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 6000,
+  "entry_t": 1795525200,
+  "entry_px": 0.66494,
+  "sl": 0.66305,
+  "tp": 0.66779,
+  "entry_atr": 0.0009488505976540702,
+  "bars_held": 4,
+  "ctx": {
+   "hour": 22,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 10,
+  "exit_t": 1795536000,
+  "exit_px": 0.66305,
+  "reason": "損切り",
+  "pnl": -1805,
+  "pips": -18.9,
+  "balance_after": 200820,
+  "run_id": 21,
+  "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "GBPUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 5000,
+  "entry_t": 1795521600,
+  "entry_px": 1.30908,
+  "sl": 1.30678,
+  "tp": 1.31254,
+  "entry_atr": 0.0011505825178963797,
+  "bars_held": 19,
+  "ctx": {
+   "hour": 21,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 11,
+  "exit_t": 1795590000,
+  "exit_px": 1.30791,
+  "reason": "反対シグナル",
+  "pnl": -933,
+  "pips": -11.7,
+  "balance_after": 199887,
+  "run_id": 25,
+  "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "breakout",
+  "params": {
+   "lookback": 20
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 6000,
+  "entry_t": 1795575600,
+  "entry_px": 0.66155,
+  "sl": 0.66346,
+  "tp": 0.659,
+  "entry_atr": 0.0012733467987605504,
+  "bars_held": 4,
+  "ctx": {
+   "hour": 12,
+   "session": "東京",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 12,
+  "exit_t": 1795586400,
+  "exit_px": 0.659,
+  "reason": "利確",
+  "pnl": 2437,
+  "pips": 25.5,
+  "balance_after": 202324,
+  "run_id": 25,
+  "desc": "ブレイクアウト（lookback=20／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "GBPUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": -1,
+  "units": 5000,
+  "entry_t": 1795590000,
+  "entry_px": 1.30791,
+  "sl": 1.3095,
+  "tp": 1.30551,
+  "entry_atr": 0.0007976293563842773,
+  "bars_held": 8,
+  "ctx": {
+   "hour": 16,
+   "session": "ロンドン",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 13,
+  "exit_t": 1795615200,
+  "exit_px": 1.30551,
+  "reason": "利確",
+  "pnl": 1911,
+  "pips": 24.0,
+  "balance_after": 204235,
+  "run_id": 27,
+  "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "breakout",
+  "params": {
+   "lookback": 20
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 6000,
+  "entry_t": 1795590000,
+  "entry_px": 0.65789,
+  "sl": 0.65966,
+  "tp": 0.65555,
+  "entry_atr": 0.001173968826021467,
+  "bars_held": 10,
+  "ctx": {
+   "hour": 16,
+   "session": "ロンドン",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 14,
+  "exit_t": 1795622400,
+  "exit_px": 0.65966,
+  "reason": "損切り",
+  "pnl": -1685,
+  "pips": -17.7,
+  "balance_after": 202550,
+  "run_id": 27,
+  "desc": "ブレイクアウト（lookback=20／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 40,
+   "k": 2.0
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": -1,
+  "units": 2000,
+  "entry_t": 1795518000,
+  "entry_px": 159.243,
+  "sl": 159.6377,
+  "tp": 158.65093,
+  "entry_atr": 0.1973539079938616,
+  "bars_held": 32,
+  "ctx": {
+   "hour": 20,
+   "session": "ロンドン",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 15,
+  "exit_t": 1795633200,
+  "exit_px": 159.108,
+  "reason": "反対シグナル",
+  "pnl": 270,
+  "pips": 13.5,
+  "balance_after": 202820,
+  "run_id": 28,
+  "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "GBPUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 3000,
+  "entry_t": 1795629600,
+  "entry_px": 1.31173,
+  "sl": 1.30813,
+  "tp": 1.31712,
+  "entry_atr": 0.0017986723354884557,
+  "bars_held": 31,
+  "ctx": {
+   "hour": 3,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 16,
+  "exit_t": 1795741200,
+  "exit_px": 1.30965,
+  "reason": "反対シグナル",
+  "pnl": -991,
+  "pips": -20.8,
+  "balance_after": 201829,
+  "run_id": 35,
+  "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "GBPUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": -1,
+  "units": 3000,
+  "entry_t": 1795741200,
+  "entry_px": 1.30965,
+  "sl": 1.31151,
+  "tp": 1.30687,
+  "entry_atr": 0.0009277803557259696,
+  "bars_held": 1,
+  "ctx": {
+   "hour": 10,
+   "session": "東京",
+   "trend": "レンジ",
+   "vol": "低"
+  },
+  "id": 17,
+  "exit_t": 1795741200,
+  "exit_px": 1.31151,
+  "reason": "損切り",
+  "pnl": -888,
+  "pips": -18.6,
+  "balance_after": 200941,
+  "run_id": 35,
+  "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "breakout",
+  "params": {
+   "lookback": 20
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 6000,
+  "entry_t": 1795744800,
+  "entry_px": 0.66587,
+  "sl": 0.665,
+  "tp": 0.66703,
+  "entry_atr": 0.0005791357585362025,
+  "bars_held": 2,
+  "ctx": {
+   "hour": 11,
+   "session": "東京",
+   "trend": "レンジ",
+   "vol": "低"
+  },
+  "id": 18,
+  "exit_t": 1795748400,
+  "exit_px": 0.66707,
+  "reason": "利確",
+  "pnl": 1144,
+  "pips": 12.0,
+  "balance_after": 202085,
+  "run_id": 36,
+  "desc": "ブレイクアウト（lookback=20／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 40,
+   "k": 2.0
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 2000,
+  "entry_t": 1795633200,
+  "entry_px": 159.108,
+  "sl": 158.609,
+  "tp": 159.85649,
+  "entry_atr": 0.2494997297014509,
+  "bars_held": 41,
+  "ctx": {
+   "hour": 4,
+   "session": "NY",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 19,
+  "exit_t": 1795780800,
+  "exit_px": 159.38901,
+  "reason": "反対シグナル",
+  "pnl": 562,
+  "pips": 28.1,
+  "balance_after": 202647,
+  "run_id": 38,
+  "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "EURUSD",
+  "strat": "rsi_reversion",
+  "params": {
+   "period": 14,
+   "low": 25,
+   "high": 70,
+   "trend": 0
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 6000,
+  "entry_t": 1795636800,
+  "entry_px": 1.0983,
+  "sl": 1.10025,
+  "tp": 1.09569,
+  "entry_atr": 0.0013029830796378,
+  "bars_held": 42,
+  "ctx": {
+   "hour": 5,
+   "session": "NY",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 20,
+  "exit_t": 1795784400,
+  "exit_px": 1.09569,
+  "reason": "利確",
+  "pnl": 2499,
+  "pips": 26.1,
+  "balance_after": 205146,
+  "run_id": 38,
+  "desc": "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "breakout",
+  "params": {
+   "lookback": 20
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 6000,
+  "entry_t": 1795759200,
+  "entry_px": 0.66747,
+  "sl": 0.66643,
+  "tp": 0.66886,
+  "entry_atr": 0.0006952626364571708,
+  "bars_held": 8,
+  "ctx": {
+   "hour": 15,
+   "session": "東京",
+   "trend": "上昇",
+   "vol": "低"
+  },
+  "id": 21,
+  "exit_t": 1795784400,
+  "exit_px": 0.66643,
+  "reason": "損切り",
+  "pnl": -996,
+  "pips": -10.4,
+  "balance_after": 204150,
+  "run_id": 38,
+  "desc": "ブレイクアウト（lookback=20／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 40,
+   "k": 2.0
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 12000,
+  "entry_t": 1795791600,
+  "entry_px": 159.478,
+  "sl": 159.6475,
+  "tp": 159.25199,
+  "entry_atr": 0.11300114222935267,
+  "bars_held": 9,
+  "ctx": {
+   "hour": 0,
+   "session": "NY",
+   "trend": "上昇",
+   "vol": "低"
+  },
+  "id": 22,
+  "exit_t": 1795996800,
+  "exit_px": 159.6475,
+  "reason": "損切り",
+  "pnl": -2034,
+  "pips": -16.9,
+  "balance_after": 202116,
+  "run_id": 41,
+  "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": -1,
+  "units": 1000,
+  "entry_t": 1795802400,
+  "entry_px": 0.66498,
+  "sl": 0.66685,
+  "tp": 0.66218,
+  "entry_atr": 0.0009327445711408343,
+  "bars_held": 16,
+  "ctx": {
+   "hour": 3,
+   "session": "NY",
+   "trend": "上昇",
+   "vol": "低"
+  },
+  "id": 23,
+  "exit_t": 1796029200,
+  "exit_px": 0.66218,
+  "reason": "利確",
+  "pnl": 447,
+  "pips": 28.0,
+  "balance_after": 202563,
+  "run_id": 43,
+  "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "EURUSD",
+  "strat": "rsi_reversion",
+  "params": {
+   "period": 14,
+   "low": 25,
+   "high": 70,
+   "trend": 0
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 6000,
+  "entry_t": 1796007600,
+  "entry_px": 1.09197,
+  "sl": 1.09064,
+  "tp": 1.09375,
+  "entry_atr": 0.0008890117917742048,
+  "bars_held": 7,
+  "ctx": {
+   "hour": 12,
+   "session": "東京",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 24,
+  "exit_t": 1796029200,
+  "exit_px": 1.09064,
+  "reason": "損切り",
+  "pnl": -1275,
+  "pips": -13.3,
+  "balance_after": 201288,
+  "run_id": 43,
+  "desc": "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDJPY",
+  "strat": "breakout",
+  "params": {
+   "lookback": 20
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 7000,
+  "entry_t": 1796004000,
+  "entry_px": 105.784,
+  "sl": 106.04607,
+  "tp": 105.43457,
+  "entry_atr": 0.17471422467912948,
+  "bars_held": 5,
+  "ctx": {
+   "hour": 11,
+   "session": "東京",
+   "trend": "上昇",
+   "vol": "低"
+  },
+  "id": 25,
+  "exit_t": 1796018400,
+  "exit_px": 106.04607,
+  "reason": "損切り",
+  "pnl": -1834,
+  "pips": -26.2,
+  "balance_after": 199454,
+  "run_id": 43,
+  "desc": "ブレイクアウト（lookback=20／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "EURUSD",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.0
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 5000,
+  "entry_t": 1796061600,
+  "entry_px": 1.08793,
+  "sl": 1.0855,
+  "tp": 1.09158,
+  "entry_atr": 0.0012142743383135115,
+  "bars_held": 15,
+  "ctx": {
+   "hour": 3,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 26,
+  "exit_t": 1796112000,
+  "exit_px": 1.09158,
+  "reason": "利確",
+  "pnl": 2915,
+  "pips": 36.5,
+  "balance_after": 202369,
+  "run_id": 49,
+  "desc": "ボリンジャー逆張り（period=20 k=2.0／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "AUDJPY",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 6000,
+  "entry_t": 1796097600,
+  "entry_px": 106.013,
+  "sl": 105.7071,
+  "tp": 106.42086,
+  "entry_atr": 0.20392935616629465,
+  "bars_held": 9,
+  "ctx": {
+   "hour": 13,
+   "session": "東京",
+   "trend": "レンジ",
+   "vol": "低"
+  },
+  "id": 27,
+  "exit_t": 1796126400,
+  "exit_px": 106.42086,
+  "reason": "利確",
+  "pnl": 2447,
+  "pips": 40.8,
+  "balance_after": 204816,
+  "run_id": 50,
+  "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "GBPUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 7000,
+  "entry_t": 1796133600,
+  "entry_px": 1.30387,
+  "sl": 1.3056,
+  "tp": 1.30156,
+  "entry_atr": 0.0011550954410008021,
+  "bars_held": 2,
+  "ctx": {
+   "hour": 23,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 28,
+  "exit_t": 1796137200,
+  "exit_px": 1.30156,
+  "reason": "利確",
+  "pnl": 2591,
+  "pips": 23.1,
+  "balance_after": 207407,
+  "run_id": 51,
+  "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "breakout",
+  "params": {
+   "lookback": 20
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 4000,
+  "entry_t": 1796097600,
+  "entry_px": 0.66415,
+  "sl": 0.66245,
+  "tp": 0.66669,
+  "entry_atr": 0.0008469436849866595,
+  "bars_held": 19,
+  "ctx": {
+   "hour": 13,
+   "session": "東京",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 29,
+  "exit_t": 1796162400,
+  "exit_px": 0.66245,
+  "reason": "損切り",
+  "pnl": -1093,
+  "pips": -17.0,
+  "balance_after": 206314,
+  "run_id": 53,
+  "desc": "ブレイクアウト（lookback=20／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 10000,
+  "entry_t": 1796162400,
+  "entry_px": 0.66265,
+  "sl": 0.6639,
+  "tp": 0.66098,
+  "entry_atr": 0.0008356528622763497,
+  "bars_held": 3,
+  "ctx": {
+   "hour": 7,
+   "session": "早朝",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 30,
+  "exit_t": 1796169600,
+  "exit_px": 0.66098,
+  "reason": "利確",
+  "pnl": 2686,
+  "pips": 16.7,
+  "balance_after": 209000,
+  "run_id": 53,
+  "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 10000,
+  "entry_t": 1796212800,
+  "entry_px": 0.66397,
+  "sl": 0.6627,
+  "tp": 0.66567,
+  "entry_atr": 0.0008471437862941197,
+  "bars_held": 2,
+  "ctx": {
+   "hour": 21,
+   "session": "NY",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 31,
+  "exit_t": 1796220000,
+  "exit_px": 0.66278,
+  "reason": "反対シグナル",
+  "pnl": -1918,
+  "pips": -11.9,
+  "balance_after": 207082,
+  "run_id": 57,
+  "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 9000,
+  "entry_t": 1796220000,
+  "entry_px": 0.66278,
+  "sl": 0.66407,
+  "tp": 0.66106,
+  "entry_atr": 0.0008598736354282924,
+  "bars_held": 1,
+  "ctx": {
+   "hour": 23,
+   "session": "NY",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 32,
+  "exit_t": 1796220000,
+  "exit_px": 0.66407,
+  "reason": "損切り",
+  "pnl": -1869,
+  "pips": -12.9,
+  "balance_after": 205213,
+  "run_id": 57,
+  "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 9000,
+  "entry_t": 1796223600,
+  "entry_px": 0.66508,
+  "sl": 0.66373,
+  "tp": 0.66687,
+  "entry_atr": 0.0008953511714935303,
+  "bars_held": 2,
+  "ctx": {
+   "hour": 0,
+   "session": "NY",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 33,
+  "exit_t": 1796227200,
+  "exit_px": 0.66373,
+  "reason": "損切り",
+  "pnl": -1955,
+  "pips": -13.5,
+  "balance_after": 203258,
+  "run_id": 57,
+  "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）"
+ }
+]

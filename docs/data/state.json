@@ -1,0 +1,140 @@
+{
+ "created": 1795082569,
+ "initial_balance": 200000,
+ "leverage": 10,
+ "balance": 203258,
+ "positions": {
+  "AUDJPY|ma_cross|fast=5,slow=30|sl_atr=1.5/tp_atr=2.0": {
+   "pair": "AUDJPY",
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "side": -1,
+   "units": 7000,
+   "entry_t": 1796266800,
+   "entry_px": 106.555,
+   "sl": 106.84204,
+   "tp": 106.17229,
+   "entry_atr": 0.1913572038922991,
+   "bars_held": 7,
+   "ctx": {
+    "hour": 12,
+    "session": "東京",
+    "trend": "上昇",
+    "vol": "高"
+   }
+  },
+  "AUDUSD|ma_cross|fast=10,slow=30|sl_atr=1.5/tp_atr=2.0": {
+   "pair": "AUDUSD",
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "side": -1,
+   "units": 10000,
+   "entry_t": 1796266800,
+   "entry_px": 0.66317,
+   "sl": 0.66438,
+   "tp": 0.66157,
+   "entry_atr": 0.0008029086249215263,
+   "bars_held": 7,
+   "ctx": {
+    "hour": 12,
+    "session": "東京",
+    "trend": "レンジ",
+    "vol": "低"
+   }
+  }
+ },
+ "last_t": {
+  "USDJPY": 1796288400,
+  "EURJPY": 1796288400,
+  "GBPJPY": 1796288400,
+  "AUDJPY": 1796288400,
+  "EURUSD": 1796288400,
+  "GBPUSD": 1796288400,
+  "AUDUSD": 1796288400
+ },
+ "active": [
+  {
+   "pair": "GBPUSD",
+   "strat": "ma_cross",
+   "label": "移動平均クロス",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "key": "GBPUSD|ma_cross|fast=5,slow=30|sl_atr=1.5/tp_atr=2.0",
+   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+   "score": 14.79
+  },
+  {
+   "pair": "AUDJPY",
+   "strat": "ma_cross",
+   "label": "移動平均クロス",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "key": "AUDJPY|ma_cross|fast=5,slow=30|sl_atr=1.5/tp_atr=2.0",
+   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+   "score": 12.87
+  },
+  {
+   "pair": "EURUSD",
+   "strat": "rsi_reversion",
+   "label": "RSI逆張り",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "key": "EURUSD|rsi_reversion|high=70,low=25,period=14,trend=0|sl_atr=1.5/tp_atr=2.0",
+   "desc": "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）",
+   "score": 11.27
+  },
+  {
+   "pair": "AUDUSD",
+   "strat": "ma_cross",
+   "label": "移動平均クロス",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "key": "AUDUSD|ma_cross|fast=10,slow=30|sl_atr=1.5/tp_atr=2.0",
+   "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）",
+   "score": 8.5
+  }
+ ],
+ "next_trade_id": 34,
+ "run_count": 61,
+ "updated": 1796292169
+}

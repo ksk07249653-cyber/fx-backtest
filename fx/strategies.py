@@ -91,6 +91,22 @@ def bollinger_reversion(bars, period, k):
     return sig
 
 
+def rsi2_pullback(bars, trend, low, high):
+    """RSI(2)押し目買い（コナーズ流）: 長期SMAの方向に沿い、RSI(2)が極端に振れたら逆張りで入る。
+    終値がSMA(trend)より上でRSI(2)<low → 買い、下でRSI(2)>high → 売り。"""
+    c = [b["c"] for b in bars]
+    r, m = rsi(c, 2), sma(c, trend)
+    sig = [0] * len(c)
+    for i in range(1, len(c)):
+        if r[i] is None or r[i - 1] is None or m[i] is None:
+            continue
+        if c[i] > m[i] and r[i] < low <= r[i - 1]:
+            sig[i] = 1
+        elif c[i] < m[i] and r[i] > high >= r[i - 1]:
+            sig[i] = -1
+    return sig
+
+
 def _grid(**axes):
     keys = list(axes)
     out = [{}]
@@ -114,6 +130,11 @@ STRATEGIES = {
         "label": "ブレイクアウト",
         "func": breakout,
         "grid": _grid(lookback=[20, 40, 60, 120]),
+    },
+    "rsi2_pullback": {
+        "label": "RSI(2)押し目",
+        "func": rsi2_pullback,
+        "grid": _grid(trend=[100, 200], low=[10, 20], high=[80, 90]),
     },
     "bollinger_reversion": {
         "label": "ボリンジャー逆張り",
