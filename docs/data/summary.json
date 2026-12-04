@@ -1,11 +1,42 @@
 {
- "updated": 1796329513,
+ "updated": 1796343874,
  "initial_balance": 200000,
  "leverage": 10,
  "balance": 208502,
- "unrealized": 0,
- "equity": 208502,
- "open_positions": [],
+ "unrealized": 112,
+ "equity": 208614,
+ "open_positions": [
+  {
+   "pair": "AUDJPY",
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   },
+   "side": 1,
+   "units": 4000,
+   "entry_t": 1796331600,
+   "entry_px": 106.551,
+   "sl": 106.12542,
+   "tp": 107.18936,
+   "entry_atr": 0.21278762817382812,
+   "bars_held": 3,
+   "ctx": {
+    "hour": 6,
+    "session": "早朝",
+    "trend": "上昇",
+    "vol": "高"
+   },
+   "key": "AUDJPY|ma_cross|fast=5,slow=30|sl_atr=2.0/tp_atr=3.0",
+   "unrealized": 112,
+   "last_px": 106.579,
+   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）"
+  }
+ ],
  "active": [
   {
    "pair": "AUDJPY",
@@ -21,7 +52,7 @@
    },
    "key": "AUDJPY|ma_cross|fast=5,slow=30|sl_atr=2.0/tp_atr=3.0",
    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）",
-   "score": 14.9
+   "score": 15.1
   },
   {
    "pair": "GBPUSD",
@@ -37,23 +68,7 @@
    },
    "key": "GBPUSD|ma_cross|fast=5,slow=30|sl_atr=1.5/tp_atr=2.0",
    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
-   "score": 14.79
-  },
-  {
-   "pair": "AUDUSD",
-   "strat": "ma_cross",
-   "label": "移動平均クロス",
-   "params": {
-    "fast": 10,
-    "slow": 30
-   },
-   "exit": {
-    "sl_atr": 1.5,
-    "tp_atr": 2.0
-   },
-   "key": "AUDUSD|ma_cross|fast=10,slow=30|sl_atr=1.5/tp_atr=2.0",
-   "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）",
-   "score": 12.37
+   "score": 14.97
   },
   {
    "pair": "EURUSD",
@@ -71,10 +86,26 @@
    },
    "key": "EURUSD|rsi_reversion|high=70,low=25,period=14,trend=0|sl_atr=1.5/tp_atr=2.0",
    "desc": "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）",
-   "score": 11.27
+   "score": 12.53
+  },
+  {
+   "pair": "AUDUSD",
+   "strat": "ma_cross",
+   "label": "移動平均クロス",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "key": "AUDUSD|ma_cross|fast=10,slow=30|sl_atr=1.5/tp_atr=2.0",
+   "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）",
+   "score": 12.37
   }
  ],
- "run_count": 64,
+ "run_count": 65,
  "started": 1795082569,
  "total": {
   "trades": 35,

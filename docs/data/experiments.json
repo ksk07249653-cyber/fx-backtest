@@ -1075,5 +1075,246 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "k=2.5は件数半減し両期間悪化。バンドを広げても質は上がらない。k=2.0維持。次はperiod(10/30)や高ボラ+sl_atr2.0を試す。"
+ },
+ {
+  "id": 10,
+  "time": 1796343884,
+  "title": "ボリンジャー高ボラ+sl_atr2.0",
+  "hypothesis": "高ボラ限定でも学習期間で損切り多発。slを広げればダマシ耐性が上がると考えた",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 133,
+     "net": -9888,
+     "win_rate": 40.6,
+     "pf": 0.93,
+     "avg_win": 2461,
+     "avg_loss": -1807,
+     "expectancy": -74,
+     "ret_pct_per_pair": -0.71
+    },
+    "test": {
+     "n": 67,
+     "net": 72014,
+     "win_rate": 68.7,
+     "pf": 2.83,
+     "avg_win": 2419,
+     "avg_loss": -1870,
+     "expectancy": 1075,
+     "ret_pct_per_pair": 5.14
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 122,
+     "net": -3839,
+     "win_rate": 48.4,
+     "pf": 0.96,
+     "avg_win": 1784,
+     "avg_loss": -1732,
+     "expectancy": -31,
+     "ret_pct_per_pair": -0.27
+    },
+    "test": {
+     "n": 65,
+     "net": 47331,
+     "win_rate": 72.3,
+     "pf": 2.42,
+     "avg_win": 1714,
+     "avg_loss": -1846,
+     "expectancy": 728,
+     "ret_pct_per_pair": 3.38
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 11238,
+    "variant": 7680
+   },
+   "EURJPY": {
+    "base": 17414,
+    "variant": 11072
+   },
+   "GBPJPY": {
+    "base": 8353,
+    "variant": 3757
+   },
+   "AUDJPY": {
+    "base": 5031,
+    "variant": 2317
+   },
+   "EURUSD": {
+    "base": 10058,
+    "variant": 9521
+   },
+   "GBPUSD": {
+    "base": 11045,
+    "variant": 7079
+   },
+   "AUDUSD": {
+    "base": 8875,
+    "variant": 5905
+   }
+  },
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "sl_atr2.0は学習期間の赤字が縮む一方、検証期間の損益が+72k→+47kに減り判定保留。slを広げても質は上がらず不採用。次はperiod(10/30)や高ボラ+sl1.0など逆方向を試す。"
+ },
+ {
+  "id": 11,
+  "time": 1796343884,
+  "title": "MAクロスに高ボラ限定",
+  "hypothesis": "analyzeで低ボラが-3,150円/PF0.78。トレンド系のMAクロスは低ボラでダマシが多いと考えた",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 214,
+     "net": 46611,
+     "win_rate": 43.0,
+     "pf": 1.26,
+     "avg_win": 2455,
+     "avg_loss": -1469,
+     "expectancy": 218,
+     "ret_pct_per_pair": 3.33
+    },
+    "test": {
+     "n": 92,
+     "net": 37633,
+     "win_rate": 52.2,
+     "pf": 1.52,
+     "avg_win": 2306,
+     "avg_loss": -1660,
+     "expectancy": 409,
+     "ret_pct_per_pair": 2.69
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 73,
+     "net": 33717,
+     "win_rate": 49.3,
+     "pf": 1.61,
+     "avg_win": 2464,
+     "avg_loss": -1486,
+     "expectancy": 462,
+     "ret_pct_per_pair": 2.41
+    },
+    "test": {
+     "n": 47,
+     "net": 1344,
+     "win_rate": 44.7,
+     "pf": 1.03,
+     "avg_win": 2281,
+     "avg_loss": -1790,
+     "expectancy": 29,
+     "ret_pct_per_pair": 0.1
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 575,
+    "variant": -1379
+   },
+   "EURJPY": {
+    "base": 4882,
+    "variant": -2739
+   },
+   "GBPJPY": {
+    "base": 10197,
+    "variant": 1811
+   },
+   "AUDJPY": {
+    "base": 11638,
+    "variant": 8388
+   },
+   "EURUSD": {
+    "base": -5819,
+    "variant": -8025
+   },
+   "GBPUSD": {
+    "base": 9694,
+    "variant": 1650
+   },
+   "AUDUSD": {
+    "base": 6466,
+    "variant": 1638
+   }
+  },
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "MAクロスの高ボラ限定は件数が半減し検証PFが1.52→1.03に悪化。低ボラの負けは時間帯や売買方向の偏りが原因かも。次はMAクロスの買いのみ負け(買いPF0.61)を踏まえ方向別フィルタ、またはtrail_atrを試す。"
  }
 ]
