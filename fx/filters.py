@@ -56,7 +56,13 @@ def f_vol(bars, sig, value):
     return out
 
 
-FILTERS = {"f_session": f_session, "f_trend": f_trend, "f_vol": f_vol}
+def f_dir(bars, sig, value):
+    """"short" = 売りだけ / "long" = 買いだけ。"""
+    want = -1 if value == "short" else 1
+    return [s if s == want else 0 for s in sig]
+
+
+FILTERS = {"f_session": f_session, "f_trend": f_trend, "f_vol": f_vol, "f_dir": f_dir}
 
 
 def split_params(params):

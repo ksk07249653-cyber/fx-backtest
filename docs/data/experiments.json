@@ -2289,5 +2289,245 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "MAクロスへのf_trend=100は件数が約1/4に減り学習期間が+50k→-15kに悪化。トレンド絞り込みは過剰。不採用。次は売り限定など方向別の絞り込み(買いPF0.56)を試す。"
+ },
+ {
+  "id": 20,
+  "time": 1796415894,
+  "title": "MAクロスを売り限定",
+  "hypothesis": "実トレードで買いPF0.56・売りPF2.68と偏り。売りだけにすれば改善するか",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 213,
+     "net": 53095,
+     "win_rate": 37.1,
+     "pf": 1.32,
+     "avg_win": 2766,
+     "avg_loss": -1234,
+     "expectancy": 249,
+     "ret_pct_per_pair": 3.79
+    },
+    "test": {
+     "n": 98,
+     "net": 50015,
+     "win_rate": 44.9,
+     "pf": 1.85,
+     "avg_win": 2474,
+     "avg_loss": -1090,
+     "expectancy": 510,
+     "ret_pct_per_pair": 3.57
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 100,
+     "net": 55883,
+     "win_rate": 44.0,
+     "pf": 1.73,
+     "avg_win": 3008,
+     "avg_loss": -1366,
+     "expectancy": 559,
+     "ret_pct_per_pair": 3.99
+    },
+    "test": {
+     "n": 45,
+     "net": 59213,
+     "win_rate": 57.8,
+     "pf": 3.42,
+     "avg_win": 3220,
+     "avg_loss": -1290,
+     "expectancy": 1316,
+     "ret_pct_per_pair": 4.23
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 1763,
+    "variant": -2943
+   },
+   "EURJPY": {
+    "base": 10897,
+    "variant": 11039
+   },
+   "GBPJPY": {
+    "base": 15905,
+    "variant": 17693
+   },
+   "AUDJPY": {
+    "base": 10288,
+    "variant": 8151
+   },
+   "EURUSD": {
+    "base": 1131,
+    "variant": 9964
+   },
+   "GBPUSD": {
+    "base": 8344,
+    "variant": 9882
+   },
+   "AUDUSD": {
+    "base": 1687,
+    "variant": 5427
+   }
+  },
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善",
+  "adopted": true,
+  "lesson": "売り限定(f_dir=short)は学習PF1.32→1.73・検証PF1.85→3.42と両期間で改善。買いは弱い。MAクロスのgridをf_dir候補付きの8通りに再編(24通り以内)。次は他手法(RSI/ブレイクアウト)の売り限定を試す。"
+ },
+ {
+  "id": 21,
+  "time": 1796415906,
+  "title": "ブレイクアウト高ボラ限定",
+  "hypothesis": "ブレイクアウトは低ボラで負け(PF0.9)、高ボラはPF1.34。高ボラ限定で改善するか",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=20／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ブレイクアウト（lookback=20 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 306,
+     "net": 61348,
+     "win_rate": 47.7,
+     "pf": 1.2,
+     "avg_win": 2471,
+     "avg_loss": -1872,
+     "expectancy": 200,
+     "ret_pct_per_pair": 4.38
+    },
+    "test": {
+     "n": 152,
+     "net": -28978,
+     "win_rate": 38.8,
+     "pf": 0.83,
+     "avg_win": 2394,
+     "avg_loss": -1830,
+     "expectancy": -191,
+     "ret_pct_per_pair": -2.07
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 140,
+     "net": 96452,
+     "win_rate": 57.9,
+     "pf": 1.87,
+     "avg_win": 2562,
+     "avg_loss": -1883,
+     "expectancy": 689,
+     "ret_pct_per_pair": 6.89
+    },
+    "test": {
+     "n": 89,
+     "net": -37049,
+     "win_rate": 33.7,
+     "pf": 0.65,
+     "avg_win": 2343,
+     "avg_loss": -1819,
+     "expectancy": -416,
+     "ret_pct_per_pair": -2.65
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -8584,
+    "variant": -5872
+   },
+   "EURJPY": {
+    "base": -10315,
+    "variant": -9258
+   },
+   "GBPJPY": {
+    "base": -8674,
+    "variant": -9038
+   },
+   "AUDJPY": {
+    "base": -7690,
+    "variant": -3411
+   },
+   "EURUSD": {
+    "base": 6582,
+    "variant": -1224
+   },
+   "GBPUSD": {
+    "base": 2729,
+    "variant": -6153
+   },
+   "AUDUSD": {
+    "base": -3026,
+    "variant": -2093
+   }
+  },
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "高ボラ限定は学習PF1.2→1.87だが検証PF0.83→0.65と悪化、判定保留。不採用。ブレイクアウト自体が検証期間で不調。次は売り限定(f_dir=short)を試す。"
  }
 ]

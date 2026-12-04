@@ -139,7 +139,7 @@ STRATEGIES = {
     "ma_cross": {
         "label": "移動平均クロス",
         "func": ma_cross,
-        "grid": [p for p in _grid(fast=[5, 10, 20], slow=[30, 50, 100]) if p["fast"] < p["slow"]],
+        "grid": [dict(fast=f, slow=sl, **d) for f, sl in [(5, 30), (5, 50), (10, 30), (10, 50)] for d in ({}, {"f_dir": "short"})],
         "exits": [
             {"sl_atr": 1.5, "tp_atr": 2.0},
             {"sl_atr": 2.0, "tp_atr": 3.0},
