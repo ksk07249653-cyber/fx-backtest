@@ -120,6 +120,11 @@ STRATEGIES = {
         "label": "移動平均クロス",
         "func": ma_cross,
         "grid": [p for p in _grid(fast=[5, 10, 20], slow=[30, 50, 100]) if p["fast"] < p["slow"]],
+        "exits": [
+            {"sl_atr": 1.5, "tp_atr": 2.0},
+            {"sl_atr": 2.0, "tp_atr": 3.0},
+            {"sl_atr": 1.5, "tp_atr": 3.0, "trail_atr": 1.5},
+        ],
     },
     "rsi_reversion": {
         "label": "RSI逆張り",

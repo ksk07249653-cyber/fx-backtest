@@ -1219,5 +1219,40 @@
   "balance_after": 208502,
   "run_id": 63,
   "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDJPY",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 4000,
+  "entry_t": 1796331600,
+  "entry_px": 106.551,
+  "sl": 106.12542,
+  "tp": 107.18936,
+  "entry_atr": 0.21278762817382812,
+  "bars_held": 6,
+  "ctx": {
+   "hour": 6,
+   "session": "早朝",
+   "trend": "上昇",
+   "vol": "高"
+  },
+  "id": 36,
+  "exit_t": 1796353200,
+  "exit_px": 106.23,
+  "reason": "反対シグナル",
+  "pnl": -1284,
+  "pips": -32.1,
+  "balance_after": 207218,
+  "run_id": 66,
+  "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）"
  }
 ]

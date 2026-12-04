@@ -16045,5 +16045,253 @@
   "active_changed": true,
   "errors": [],
   "note": "ドル円は160.9円と上昇トレンドで、日米財務相会談を経て介入警戒が続く。本日の米雇用統計が焦点。EURUSDはISM上振れのドル高で1.08台前半、GBPは1.30台前半でBOE副総裁発言が重し。今回は新規決済0件で損益±0、残高208,502円。改善実験はボリンジャー高ボラ+sl2.0が判定保留、MAクロス高ボラ限定が悪化でいずれも不採用。"
+ },
+ {
+  "run_id": 66,
+  "time": 1796358273,
+  "elapsed_s": 0.7,
+  "bars_processed": 16,
+  "trade_ids": [
+   36
+  ],
+  "trades": 1,
+  "pnl": -1284,
+  "wins": 0,
+  "balance": 207218,
+  "equity": 207238,
+  "open_positions": 1,
+  "tested": 490,
+  "passed": 85,
+  "top": [
+   {
+    "pair": "AUDUSD",
+    "label": "RSI(2)押し目",
+    "desc": "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）",
+    "score": 15.1,
+    "train": {
+     "trades": 20,
+     "net": 24644,
+     "ret_pct": 12.32,
+     "win_rate": 65.0,
+     "pf": 2.78,
+     "max_dd_pct": 1.94
+    },
+    "test": {
+     "trades": 12,
+     "net": 9063,
+     "ret_pct": 4.53,
+     "win_rate": 58.3,
+     "pf": 1.96,
+     "max_dd_pct": 2.82
+    }
+   },
+   {
+    "pair": "EURUSD",
+    "label": "RSI逆張り",
+    "desc": "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）",
+    "score": 14.2,
+    "train": {
+     "trades": 15,
+     "net": 20573,
+     "ret_pct": 10.29,
+     "win_rate": 73.3,
+     "pf": 3.44,
+     "max_dd_pct": 1.0
+    },
+    "test": {
+     "trades": 5,
+     "net": 8524,
+     "ret_pct": 4.26,
+     "win_rate": 80.0,
+     "pf": 5.46,
+     "max_dd_pct": 0.92
+    }
+   },
+   {
+    "pair": "AUDJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）",
+    "score": 12.73,
+    "train": {
+     "trades": 25,
+     "net": 23846,
+     "ret_pct": 11.92,
+     "win_rate": 52.0,
+     "pf": 2.62,
+     "max_dd_pct": 2.66
+    },
+    "test": {
+     "trades": 10,
+     "net": 7641,
+     "ret_pct": 3.82,
+     "win_rate": 50.0,
+     "pf": 2.4,
+     "max_dd_pct": 1.32
+    }
+   },
+   {
+    "pair": "GBPUSD",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+    "score": 12.57,
+    "train": {
+     "trades": 19,
+     "net": 17609,
+     "ret_pct": 8.8,
+     "win_rate": 63.2,
+     "pf": 2.6,
+     "max_dd_pct": 1.79
+    },
+    "test": {
+     "trades": 12,
+     "net": 9694,
+     "ret_pct": 4.85,
+     "win_rate": 58.3,
+     "pf": 2.26,
+     "max_dd_pct": 1.61
+    }
+   },
+   {
+    "pair": "AUDUSD",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）",
+    "score": 12.37,
+    "train": {
+     "trades": 19,
+     "net": 17322,
+     "ret_pct": 8.66,
+     "win_rate": 57.9,
+     "pf": 2.5,
+     "max_dd_pct": 1.73
+    },
+    "test": {
+     "trades": 10,
+     "net": 7816,
+     "ret_pct": 3.91,
+     "win_rate": 60.0,
+     "pf": 2.0,
+     "max_dd_pct": 2.82
+    }
+   },
+   {
+    "pair": "AUDUSD",
+    "label": "RSI(2)押し目",
+    "desc": "RSI(2)押し目（trend=100 low=10 high=80／損切りATR×2.0・利確ATR×3.0）",
+    "score": 11.87,
+    "train": {
+     "trades": 21,
+     "net": 17124,
+     "ret_pct": 8.56,
+     "win_rate": 57.1,
+     "pf": 2.0,
+     "max_dd_pct": 2.65
+    },
+    "test": {
+     "trades": 13,
+     "net": 7119,
+     "ret_pct": 3.56,
+     "win_rate": 53.8,
+     "pf": 1.63,
+     "max_dd_pct": 3.74
+    }
+   },
+   {
+    "pair": "AUDJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+    "score": 11.46,
+    "train": {
+     "trades": 25,
+     "net": 16030,
+     "ret_pct": 8.02,
+     "win_rate": 52.0,
+     "pf": 1.87,
+     "max_dd_pct": 3.86
+    },
+    "test": {
+     "trades": 10,
+     "net": 9534,
+     "ret_pct": 4.77,
+     "win_rate": 60.0,
+     "pf": 2.69,
+     "max_dd_pct": 0.94
+    }
+   },
+   {
+    "pair": "AUDJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=10 slow=30／損切りATR×2.0・利確ATR×3.0）",
+    "score": 11.33,
+    "train": {
+     "trades": 21,
+     "net": 15857,
+     "ret_pct": 7.93,
+     "win_rate": 52.4,
+     "pf": 2.28,
+     "max_dd_pct": 1.74
+    },
+    "test": {
+     "trades": 10,
+     "net": 7813,
+     "ret_pct": 3.91,
+     "win_rate": 50.0,
+     "pf": 2.34,
+     "max_dd_pct": 1.25
+    }
+   },
+   {
+    "pair": "AUDUSD",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+    "score": 10.77,
+    "train": {
+     "trades": 23,
+     "net": 16383,
+     "ret_pct": 8.19,
+     "win_rate": 56.5,
+     "pf": 1.92,
+     "max_dd_pct": 3.97
+    },
+    "test": {
+     "trades": 14,
+     "net": 6466,
+     "ret_pct": 3.23,
+     "win_rate": 50.0,
+     "pf": 1.57,
+     "max_dd_pct": 4.15
+    }
+   },
+   {
+    "pair": "AUDUSD",
+    "label": "RSI(2)押し目",
+    "desc": "RSI(2)押し目（trend=100 low=10 high=80／損切りATR×1.5・利確ATR×2.0）",
+    "score": 10.4,
+    "train": {
+     "trades": 25,
+     "net": 14557,
+     "ret_pct": 7.28,
+     "win_rate": 56.0,
+     "pf": 1.68,
+     "max_dd_pct": 2.44
+    },
+    "test": {
+     "trades": 17,
+     "net": 6809,
+     "ret_pct": 3.4,
+     "win_rate": 52.9,
+     "pf": 1.42,
+     "max_dd_pct": 5.73
+    }
+   }
+  ],
+  "active": [
+   "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）［AUDUSD］",
+   "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）［EURUSD］",
+   "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）［AUDJPY］",
+   "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）［GBPUSD］"
+  ],
+  "active_changed": true,
+  "errors": [],
+  "note": "米ドルは21か月高値圏で来週のFOMCは0.25%利上げ織り込み、EUR/USDは6営業日続落し1.08付近。USD/JPYは161付近で介入警戒、AUD/USDは0.66割れ。今回は1件決済で-1,284円、残高207,218円。実験#12(MAクロス+トレイリング)は検証PF1.47→1.90で改善のため採用、#13(保有24本上限)は悪化で不採用。本日のNFPで急変動に注意。"
  }
 ]

@@ -1316,5 +1316,247 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "MAクロスの高ボラ限定は件数が半減し検証PFが1.52→1.03に悪化。低ボラの負けは時間帯や売買方向の偏りが原因かも。次はMAクロスの買いのみ負け(買いPF0.61)を踏まえ方向別フィルタ、またはtrail_atrを試す。"
+ },
+ {
+  "id": 12,
+  "time": 1796358283,
+  "title": "MAクロスにトレイリング",
+  "hypothesis": "反対シグナル決済が負け(PF0.16)。トレイリングで利を守れば改善するか",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 213,
+     "net": 43257,
+     "win_rate": 42.7,
+     "pf": 1.24,
+     "avg_win": 2445,
+     "avg_loss": -1469,
+     "expectancy": 203,
+     "ret_pct_per_pair": 3.09
+    },
+    "test": {
+     "n": 93,
+     "net": 35004,
+     "win_rate": 50.5,
+     "pf": 1.47,
+     "avg_win": 2340,
+     "avg_loss": -1630,
+     "expectancy": 376,
+     "ret_pct_per_pair": 2.5
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 213,
+     "net": 51121,
+     "win_rate": 37.1,
+     "pf": 1.31,
+     "avg_win": 2741,
+     "avg_loss": -1234,
+     "expectancy": 240,
+     "ret_pct_per_pair": 3.65
+    },
+    "test": {
+     "n": 93,
+     "net": 50894,
+     "win_rate": 46.2,
+     "pf": 1.9,
+     "avg_win": 2492,
+     "avg_loss": -1125,
+     "expectancy": 547,
+     "ret_pct_per_pair": 3.64
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 50,
+    "variant": 3288
+   },
+   "EURJPY": {
+    "base": 4882,
+    "variant": 10972
+   },
+   "GBPJPY": {
+    "base": 10197,
+    "variant": 15437
+   },
+   "AUDJPY": {
+    "base": 9534,
+    "variant": 8961
+   },
+   "EURUSD": {
+    "base": -5819,
+    "variant": 1723
+   },
+   "GBPUSD": {
+    "base": 9694,
+    "variant": 8826
+   },
+   "AUDUSD": {
+    "base": 6466,
+    "variant": 1687
+   }
+  },
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善",
+  "adopted": true,
+  "lesson": "MAクロスにtp3.0+trail1.5を足すと学習・検証とも改善(検証PF1.47→1.90)。反対シグナル負けをトレイリングが補う。exitsに追加。次は他手法へのtrail適用やtrail1.0を試す。"
+ },
+ {
+  "id": 13,
+  "time": 1796358283,
+  "title": "ボリンジャー高ボラに保有24本上限",
+  "hypothesis": "48時間超が負け(PF0.78)。高ボラボリンジャーに時間切れを足すと改善するか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0,
+    "max_bars": 24
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0・最長24本）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 129,
+     "net": -4253,
+     "win_rate": 41.9,
+     "pf": 0.97,
+     "avg_win": 2461,
+     "avg_loss": -1828,
+     "expectancy": -33,
+     "ret_pct_per_pair": -0.3
+    },
+    "test": {
+     "n": 67,
+     "net": 71215,
+     "win_rate": 67.2,
+     "pf": 2.78,
+     "avg_win": 2471,
+     "avg_loss": -1817,
+     "expectancy": 1063,
+     "ret_pct_per_pair": 5.09
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 129,
+     "net": -11118,
+     "win_rate": 41.9,
+     "pf": 0.92,
+     "avg_win": 2254,
+     "avg_loss": -1771,
+     "expectancy": -86,
+     "ret_pct_per_pair": -0.79
+    },
+    "test": {
+     "n": 67,
+     "net": 63207,
+     "win_rate": 65.7,
+     "pf": 2.56,
+     "avg_win": 2355,
+     "avg_loss": -1757,
+     "expectancy": 943,
+     "ret_pct_per_pair": 4.51
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 11238,
+    "variant": 7592
+   },
+   "EURJPY": {
+    "base": 19886,
+    "variant": 17243
+   },
+   "GBPJPY": {
+    "base": 7013,
+    "variant": 7013
+   },
+   "AUDJPY": {
+    "base": 5824,
+    "variant": 5824
+   },
+   "EURUSD": {
+    "base": 10058,
+    "variant": 8339
+   },
+   "GBPUSD": {
+    "base": 10763,
+    "variant": 10763
+   },
+   "AUDUSD": {
+    "base": 6433,
+    "variant": 6433
+   }
+  },
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "max_bars24は両期間で悪化。高ボラボリンジャーは長く持つ方が良い。時間切れは不採用。次は売り買い方向別の絞り込みやRSI逆張りへの高ボラ限定を試す。"
  }
 ]
