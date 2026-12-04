@@ -1803,5 +1803,251 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "トレール1.0は両期間で悪化(検証PF1.94→1.58)。締めすぎると利が伸びない。trail1.5維持。次はtrail2.0や他手法へのtrail適用を試す。"
+ },
+ {
+  "id": 16,
+  "time": 1796387095,
+  "title": "RSI逆張り高ボラにsl2.0・tp3.0",
+  "hypothesis": "実験14でRSI逆張りの高ボラ限定は検証期間PF改善だが学習期間が赤字のまま。損切りを広げ利確も伸ばせば学習期間の赤字が縮むと考えた",
+  "base": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 41,
+     "net": -1771,
+     "win_rate": 41.5,
+     "pf": 0.96,
+     "avg_win": 2439,
+     "avg_loss": -1801,
+     "expectancy": -43,
+     "ret_pct_per_pair": -0.13
+    },
+    "test": {
+     "n": 23,
+     "net": 40512,
+     "win_rate": 82.6,
+     "pf": 6.65,
+     "avg_win": 2509,
+     "avg_loss": -1792,
+     "expectancy": 1761,
+     "ret_pct_per_pair": 2.89
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 40,
+     "net": -6428,
+     "win_rate": 35.0,
+     "pf": 0.85,
+     "avg_win": 2683,
+     "avg_loss": -1692,
+     "expectancy": -161,
+     "ret_pct_per_pair": -0.46
+    },
+    "test": {
+     "n": 23,
+     "net": 39309,
+     "win_rate": 78.3,
+     "pf": 5.29,
+     "avg_win": 2693,
+     "avg_loss": -1835,
+     "expectancy": 1709,
+     "ret_pct_per_pair": 2.81
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -1272,
+    "variant": -820
+   },
+   "EURJPY": {
+    "base": 10435,
+    "variant": 10981
+   },
+   "GBPJPY": {
+    "base": 2665,
+    "variant": 3208
+   },
+   "AUDJPY": {
+    "base": 3043,
+    "variant": 4040
+   },
+   "EURUSD": {
+    "base": 10436,
+    "variant": 10543
+   },
+   "GBPUSD": {
+    "base": 9897,
+    "variant": 5817
+   },
+   "AUDUSD": {
+    "base": 5308,
+    "variant": 5540
+   }
+  },
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "sl2.0・tp3.0は両期間で悪化(検証PF6.65→5.29)。RSI逆張りは広げず1.5/2.0維持。次はsl1.0など狭める方向か、period/閾値(low20等)を試す。"
+ },
+ {
+  "id": 17,
+  "time": 1796387095,
+  "title": "MAクロスのトレール2.0",
+  "hypothesis": "実験15でtrail1.0は悪化。逆方向のtrail2.0で利を伸ばせるか確認",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 2.0
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 215,
+     "net": 50573,
+     "win_rate": 36.7,
+     "pf": 1.3,
+     "avg_win": 2756,
+     "avg_loss": -1229,
+     "expectancy": 235,
+     "ret_pct_per_pair": 3.61
+    },
+    "test": {
+     "n": 93,
+     "net": 51704,
+     "win_rate": 46.2,
+     "pf": 1.91,
+     "avg_win": 2521,
+     "avg_loss": -1134,
+     "expectancy": 556,
+     "ret_pct_per_pair": 3.69
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 215,
+     "net": 47246,
+     "win_rate": 33.0,
+     "pf": 1.25,
+     "avg_win": 3304,
+     "avg_loss": -1301,
+     "expectancy": 220,
+     "ret_pct_per_pair": 3.37
+    },
+    "test": {
+     "n": 93,
+     "net": 44195,
+     "win_rate": 41.9,
+     "pf": 1.64,
+     "avg_win": 2908,
+     "avg_loss": -1282,
+     "expectancy": 475,
+     "ret_pct_per_pair": 3.16
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 2771,
+    "variant": 1214
+   },
+   "EURJPY": {
+    "base": 10972,
+    "variant": 10007
+   },
+   "GBPJPY": {
+    "base": 15437,
+    "variant": 12775
+   },
+   "AUDJPY": {
+    "base": 10288,
+    "variant": 14051
+   },
+   "EURUSD": {
+    "base": 1723,
+    "variant": -2906
+   },
+   "GBPUSD": {
+    "base": 8826,
+    "variant": 6246
+   },
+   "AUDUSD": {
+    "base": 1687,
+    "variant": 2808
+   }
+  },
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "trail2.0は両期間で悪化(検証PF1.91→1.64)。trail1.0も悪化済みなのでtrail1.5が最適。MAクロスのトレールは調整終了。次は他手法(ブレイクアウト等)へのtrail適用か売り買い方向別の絞り込みを試す。"
  }
 ]

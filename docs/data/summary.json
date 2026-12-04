@@ -1,14 +1,16 @@
 {
- "updated": 1796372680,
+ "updated": 1796387122,
  "initial_balance": 200000,
  "leverage": 10,
- "balance": 207218,
- "unrealized": 2060,
- "equity": 209278,
- "open_positions": [
+ "balance": 210192,
+ "unrealized": 0,
+ "equity": 210192,
+ "open_positions": [],
+ "active": [
   {
    "pair": "AUDJPY",
    "strat": "ma_cross",
+   "label": "移動平均クロス",
    "params": {
     "fast": 5,
     "slow": 30
@@ -17,27 +19,10 @@
     "sl_atr": 2.0,
     "tp_atr": 3.0
    },
-   "side": -1,
-   "units": 5000,
-   "entry_t": 1796353200,
-   "entry_px": 106.23,
-   "sl": 106.62658,
-   "tp": 105.63514,
-   "entry_atr": 0.1982863289969308,
-   "bars_held": 5,
-   "ctx": {
-    "hour": 12,
-    "session": "東京",
-    "trend": "上昇",
-    "vol": "高"
-   },
    "key": "AUDJPY|ma_cross|fast=5,slow=30|sl_atr=2.0/tp_atr=3.0",
-   "unrealized": 2060,
-   "last_px": 105.818,
-   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）"
-  }
- ],
- "active": [
+   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）",
+   "score": 17.03
+  },
   {
    "pair": "AUDUSD",
    "strat": "rsi2_pullback",
@@ -54,22 +39,6 @@
    "key": "AUDUSD|rsi2_pullback|high=80,low=10,trend=200|sl_atr=2.0/tp_atr=3.0",
    "desc": "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）",
    "score": 16.8
-  },
-  {
-   "pair": "AUDJPY",
-   "strat": "ma_cross",
-   "label": "移動平均クロス",
-   "params": {
-    "fast": 5,
-    "slow": 30
-   },
-   "exit": {
-    "sl_atr": 2.0,
-    "tp_atr": 3.0
-   },
-   "key": "AUDJPY|ma_cross|fast=5,slow=30|sl_atr=2.0/tp_atr=3.0",
-   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）",
-   "score": 16.13
   },
   {
    "pair": "EURUSD",
@@ -107,14 +76,14 @@
    "score": 12.87
   }
  ],
- "run_count": 67,
+ "run_count": 69,
  "started": 1795082569,
  "total": {
-  "trades": 36,
-  "net": 7218,
-  "ret_pct": 3.61,
-  "win_rate": 47.2,
-  "pf": 1.25,
+  "trades": 37,
+  "net": 10192,
+  "ret_pct": 5.1,
+  "win_rate": 48.6,
+  "pf": 1.36,
   "max_dd_pct": 2.86
  }
 }

@@ -107,6 +107,26 @@ def rsi2_pullback(bars, trend, low, high):
     return sig
 
 
+def bb_squeeze(bars, period, look):
+    """ボリンジャー・スクイーズ（ボラ収縮後の拡大）: 直前のバンド幅が過去look本で最小級
+    （最小の1.1倍以内）のとき、終値が前足の+2σを上抜けで買い、-2σを下抜けで売り。"""
+    c = [b["c"] for b in bars]
+    m, sd = sma(c, period), stdev(c, period)
+    w = [None if (m[i] is None or sd[i] is None or m[i] == 0) else 4 * sd[i] / m[i] for i in range(len(c))]
+    sig = [0] * len(c)
+    for i in range(period + look, len(c)):
+        win = w[i - 1 - look:i]
+        if w[i - 1] is None or any(x is None for x in win):
+            continue
+        if w[i - 1] > min(win) * 1.1:
+            continue
+        if c[i] > m[i - 1] + 2 * sd[i - 1]:
+            sig[i] = 1
+        elif c[i] < m[i - 1] - 2 * sd[i - 1]:
+            sig[i] = -1
+    return sig
+
+
 def _grid(**axes):
     keys = list(axes)
     out = [{}]
@@ -140,6 +160,11 @@ STRATEGIES = {
         "label": "RSI(2)押し目",
         "func": rsi2_pullback,
         "grid": _grid(trend=[100, 200], low=[10, 20], high=[80, 90]),
+    },
+    "bb_squeeze": {
+        "label": "ボリンジャー・スクイーズ",
+        "func": bb_squeeze,
+        "grid": _grid(period=[20, 40], look=[60, 120, 240]),
     },
     "bollinger_reversion": {
         "label": "ボリンジャー逆張り",
