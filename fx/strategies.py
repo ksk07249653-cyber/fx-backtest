@@ -154,7 +154,7 @@ STRATEGIES = {
     "breakout": {
         "label": "ブレイクアウト",
         "func": breakout,
-        "grid": _grid(lookback=[20, 40, 60, 120]),
+        "grid": [dict(lookback=lb, **d) for lb in [20, 40, 60, 120] for d in ({}, {"f_dir": "short"})],
     },
     "rsi2_pullback": {
         "label": "RSI(2)押し目",

@@ -1,10 +1,10 @@
 {
- "updated": 1796415882,
+ "updated": 1796603080,
  "initial_balance": 200000,
  "leverage": 10,
  "balance": 210192,
- "unrealized": 318,
- "equity": 210510,
+ "unrealized": -34,
+ "equity": 210158,
  "open_positions": [
   {
    "pair": "GBPUSD",
@@ -25,7 +25,7 @@
    "sl": 1.29817,
    "tp": 1.30497,
    "entry_atr": 0.0016694239207676478,
-   "bars_held": 5,
+   "bars_held": 8,
    "ctx": {
     "hour": 0,
     "session": "NY",
@@ -34,8 +34,8 @@
    },
    "trailed": true,
    "key": "GBPUSD|ma_cross|fast=5,slow=30|sl_atr=1.5/tp_atr=3.0/trail_atr=1.5",
-   "unrealized": -482,
-   "last_px": 1.29936,
+   "unrealized": -903,
+   "last_px": 1.29884,
    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
   },
   {
@@ -57,7 +57,7 @@
    "sl": 0.66226,
    "tp": 0.6558,
    "entry_atr": 0.0012906193733215332,
-   "bars_held": 6,
+   "bars_held": 10,
    "ctx": {
     "hour": 23,
     "session": "NY",
@@ -65,8 +65,8 @@
     "vol": "高"
    },
    "key": "AUDUSD|rsi2_pullback|high=80,low=10,trend=200|sl_atr=2.0/tp_atr=3.0",
-   "unrealized": 800,
-   "last_px": 0.65867,
+   "unrealized": 869,
+   "last_px": 0.65859,
    "desc": "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）"
   }
  ],
@@ -86,7 +86,7 @@
    },
    "key": "AUDUSD|rsi2_pullback|high=80,low=10,trend=200|sl_atr=2.0/tp_atr=3.0",
    "desc": "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）",
-   "score": 18.2
+   "score": 14.3
   },
   {
    "pair": "AUDJPY",
@@ -102,7 +102,7 @@
    },
    "key": "AUDJPY|ma_cross|fast=5,slow=30|sl_atr=2.0/tp_atr=3.0",
    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）",
-   "score": 17.73
+   "score": 13.86
   },
   {
    "pair": "GBPUSD",
@@ -114,12 +114,11 @@
    },
    "exit": {
     "sl_atr": 1.5,
-    "tp_atr": 3.0,
-    "trail_atr": 1.5
+    "tp_atr": 2.0
    },
-   "key": "GBPUSD|ma_cross|fast=5,slow=30|sl_atr=1.5/tp_atr=3.0/trail_atr=1.5",
-   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
-   "score": 13.66
+   "key": "GBPUSD|ma_cross|fast=5,slow=30|sl_atr=1.5/tp_atr=2.0",
+   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+   "score": 12.23
   },
   {
    "pair": "EURUSD",
@@ -137,10 +136,10 @@
    },
    "key": "EURUSD|rsi_reversion|high=70,low=25,period=14,trend=0|sl_atr=1.5/tp_atr=2.0",
    "desc": "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）",
-   "score": 12.99
+   "score": 10.83
   }
  ],
- "run_count": 71,
+ "run_count": 72,
  "started": 1795082569,
  "total": {
   "trades": 37,

@@ -2529,5 +2529,243 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "高ボラ限定は学習PF1.2→1.87だが検証PF0.83→0.65と悪化、判定保留。不採用。ブレイクアウト自体が検証期間で不調。次は売り限定(f_dir=short)を試す。"
+ },
+ {
+  "id": 22,
+  "time": 1796603091,
+  "title": "ブレイクアウト売り限定",
+  "hypothesis": "実トレードで買いPF0.56・売りPF2.68。MAクロスは売り限定で改善済み。ブレイクアウト(-1,994円)も売り限定にすれば改善するか",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=20／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ブレイクアウト（lookback=20 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 309,
+     "net": 61609,
+     "win_rate": 47.9,
+     "pf": 1.21,
+     "avg_win": 2445,
+     "avg_loss": -1865,
+     "expectancy": 199,
+     "ret_pct_per_pair": 4.4
+    },
+    "test": {
+     "n": 150,
+     "net": -25461,
+     "win_rate": 38.7,
+     "pf": 0.85,
+     "avg_win": 2449,
+     "avg_loss": -1820,
+     "expectancy": -170,
+     "ret_pct_per_pair": -1.82
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 166,
+     "net": 73693,
+     "win_rate": 53.0,
+     "pf": 1.5,
+     "avg_win": 2516,
+     "avg_loss": -1894,
+     "expectancy": 444,
+     "ret_pct_per_pair": 5.26
+    },
+    "test": {
+     "n": 84,
+     "net": 2848,
+     "win_rate": 44.0,
+     "pf": 1.03,
+     "avg_win": 2450,
+     "avg_loss": -1868,
+     "expectancy": 34,
+     "ret_pct_per_pair": 0.2
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -8782,
+    "variant": -6021
+   },
+   "EURJPY": {
+    "base": -10315,
+    "variant": -2934
+   },
+   "GBPJPY": {
+    "base": -8806,
+    "variant": -4397
+   },
+   "AUDJPY": {
+    "base": -7690,
+    "variant": -3233
+   },
+   "EURUSD": {
+    "base": 8683,
+    "variant": 11334
+   },
+   "GBPUSD": {
+    "base": 4475,
+    "variant": 8525
+   },
+   "AUDUSD": {
+    "base": -3026,
+    "variant": -426
+   }
+  },
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善",
+  "adopted": true,
+  "lesson": "売り限定は学習PF1.21→1.5・検証PF0.85→1.03と両期間で改善。ブレイクアウトのgridをf_dir=short候補付き8通りに再編。次はlookback40/60でも売り限定が効くか、高ボラとの併用を確認。"
+ },
+ {
+  "id": 23,
+  "time": 1796603091,
+  "title": "ボリンジャー逆張り売り限定",
+  "hypothesis": "売りがPF2.68と強く、ボリンジャー逆張りも好調。売り限定でさらに改善するか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 293,
+     "net": -30031,
+     "win_rate": 41.6,
+     "pf": 0.91,
+     "avg_win": 2346,
+     "avg_loss": -1850,
+     "expectancy": -102,
+     "ret_pct_per_pair": -2.15
+    },
+    "test": {
+     "n": 122,
+     "net": 50503,
+     "win_rate": 54.9,
+     "pf": 1.49,
+     "avg_win": 2280,
+     "avg_loss": -1859,
+     "expectancy": 414,
+     "ret_pct_per_pair": 3.61
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 132,
+     "net": -8364,
+     "win_rate": 42.4,
+     "pf": 0.94,
+     "avg_win": 2382,
+     "avg_loss": -1865,
+     "expectancy": -63,
+     "ret_pct_per_pair": -0.6
+    },
+    "test": {
+     "n": 53,
+     "net": 30682,
+     "win_rate": 56.6,
+     "pf": 1.74,
+     "avg_win": 2401,
+     "avg_loss": -1798,
+     "expectancy": 579,
+     "ret_pct_per_pair": 2.19
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 5135,
+    "variant": 2969
+   },
+   "EURJPY": {
+    "base": 15116,
+    "variant": 10666
+   },
+   "GBPJPY": {
+    "base": 6114,
+    "variant": 8964
+   },
+   "AUDJPY": {
+    "base": 4326,
+    "variant": 2126
+   },
+   "EURUSD": {
+    "base": 19355,
+    "variant": 10881
+   },
+   "GBPUSD": {
+    "base": -623,
+    "variant": 3708
+   },
+   "AUDUSD": {
+    "base": 1080,
+    "variant": -8632
+   }
+  },
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "売り限定は検証PF1.49→1.74だが学習期間は赤字のまま(PF0.94)で判定保留。件数も半減。不採用。次はk=2.5や高ボラ併用での売り限定、または学習期間の赤字原因(低ボラ)の確認。"
  }
 ]
