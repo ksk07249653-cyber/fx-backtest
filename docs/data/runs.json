@@ -17771,5 +17771,253 @@
   "active_changed": true,
   "errors": [],
   "note": "直近ニュースの検索では今週分の最新情報を取得できず、ニュース面は未確認。実トレードは37件で+10,192円(PF1.36)、売りが好調で買いが不調。今回の改善実験: ブレイクアウト売り限定は学習・検証の両期間で改善し、候補として取り入れた。ボリンジャー逆張り売り限定は学習期間が赤字のままで判定保留。"
+ },
+ {
+  "run_id": 73,
+  "time": 1796617478,
+  "elapsed_s": 1.4,
+  "bars_processed": 20,
+  "trade_ids": [
+   38
+  ],
+  "trades": 1,
+  "pnl": -1439,
+  "wins": 0,
+  "balance": 208753,
+  "equity": 209623,
+  "open_positions": 1,
+  "tested": 672,
+  "passed": 115,
+  "top": [
+   {
+    "pair": "AUDJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）",
+    "score": 13.73,
+    "train": {
+     "trades": 21,
+     "net": 19220,
+     "ret_pct": 9.61,
+     "win_rate": 52.4,
+     "pf": 2.51,
+     "max_dd_pct": 2.86
+    },
+    "test": {
+     "trades": 10,
+     "net": 10630,
+     "ret_pct": 5.32,
+     "win_rate": 60.0,
+     "pf": 2.95,
+     "max_dd_pct": 1.32
+    }
+   },
+   {
+    "pair": "AUDJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+    "score": 13.6,
+    "train": {
+     "trades": 10,
+     "net": 19842,
+     "ret_pct": 9.92,
+     "win_rate": 70.0,
+     "pf": 5.68,
+     "max_dd_pct": 0.97
+    },
+    "test": {
+     "trades": 5,
+     "net": 8151,
+     "ret_pct": 4.08,
+     "win_rate": 80.0,
+     "pf": 5.44,
+     "max_dd_pct": 0.9
+    }
+   },
+   {
+    "pair": "AUDJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+    "score": 13.56,
+    "train": {
+     "trades": 10,
+     "net": 18989,
+     "ret_pct": 9.49,
+     "win_rate": 80.0,
+     "pf": 5.7,
+     "max_dd_pct": 0.99
+    },
+    "test": {
+     "trades": 5,
+     "net": 9688,
+     "ret_pct": 4.84,
+     "win_rate": 80.0,
+     "pf": 6.51,
+     "max_dd_pct": 0.87
+    }
+   },
+   {
+    "pair": "AUDJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=10 slow=30／損切りATR×2.0・利確ATR×3.0）",
+    "score": 12.73,
+    "train": {
+     "trades": 19,
+     "net": 17819,
+     "ret_pct": 8.91,
+     "win_rate": 52.6,
+     "pf": 2.63,
+     "max_dd_pct": 1.72
+    },
+    "test": {
+     "trades": 10,
+     "net": 10802,
+     "ret_pct": 5.4,
+     "win_rate": 60.0,
+     "pf": 2.85,
+     "max_dd_pct": 1.25
+    }
+   },
+   {
+    "pair": "GBPUSD",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+    "score": 11.83,
+    "train": {
+     "trades": 17,
+     "net": 17811,
+     "ret_pct": 8.91,
+     "win_rate": 64.7,
+     "pf": 3.02,
+     "max_dd_pct": 1.8
+    },
+    "test": {
+     "trades": 11,
+     "net": 7099,
+     "ret_pct": 3.55,
+     "win_rate": 54.5,
+     "pf": 1.89,
+     "max_dd_pct": 1.62
+    }
+   },
+   {
+    "pair": "AUDJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+    "score": 11.8,
+    "train": {
+     "trades": 10,
+     "net": 16516,
+     "ret_pct": 8.26,
+     "win_rate": 80.0,
+     "pf": 4.94,
+     "max_dd_pct": 0.98
+    },
+    "test": {
+     "trades": 5,
+     "net": 8051,
+     "ret_pct": 4.03,
+     "win_rate": 80.0,
+     "pf": 5.39,
+     "max_dd_pct": 0.9
+    }
+   },
+   {
+    "pair": "AUDUSD",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）",
+    "score": 11.74,
+    "train": {
+     "trades": 17,
+     "net": 16433,
+     "ret_pct": 8.22,
+     "win_rate": 58.8,
+     "pf": 2.71,
+     "max_dd_pct": 1.74
+    },
+    "test": {
+     "trades": 10,
+     "net": 7816,
+     "ret_pct": 3.91,
+     "win_rate": 60.0,
+     "pf": 2.0,
+     "max_dd_pct": 2.82
+    }
+   },
+   {
+    "pair": "AUDUSD",
+    "label": "ブレイクアウト",
+    "desc": "ブレイクアウト（lookback=60 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+    "score": 10.96,
+    "train": {
+     "trades": 20,
+     "net": 15339,
+     "ret_pct": 7.67,
+     "win_rate": 60.0,
+     "pf": 1.97,
+     "max_dd_pct": 2.82
+    },
+    "test": {
+     "trades": 11,
+     "net": 9503,
+     "ret_pct": 4.75,
+     "win_rate": 63.6,
+     "pf": 2.14,
+     "max_dd_pct": 1.17
+    }
+   },
+   {
+    "pair": "EURUSD",
+    "label": "RSI逆張り",
+    "desc": "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）",
+    "score": 10.83,
+    "train": {
+     "trades": 13,
+     "net": 15159,
+     "ret_pct": 7.58,
+     "win_rate": 69.2,
+     "pf": 2.89,
+     "max_dd_pct": 0.98
+    },
+    "test": {
+     "trades": 5,
+     "net": 8524,
+     "ret_pct": 4.26,
+     "win_rate": 80.0,
+     "pf": 5.46,
+     "max_dd_pct": 0.92
+    }
+   },
+   {
+    "pair": "AUDUSD",
+    "label": "RSI(2)押し目",
+    "desc": "RSI(2)押し目（trend=100 low=10 high=90／損切りATR×2.0・利確ATR×3.0）",
+    "score": 10.79,
+    "train": {
+     "trades": 15,
+     "net": 15109,
+     "ret_pct": 7.55,
+     "win_rate": 60.0,
+     "pf": 2.33,
+     "max_dd_pct": 3.57
+    },
+    "test": {
+     "trades": 12,
+     "net": 8461,
+     "ret_pct": 4.23,
+     "win_rate": 58.3,
+     "pf": 1.9,
+     "max_dd_pct": 4.46
+    }
+   }
+  ],
+  "active": [
+   "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）［AUDJPY］",
+   "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）［GBPUSD］",
+   "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）［AUDUSD］",
+   "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）［EURUSD］"
+  ],
+  "active_changed": true,
+  "errors": [],
+  "note": "ドル円は161円近辺で7月末以来の高値圏。今週は米FOMC(0.25%利上げ織り込み済)と米CPI、日銀12月利上げ観測(織り込み9割超)、161円超では介入警戒。今回は新規決済1件(トレール決済 -1,439円)、残高208,753円。実験#24(RSI売り限定)は判定保留、#25(BB逆張り高ボラ限定)は改善だが既にgrid内のため追加なし。売り方向が優位という傾向が続いている。"
  }
 ]
