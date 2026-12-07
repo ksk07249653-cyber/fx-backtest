@@ -3495,5 +3495,245 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "MAクロスにf_trend=100は学習PF1.18→0.81と悪化、件数も1/3に減り悪化。実トレードのトレンド逆行不振はサンプル少で偶然の可能性。不採用。次はMAクロスの高ボラ限定(f_vol=high)やmax_bars=24を試す。"
+ },
+ {
+  "id": 30,
+  "time": 1796660693,
+  "title": "MAクロス 高ボラ限定",
+  "hypothesis": "実トレードで低ボラが-5.3k(PF0.68)、高ボラが+11.9k。MAクロスは最多件数なので高ボラ限定で改善するか",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 191,
+     "net": 26563,
+     "win_rate": 41.4,
+     "pf": 1.16,
+     "avg_win": 2436,
+     "avg_loss": -1481,
+     "expectancy": 139,
+     "ret_pct_per_pair": 1.9
+    },
+    "test": {
+     "n": 93,
+     "net": 35242,
+     "win_rate": 50.5,
+     "pf": 1.48,
+     "avg_win": 2318,
+     "avg_loss": -1602,
+     "expectancy": 379,
+     "ret_pct_per_pair": 2.52
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 68,
+     "net": 13963,
+     "win_rate": 44.1,
+     "pf": 1.24,
+     "avg_win": 2408,
+     "avg_loss": -1533,
+     "expectancy": 205,
+     "ret_pct_per_pair": 1.0
+    },
+    "test": {
+     "n": 49,
+     "net": -2290,
+     "win_rate": 40.8,
+     "pf": 0.95,
+     "avg_win": 2395,
+     "avg_loss": -1731,
+     "expectancy": -47,
+     "ret_pct_per_pair": -0.16
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 1248,
+    "variant": -3817
+   },
+   "EURJPY": {
+    "base": 6105,
+    "variant": -1789
+   },
+   "GBPJPY": {
+    "base": 8750,
+    "variant": 1738
+   },
+   "AUDJPY": {
+    "base": 12331,
+    "variant": 8684
+   },
+   "EURUSD": {
+    "base": -5283,
+    "variant": -11683
+   },
+   "GBPUSD": {
+    "base": 7725,
+    "variant": 2939
+   },
+   "AUDUSD": {
+    "base": 4366,
+    "variant": 1638
+   }
+  },
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "高ボラ限定は件数が1/3に減り検証期間が赤字化、悪化。不採用。MAクロスは絞り込みより決済側の調整を。次はsl_atr/tp_atrの組合せ(sl1.5 tp2.5)を試す。"
+ },
+ {
+  "id": 31,
+  "time": 1796660693,
+  "title": "MAクロス max_bars=24",
+  "hypothesis": "48時間超の保有がPF0.59で負け。保有上限24本で改善するか",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0,
+    "max_bars": 24
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0・最長24本）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 191,
+     "net": 26563,
+     "win_rate": 41.4,
+     "pf": 1.16,
+     "avg_win": 2436,
+     "avg_loss": -1481,
+     "expectancy": 139,
+     "ret_pct_per_pair": 1.9
+    },
+    "test": {
+     "n": 93,
+     "net": 35242,
+     "win_rate": 50.5,
+     "pf": 1.48,
+     "avg_win": 2318,
+     "avg_loss": -1602,
+     "expectancy": 379,
+     "ret_pct_per_pair": 2.52
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 191,
+     "net": 23545,
+     "win_rate": 41.4,
+     "pf": 1.14,
+     "avg_win": 2387,
+     "avg_loss": -1474,
+     "expectancy": 123,
+     "ret_pct_per_pair": 1.68
+    },
+    "test": {
+     "n": 93,
+     "net": 31190,
+     "win_rate": 49.5,
+     "pf": 1.43,
+     "avg_win": 2263,
+     "avg_loss": -1552,
+     "expectancy": 335,
+     "ret_pct_per_pair": 2.23
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 1248,
+    "variant": 1248
+   },
+   "EURJPY": {
+    "base": 6105,
+    "variant": 6661
+   },
+   "GBPJPY": {
+    "base": 8750,
+    "variant": 8012
+   },
+   "AUDJPY": {
+    "base": 12331,
+    "variant": 9854
+   },
+   "EURUSD": {
+    "base": -5283,
+    "variant": -5283
+   },
+   "GBPUSD": {
+    "base": 7725,
+    "variant": 8523
+   },
+   "AUDUSD": {
+    "base": 4366,
+    "variant": 2175
+   }
+  },
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "max_bars=24は両期間で微悪化。長く持つ勝ちトレードも切ってしまう。不採用。次はmax_bars=48や買い側のみ別exitを検討。"
  }
 ]

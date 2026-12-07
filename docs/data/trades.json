@@ -1326,5 +1326,40 @@
   "balance_after": 208753,
   "run_id": 73,
   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 12000,
+  "entry_t": 1796641200,
+  "entry_px": 0.66038,
+  "sl": 0.65932,
+  "tp": 0.66179,
+  "entry_atr": 0.0007069706916809082,
+  "bars_held": 3,
+  "ctx": {
+   "hour": 20,
+   "session": "ロンドン",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 39,
+  "exit_t": 1796648400,
+  "exit_px": 0.65924,
+  "reason": "損切り",
+  "pnl": -2196,
+  "pips": -11.4,
+  "balance_after": 206557,
+  "run_id": 76,
+  "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）"
  }
 ]
