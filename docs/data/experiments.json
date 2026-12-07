@@ -3011,5 +3011,247 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が改善",
   "adopted": false,
   "lesson": "高ボラ限定は学習PF0.92→1.09・検証PF1.52→2.75と両期間で改善。ただし既にgridに含まれる候補なので追加なし(総当たりで競争中)。次は高ボラ+売り限定の併用を試す。"
+ },
+ {
+  "id": 26,
+  "time": 1796631881,
+  "title": "BB逆張り 高ボラ+売り限定",
+  "hypothesis": "実トレードでBB逆張りは売り好調(売り全体PF2.68)、高ボラ限定も実験25で改善。併用でさらに良くなるか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high",
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 132,
+     "net": 4379,
+     "win_rate": 43.9,
+     "pf": 1.03,
+     "avg_win": 2398,
+     "avg_loss": -1820,
+     "expectancy": 33,
+     "ret_pct_per_pair": 0.31
+    },
+    "test": {
+     "n": 66,
+     "net": 67054,
+     "win_rate": 65.2,
+     "pf": 2.7,
+     "avg_win": 2476,
+     "avg_loss": -1713,
+     "expectancy": 1016,
+     "ret_pct_per_pair": 4.79
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 47,
+     "net": 19668,
+     "win_rate": 53.2,
+     "pf": 1.47,
+     "avg_win": 2448,
+     "avg_loss": -1887,
+     "expectancy": 418,
+     "ret_pct_per_pair": 1.4
+    },
+    "test": {
+     "n": 24,
+     "net": 28024,
+     "win_rate": 66.7,
+     "pf": 3.5,
+     "avg_win": 2453,
+     "avg_loss": -1402,
+     "expectancy": 1168,
+     "ret_pct_per_pair": 2.0
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 11558,
+    "variant": 7502
+   },
+   "EURJPY": {
+    "base": 16653,
+    "variant": 10443
+   },
+   "GBPJPY": {
+    "base": 10614,
+    "variant": 2821
+   },
+   "AUDJPY": {
+    "base": 2435,
+    "variant": -1220
+   },
+   "EURUSD": {
+    "base": 7747,
+    "variant": 3156
+   },
+   "GBPUSD": {
+    "base": 9020,
+    "variant": 4738
+   },
+   "AUDUSD": {
+    "base": 9027,
+    "variant": 584
+   }
+  },
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "高ボラ+売り限定は両期間でPF改善(学習1.03→1.47,検証2.7→3.5)だが検証期間の損益は+67k→+28kに半減(件数66→24)で判定保留。不採用。売り限定は件数を削りすぎる。次はk=2.5での高ボラ+売り併用、または高ボラ+トレンド方向を試す。"
+ },
+ {
+  "id": 27,
+  "time": 1796631886,
+  "title": "ブレイクアウト売り限定にトレール",
+  "hypothesis": "ブレイクアウトは反対シグナル決済と損切りで負けが多い。売り限定にトレール1.5を足して利を伸ばせるか",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 40,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 40,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=40 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ブレイクアウト（lookback=40 f_dir=short／損切りATR×1.5・利確ATR×2.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 116,
+     "net": 29935,
+     "win_rate": 49.1,
+     "pf": 1.27,
+     "avg_win": 2436,
+     "avg_loss": -1846,
+     "expectancy": 258,
+     "ret_pct_per_pair": 2.14
+    },
+    "test": {
+     "n": 58,
+     "net": 12551,
+     "win_rate": 48.3,
+     "pf": 1.22,
+     "avg_win": 2497,
+     "avg_loss": -1912,
+     "expectancy": 216,
+     "ret_pct_per_pair": 0.9
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 120,
+     "net": -15871,
+     "win_rate": 34.2,
+     "pf": 0.86,
+     "avg_win": 2380,
+     "avg_loss": -1436,
+     "expectancy": -132,
+     "ret_pct_per_pair": -1.13
+    },
+    "test": {
+     "n": 58,
+     "net": 12298,
+     "win_rate": 41.4,
+     "pf": 1.27,
+     "avg_win": 2402,
+     "avg_loss": -1334,
+     "expectancy": 212,
+     "ret_pct_per_pair": 0.88
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -5366,
+    "variant": -4586
+   },
+   "EURJPY": {
+    "base": 159,
+    "variant": -2116
+   },
+   "GBPJPY": {
+    "base": -944,
+    "variant": 2077
+   },
+   "AUDJPY": {
+    "base": -4805,
+    "variant": -6309
+   },
+   "EURUSD": {
+    "base": 7670,
+    "variant": 9100
+   },
+   "GBPUSD": {
+    "base": 6334,
+    "variant": 7074
+   },
+   "AUDUSD": {
+    "base": 9503,
+    "variant": 7058
+   }
+  },
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "ブレイクアウト売り限定へのトレール1.5は学習期間が+30k→-16kに大幅悪化(勝率49→34%)で悪化。不採用。ブレイクアウトにトレールは合わない。次はtp_atrを広げる(3.0)かlookback別のSL調整を試す。"
  }
 ]
