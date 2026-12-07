@@ -3735,5 +3735,364 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "max_bars=24は両期間で微悪化。長く持つ勝ちトレードも切ってしまう。不採用。次はmax_bars=48や買い側のみ別exitを検討。"
+ },
+ {
+  "id": 32,
+  "time": 1796675080,
+  "title": "MAクロス sl1.5 tp2.5",
+  "hypothesis": "MAクロスは損切り多数(16件)で利確16件。tpを少し広げて損小利大を強めれば改善するか",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 188,
+     "net": 33648,
+     "win_rate": 42.6,
+     "pf": 1.21,
+     "avg_win": 2465,
+     "avg_loss": -1514,
+     "expectancy": 179,
+     "ret_pct_per_pair": 2.4
+    },
+    "test": {
+     "n": 94,
+     "net": 35767,
+     "win_rate": 50.0,
+     "pf": 1.49,
+     "avg_win": 2322,
+     "avg_loss": -1561,
+     "expectancy": 380,
+     "ret_pct_per_pair": 2.55
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 188,
+     "net": 47501,
+     "win_rate": 38.8,
+     "pf": 1.27,
+     "avg_win": 3071,
+     "avg_loss": -1536,
+     "expectancy": 253,
+     "ret_pct_per_pair": 3.39
+    },
+    "test": {
+     "n": 94,
+     "net": 25642,
+     "win_rate": 41.5,
+     "pf": 1.31,
+     "avg_win": 2812,
+     "avg_loss": -1528,
+     "expectancy": 273,
+     "ret_pct_per_pair": 1.83
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 1248,
+    "variant": -3730
+   },
+   "EURJPY": {
+    "base": 6157,
+    "variant": 9703
+   },
+   "GBPJPY": {
+    "base": 8878,
+    "variant": 7892
+   },
+   "AUDJPY": {
+    "base": 12331,
+    "variant": 11053
+   },
+   "EURUSD": {
+    "base": -5283,
+    "variant": -11192
+   },
+   "GBPUSD": {
+    "base": 8078,
+    "variant": 6990
+   },
+   "AUDUSD": {
+    "base": 4358,
+    "variant": 4926
+   }
+  },
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "tp2.5は学習PF1.21→1.27と改善も検証PF1.49→1.31・損益+35.8k→+25.6kと悪化で判定保留。不採用。次はsl2.0 tp3.0以外の組合せよりも、買い側のみ別exit(売りは現状維持)を試す。"
+ },
+ {
+  "id": 33,
+  "time": 1796675081,
+  "title": "BB逆張り 高ボラ+max_bars48",
+  "hypothesis": "BB逆張りは高ボラ限定で改善済み。長期保有(48h超)が負けているので保有上限を付ける",
+  "base": {
+   "strat": "bollinger",
+   "params": {
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger",
+   "params": {
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0,
+    "max_bars": 48
+   }
+  },
+  "base_desc": "bollinger（f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "bollinger（f_vol=high／損切りATR×1.5・利確ATR×2.0・最長48本）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 0,
+     "net": 0,
+     "win_rate": 0,
+     "pf": 0,
+     "avg_win": 0,
+     "avg_loss": 0,
+     "expectancy": 0,
+     "ret_pct_per_pair": 0.0
+    },
+    "test": {
+     "n": 0,
+     "net": 0,
+     "win_rate": 0,
+     "pf": 0,
+     "avg_win": 0,
+     "avg_loss": 0,
+     "expectancy": 0,
+     "ret_pct_per_pair": 0.0
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 0,
+     "net": 0,
+     "win_rate": 0,
+     "pf": 0,
+     "avg_win": 0,
+     "avg_loss": 0,
+     "expectancy": 0,
+     "ret_pct_per_pair": 0.0
+    },
+    "test": {
+     "n": 0,
+     "net": 0,
+     "win_rate": 0,
+     "pf": 0,
+     "avg_win": 0,
+     "avg_loss": 0,
+     "expectancy": 0,
+     "ret_pct_per_pair": 0.0
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 0,
+    "variant": 0
+   },
+   "EURJPY": {
+    "base": 0,
+    "variant": 0
+   },
+   "GBPJPY": {
+    "base": 0,
+    "variant": 0
+   },
+   "AUDJPY": {
+    "base": 0,
+    "variant": 0
+   },
+   "EURUSD": {
+    "base": 0,
+    "variant": 0
+   },
+   "GBPUSD": {
+    "base": 0,
+    "variant": 0
+   },
+   "AUDUSD": {
+    "base": 0,
+    "variant": 0
+   }
+  },
+  "verdict": "判定保留",
+  "verdict_reason": "改良版の検証期間の取引が10件未満で、判断材料が足りない",
+  "adopted": false,
+  "lesson": "手法名の指定ミス(bollinger→bollinger_reversion)で取引0件。無効な実験。#34で再実行。"
+ },
+ {
+  "id": 34,
+  "time": 1796675089,
+  "title": "BB逆張り 高ボラ+max_bars48(再)",
+  "hypothesis": "BB逆張りは高ボラ限定で改善済み。48時間超の保有が負けているので保有上限を付ける",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0,
+    "max_bars": 48
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0・最長48本）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 127,
+     "net": -1814,
+     "win_rate": 43.3,
+     "pf": 0.99,
+     "avg_win": 2359,
+     "avg_loss": -1827,
+     "expectancy": -14,
+     "ret_pct_per_pair": -0.13
+    },
+    "test": {
+     "n": 65,
+     "net": 55580,
+     "win_rate": 61.5,
+     "pf": 2.25,
+     "avg_win": 2499,
+     "avg_loss": -1776,
+     "expectancy": 855,
+     "ret_pct_per_pair": 3.97
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 127,
+     "net": -2114,
+     "win_rate": 43.3,
+     "pf": 0.98,
+     "avg_win": 2353,
+     "avg_loss": -1827,
+     "expectancy": -17,
+     "ret_pct_per_pair": -0.15
+    },
+    "test": {
+     "n": 65,
+     "net": 54331,
+     "win_rate": 61.5,
+     "pf": 2.22,
+     "avg_win": 2468,
+     "avg_loss": -1776,
+     "expectancy": 836,
+     "ret_pct_per_pair": 3.88
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 11558,
+    "variant": 11558
+   },
+   "EURJPY": {
+    "base": 16653,
+    "variant": 15404
+   },
+   "GBPJPY": {
+    "base": 10614,
+    "variant": 10614
+   },
+   "AUDJPY": {
+    "base": -2133,
+    "variant": -2133
+   },
+   "EURUSD": {
+    "base": 4998,
+    "variant": 4998
+   },
+   "GBPUSD": {
+    "base": 7479,
+    "variant": 7479
+   },
+   "AUDUSD": {
+    "base": 6411,
+    "variant": 6411
+   }
+  },
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "max_bars=48は両期間でわずかに悪化。BB逆張りは保有を切らない方が良い。不採用。次はBB逆張りに買い側だけ厳しい条件(f_dir)や、f_trendの併用を試す。"
  }
 ]
