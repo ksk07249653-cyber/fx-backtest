@@ -1,10 +1,10 @@
 {
- "updated": 1796631870,
+ "updated": 1796646276,
  "initial_balance": 200000,
  "leverage": 10,
  "balance": 208753,
- "unrealized": 311,
- "equity": 209064,
+ "unrealized": -432,
+ "equity": 208321,
  "open_positions": [
   {
    "pair": "AUDUSD",
@@ -25,7 +25,7 @@
    "sl": 0.66226,
    "tp": 0.6558,
    "entry_atr": 0.0012906193733215332,
-   "bars_held": 18,
+   "bars_held": 22,
    "ctx": {
     "hour": 23,
     "session": "NY",
@@ -33,9 +33,39 @@
     "vol": "高"
    },
    "key": "AUDUSD|rsi2_pullback|high=80,low=10,trend=200|sl_atr=2.0/tp_atr=3.0",
-   "unrealized": 311,
-   "last_px": 0.65928,
+   "unrealized": -667,
+   "last_px": 0.6605,
    "desc": "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）"
+  },
+  {
+   "pair": "AUDUSD",
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "side": 1,
+   "units": 12000,
+   "entry_t": 1796641200,
+   "entry_px": 0.66038,
+   "sl": 0.65932,
+   "tp": 0.66179,
+   "entry_atr": 0.0007069706916809082,
+   "bars_held": 1,
+   "ctx": {
+    "hour": 20,
+    "session": "ロンドン",
+    "trend": "下降",
+    "vol": "低"
+   },
+   "key": "AUDUSD|ma_cross|fast=10,slow=30|sl_atr=1.5/tp_atr=2.0",
+   "unrealized": 235,
+   "last_px": 0.6605,
+   "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）"
   }
  ],
  "active": [
@@ -69,7 +99,7 @@
    },
    "key": "GBPUSD|ma_cross|fast=5,slow=30|sl_atr=1.5/tp_atr=2.0",
    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
-   "score": 13.07
+   "score": 12.6
   },
   {
    "pair": "EURUSD",
@@ -103,10 +133,10 @@
    },
    "key": "AUDUSD|ma_cross|fast=10,slow=30|sl_atr=1.5/tp_atr=2.0",
    "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×2.0）",
-   "score": 11.74
+   "score": 11.77
   }
  ],
- "run_count": 74,
+ "run_count": 75,
  "started": 1795082569,
  "total": {
   "trades": 38,
