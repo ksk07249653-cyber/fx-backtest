@@ -4094,5 +4094,245 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "max_bars=48は両期間でわずかに悪化。BB逆張りは保有を切らない方が良い。不採用。次はBB逆張りに買い側だけ厳しい条件(f_dir)や、f_trendの併用を試す。"
+ },
+ {
+  "id": 35,
+  "time": 1796689490,
+  "title": "MAクロス 売り限定(f_dir=sell)",
+  "hypothesis": "実トレードで買いが勝率25%・売りが68%。買い側の不振が損失源なので売りのみに絞る",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30,
+    "f_dir": "sell"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30 f_dir=sell／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 196,
+     "net": 37575,
+     "win_rate": 42.9,
+     "pf": 1.23,
+     "avg_win": 2422,
+     "avg_loss": -1481,
+     "expectancy": 192,
+     "ret_pct_per_pair": 2.68
+    },
+    "test": {
+     "n": 91,
+     "net": 30948,
+     "win_rate": 48.4,
+     "pf": 1.42,
+     "avg_win": 2361,
+     "avg_loss": -1551,
+     "expectancy": 340,
+     "ret_pct_per_pair": 2.21
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 86,
+     "net": -10127,
+     "win_rate": 41.9,
+     "pf": 0.89,
+     "avg_win": 2273,
+     "avg_loss": -1839,
+     "expectancy": -118,
+     "ret_pct_per_pair": -0.72
+    },
+    "test": {
+     "n": 41,
+     "net": -12826,
+     "win_rate": 34.1,
+     "pf": 0.73,
+     "avg_win": 2493,
+     "avg_loss": -1768,
+     "expectancy": -313,
+     "ret_pct_per_pair": -0.92
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 1248,
+    "variant": -309
+   },
+   "EURJPY": {
+    "base": 5010,
+    "variant": -2219
+   },
+   "GBPJPY": {
+    "base": 6357,
+    "variant": -5032
+   },
+   "AUDJPY": {
+    "base": 12331,
+    "variant": 3883
+   },
+   "EURUSD": {
+    "base": -7478,
+    "variant": -6119
+   },
+   "GBPUSD": {
+    "base": 8010,
+    "variant": -2810
+   },
+   "AUDUSD": {
+    "base": 5470,
+    "variant": -220
+   }
+  },
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "f_dir=sellは仕様上『買い限定』になる誤指定(売りは short)。無効な実験で#36で再実行。次回から売りは 'short' を指定。"
+ },
+ {
+  "id": 36,
+  "time": 1796689493,
+  "title": "MAクロス 売り限定(f_dir=short,再)",
+  "hypothesis": "実トレードで買いが勝率25%・売りが68%。買い側の不振が損失源なので売りのみに絞る(#35はsell指定ミスで買い限定になっていた)",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 196,
+     "net": 37575,
+     "win_rate": 42.9,
+     "pf": 1.23,
+     "avg_win": 2422,
+     "avg_loss": -1481,
+     "expectancy": 192,
+     "ret_pct_per_pair": 2.68
+    },
+    "test": {
+     "n": 91,
+     "net": 30948,
+     "win_rate": 48.4,
+     "pf": 1.42,
+     "avg_win": 2361,
+     "avg_loss": -1551,
+     "expectancy": 340,
+     "ret_pct_per_pair": 2.21
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 89,
+     "net": 46637,
+     "win_rate": 55.1,
+     "pf": 1.62,
+     "avg_win": 2493,
+     "avg_loss": -1887,
+     "expectancy": 524,
+     "ret_pct_per_pair": 3.33
+    },
+    "test": {
+     "n": 43,
+     "net": 41604,
+     "win_rate": 65.1,
+     "pf": 2.59,
+     "avg_win": 2419,
+     "avg_loss": -1742,
+     "expectancy": 968,
+     "ret_pct_per_pair": 2.97
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 1248,
+    "variant": 1557
+   },
+   "EURJPY": {
+    "base": 5010,
+    "variant": 5965
+   },
+   "GBPJPY": {
+    "base": 6357,
+    "variant": 7572
+   },
+   "AUDJPY": {
+    "base": 12331,
+    "variant": 8051
+   },
+   "EURUSD": {
+    "base": -7478,
+    "variant": -1412
+   },
+   "GBPUSD": {
+    "base": 8010,
+    "variant": 8029
+   },
+   "AUDUSD": {
+    "base": 5470,
+    "variant": 11842
+   }
+  },
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善",
+  "adopted": true,
+  "lesson": "MAクロス売り限定(short)は学習+37.6k→+46.6k、検証+30.9k→+41.6k(PF1.42→2.59)と両期間で改善。ただし既にgridに f_dir=short 候補が入っており総当たりで競争済みのため追加変更なし。次はBB逆張り・RSI2押し目にf_dir=shortを試す。"
  }
 ]

@@ -23,7 +23,7 @@
    "sl": 0.66226,
    "tp": 0.6558,
    "entry_atr": 0.0012906193733215332,
-   "bars_held": 30,
+   "bars_held": 34,
    "ctx": {
     "hour": 23,
     "session": "NY",
@@ -51,7 +51,7 @@
    "sl": 1.08842,
    "tp": 1.08418,
    "entry_atr": 0.0012106469699314662,
-   "bars_held": 5,
+   "bars_held": 9,
    "ctx": {
     "hour": 0,
     "session": "NY",
@@ -61,13 +61,13 @@
   }
  },
  "last_t": {
-  "USDJPY": 1796670000,
-  "EURJPY": 1796670000,
-  "GBPJPY": 1796670000,
-  "AUDJPY": 1796670000,
-  "EURUSD": 1796670000,
-  "GBPUSD": 1796670000,
-  "AUDUSD": 1796670000
+  "USDJPY": 1796684400,
+  "EURJPY": 1796684400,
+  "GBPJPY": 1796684400,
+  "AUDJPY": 1796684400,
+  "EURUSD": 1796684400,
+  "GBPUSD": 1796684400,
+  "AUDUSD": 1796684400
  },
  "active": [
   {
@@ -84,23 +84,7 @@
    },
    "key": "AUDJPY|ma_cross|fast=5,slow=30|sl_atr=2.0/tp_atr=3.0",
    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）",
-   "score": 13.86
-  },
-  {
-   "pair": "GBPUSD",
-   "strat": "ma_cross",
-   "label": "移動平均クロス",
-   "params": {
-    "fast": 5,
-    "slow": 30
-   },
-   "exit": {
-    "sl_atr": 1.5,
-    "tp_atr": 2.0
-   },
-   "key": "GBPUSD|ma_cross|fast=5,slow=30|sl_atr=1.5/tp_atr=2.0",
-   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
-   "score": 12.54
+   "score": 14.31
   },
   {
    "pair": "AUDUSD",
@@ -117,28 +101,43 @@
    },
    "key": "AUDUSD|rsi2_pullback|high=80,low=10,trend=200|sl_atr=2.0/tp_atr=3.0",
    "desc": "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）",
-   "score": 12.1
+   "score": 12.83
   },
   {
-   "pair": "EURUSD",
-   "strat": "rsi_reversion",
-   "label": "RSI逆張り",
+   "pair": "GBPUSD",
+   "strat": "ma_cross",
+   "label": "移動平均クロス",
    "params": {
-    "period": 14,
-    "low": 25,
-    "high": 70,
-    "trend": 0
+    "fast": 5,
+    "slow": 30
    },
    "exit": {
     "sl_atr": 1.5,
     "tp_atr": 2.0
    },
-   "key": "EURUSD|rsi_reversion|high=70,low=25,period=14,trend=0|sl_atr=1.5/tp_atr=2.0",
-   "desc": "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）",
-   "score": 10.83
+   "key": "GBPUSD|ma_cross|fast=5,slow=30|sl_atr=1.5/tp_atr=2.0",
+   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×2.0）",
+   "score": 12.6
+  },
+  {
+   "pair": "EURJPY",
+   "strat": "bollinger_reversion",
+   "label": "ボリンジャー逆張り",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "key": "EURJPY|bollinger_reversion|f_vol=high,k=2.0,period=20|sl_atr=1.5/tp_atr=2.0",
+   "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+   "score": 10.13
   }
  ],
  "next_trade_id": 40,
- "run_count": 77,
- "updated": 1796675072
+ "run_count": 78,
+ "updated": 1796689480
 }
