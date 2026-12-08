@@ -1,0 +1,55 @@
+{
+ "since": 1796747070,
+ "windows": [
+  {
+   "id": 1,
+   "made": 1796747109,
+   "from": 1796839200,
+   "until": 1796850000,
+   "cur": [
+    "USD"
+   ],
+   "level": "high",
+   "reason": "FOMC 政策金利・声明 19:00 UTC（FRB予定表。25bp利上げ予想。FXStreet/Danske報道）"
+  },
+  {
+   "id": 2,
+   "made": 1796747109,
+   "from": 1796905800,
+   "until": 1796916600,
+   "cur": [
+    "USD"
+   ],
+   "level": "high",
+   "reason": "米CPI 13:30 UTC（FOMC直後の指標。報道）"
+  },
+  {
+   "id": 3,
+   "made": 1796747112,
+   "from": 1796749200,
+   "until": 1796806800,
+   "cur": [
+    "JPY"
+   ],
+   "level": "mid",
+   "reason": "USDJPY 160-161 の介入警戒圏（4か月ぶり高値161.47）。報道ベース"
+  }
+ ],
+ "enforce": false,
+ "decided": null,
+ "stats": {
+  "flagged": {
+   "n": 0,
+   "net": 0,
+   "pf": 0.0,
+   "win_rate": 0.0
+  },
+  "plain": {
+   "n": 0,
+   "net": 0,
+   "pf": 0.0,
+   "win_rate": 0.0
+  }
+ },
+ "skipped": []
+}

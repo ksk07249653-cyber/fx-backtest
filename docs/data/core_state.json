@@ -1,0 +1,20 @@
+{
+ "created": 1796747070,
+ "initial_balance": 200000,
+ "leverage": 10,
+ "balance": 200000,
+ "positions": {},
+ "last_t": {
+  "USDJPY": 1796742000,
+  "EURJPY": 1796742000,
+  "GBPJPY": 1796742000,
+  "AUDJPY": 1796742000,
+  "EURUSD": 1796742000,
+  "GBPUSD": 1796742000,
+  "AUDUSD": 1796742000
+ },
+ "next_trade_id": 1,
+ "promoted": null,
+ "events": [],
+ "updated": 1796747070
+}

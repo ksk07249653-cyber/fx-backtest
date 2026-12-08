@@ -1,0 +1,101 @@
+{
+ "updated": 1796747070,
+ "started": 1796747070,
+ "initial_balance": 200000,
+ "balance": 200000,
+ "unrealized": 0,
+ "equity": 200000,
+ "open_positions": [],
+ "total": {
+  "trades": 0,
+  "net": 0,
+  "ret_pct": 0.0,
+  "win_rate": 0.0,
+  "pf": 0.0,
+  "max_dd_pct": 0.0
+ },
+ "specs": [
+  {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.5,
+    "f_vol": "high",
+    "f_sma": 200
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=200／損切りATR×1.5・利確ATR×2.0）"
+  },
+  {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.5,
+    "f_vol": "high",
+    "f_sma": 400
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
+  },
+  {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 30,
+    "high": 70,
+    "trend": 200,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0,
+    "max_bars": 12
+   },
+   "desc": "RSI逆張り（period=14 low=30 high=70 trend=200 f_vol=high／損切りATR×1.5・利確ATR×2.0・最長12本）"
+  }
+ ],
+ "compare": {
+  "days": 0.0,
+  "core": {
+   "n": 0,
+   "net": 0,
+   "pf": 0.0,
+   "ret_pct": 0.0
+  },
+  "main": {
+   "n": 0,
+   "net": 0,
+   "pf": 0.0,
+   "ret_pct": 0.0
+  }
+ },
+ "promoted": null,
+ "events": [],
+ "rule": {
+  "min_days": 56,
+  "min_n": 60,
+  "min_pf": 1.15,
+  "demote_n": 60,
+  "demote_pf": 1.0
+ },
+ "backtest": {
+  "period": "2024-02〜2026-12（約2年10か月）",
+  "trades": 1043,
+  "pf": 1.26,
+  "net": 391589,
+  "max_dd": 120000,
+  "last52w": {
+   "pf": 1.33,
+   "trades": 457
+  },
+  "holdout_pf": "1.25〜1.35",
+  "neighbors": "設定を少しずらした36通りの PF 中央値 1.16（最低0.96）"
+ },
+ "skipped": 0
+}
