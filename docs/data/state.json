@@ -23,29 +23,17 @@
    "sl": 0.65949,
    "tp": 0.65453,
    "entry_atr": 0.0009911528655460902,
-   "bars_held": 10,
+   "bars_held": 14,
    "ctx": {
     "hour": 15,
     "session": "東京",
     "trend": "下降",
     "vol": "高"
    }
-  }
- },
- "last_t": {
-  "USDJPY": 1796742000,
-  "EURJPY": 1796742000,
-  "GBPJPY": 1796742000,
-  "AUDJPY": 1796742000,
-  "EURUSD": 1796742000,
-  "GBPUSD": 1796742000,
-  "AUDUSD": 1796742000
- },
- "active": [
-  {
+  },
+  "AUDUSD|rsi2_pullback|high=80,low=20,trend=200|sl_atr=1.5/tp_atr=2.0": {
    "pair": "AUDUSD",
    "strat": "rsi2_pullback",
-   "label": "RSI(2)押し目",
    "params": {
     "trend": 200,
     "low": 20,
@@ -55,21 +43,32 @@
     "sl_atr": 1.5,
     "tp_atr": 2.0
    },
-   "key": "AUDUSD|rsi2_pullback|high=80,low=20,trend=200|sl_atr=1.5/tp_atr=2.0",
-   "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0）",
-   "score": 27.41,
-   "dsr": 0.164,
-   "pbo": 0.496,
-   "long": {
-    "trades": 971,
-    "net": 60636,
-    "ret_pct": 30.32,
-    "win_rate": 44.3,
-    "pf": 1.06,
-    "max_dd_pct": 35.14,
-    "days": 1022
+   "side": -1,
+   "units": 11000,
+   "entry_t": 1796756400,
+   "entry_px": 0.65789,
+   "sl": 0.65911,
+   "tp": 0.65628,
+   "entry_atr": 0.0008088563169751849,
+   "bars_held": 1,
+   "ctx": {
+    "hour": 4,
+    "session": "NY",
+    "trend": "下降",
+    "vol": "低"
    }
-  },
+  }
+ },
+ "last_t": {
+  "USDJPY": 1796756400,
+  "EURJPY": 1796756400,
+  "GBPJPY": 1796756400,
+  "AUDJPY": 1796756400,
+  "EURUSD": 1796756400,
+  "GBPUSD": 1796756400,
+  "AUDUSD": 1796756400
+ },
+ "active": [
   {
    "pair": "EURUSD",
    "strat": "bollinger_reversion",
@@ -86,8 +85,8 @@
    "key": "EURUSD|bollinger_reversion|f_vol=high,k=2.0,period=20|sl_atr=1.5/tp_atr=2.0",
    "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
    "score": 26.97,
-   "dsr": 0.289,
-   "pbo": 0.21,
+   "dsr": 0.311,
+   "pbo": 0.143,
    "long": {
     "trades": 541,
     "net": 116860,
@@ -115,7 +114,7 @@
    "key": "GBPJPY|ma_cross|f_dir=short,fast=5,slow=30|sl_atr=1.5/tp_atr=3.0/trail_atr=1.5",
    "desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
    "score": 25.14,
-   "dsr": 0.405,
+   "dsr": 0.403,
    "pbo": 0.06,
    "long": {
     "trades": 381,
@@ -141,21 +140,48 @@
    },
    "key": "USDJPY|bollinger_reversion|k=2.0,period=40|sl_atr=2.0/tp_atr=3.0",
    "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）",
-   "score": 23.17,
-   "dsr": 0.206,
+   "score": 22.84,
+   "dsr": 0.184,
    "pbo": 0.298,
    "long": {
     "trades": 533,
-    "net": -13153,
-    "ret_pct": -6.58,
+    "net": -12368,
+    "ret_pct": -6.18,
     "win_rate": 41.7,
     "pf": 0.97,
     "max_dd_pct": 38.63,
     "days": 1022
    }
+  },
+  {
+   "pair": "EURJPY",
+   "strat": "bb_squeeze",
+   "label": "ボリンジャー・スクイーズ",
+   "params": {
+    "period": 20,
+    "look": 60
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   },
+   "key": "EURJPY|bb_squeeze|look=60,period=20|sl_atr=2.0/tp_atr=3.0",
+   "desc": "ボリンジャー・スクイーズ（period=20 look=60／損切りATR×2.0・利確ATR×3.0）",
+   "score": 9.43,
+   "dsr": 0.036,
+   "pbo": 0.425,
+   "long": {
+    "trades": 260,
+    "net": 15251,
+    "ret_pct": 7.63,
+    "win_rate": 41.5,
+    "pf": 1.06,
+    "max_dd_pct": 11.63,
+    "days": 1022
+   }
   }
  ],
  "next_trade_id": 43,
- "run_count": 82,
- "updated": 1796747070
+ "run_count": 83,
+ "updated": 1796761485
 }
