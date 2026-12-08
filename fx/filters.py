@@ -4,10 +4,12 @@
   f_session : 取引する時間帯（日本時間）
       "tokyo"     9〜15時       "london"   16〜24時     "ny" 21〜翌6時
       "london_ny" 16〜翌6時     "no_tokyo" 東京時間(9〜15時)以外
-  f_trend   : 整数N。EMA(N) が24本前より上なら買いだけ、下なら売りだけ
+  f_trend   : 整数N（2以上）。EMA(N) が24本前より上なら買いだけ、下なら売りだけ
   f_vol     : "high" = ATRが過去100本平均より大きい時だけ / "low" = 小さい時だけ
+  f_dir     : "short" = 売りだけ / "long" = 買いだけ
 
-新しいフィルターを足すときは FILTERS に登録し、キー名は必ず "f_" で始めること。
+決められた値以外を書くとエラーで止まります（書き間違いが黙って別の意味になるのを防ぐため）。
+新しいフィルターを足すときは FILTERS と VALID の両方に登録し、キー名は必ず "f_" で始めること。
 """
 
 from fx.indicators import ema, atr, sma
@@ -36,7 +38,7 @@ def f_trend(bars, sig, n):
     out = []
     for i, s in enumerate(sig):
         if not s or i < 24 or e[i] is None or e[i - 24] is None:
-            out.append(0 if s else s)
+            out.append(0)
             continue
         up = e[i] > e[i - 24]
         out.append(s if (s == 1 and up) or (s == -1 and not up) else 0)
@@ -64,6 +66,20 @@ def f_dir(bars, sig, value):
 
 FILTERS = {"f_session": f_session, "f_trend": f_trend, "f_vol": f_vol, "f_dir": f_dir}
 
+# 各フィルターに書いてよい値。ここに無い値はエラーにする。
+VALID = {
+    "f_session": lambda v: v in SESSIONS,
+    "f_trend": lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 2,
+    "f_vol": lambda v: v in ("high", "low"),
+    "f_dir": lambda v: v in ("long", "short"),
+}
+HINT = {
+    "f_session": " / ".join(SESSIONS),
+    "f_trend": "2以上の整数（例: 100）",
+    "f_vol": "high / low",
+    "f_dir": "long / short",
+}
+
 
 def split_params(params):
     core = {k: v for k, v in params.items() if not k.startswith("f_")}
@@ -71,9 +87,16 @@ def split_params(params):
     return core, flt
 
 
-def apply_filters(bars, sig, flt):
+def validate(flt):
     for k, v in flt.items():
-        if v in (None, 0, "", "none"):
-            continue
+        if k not in FILTERS:
+            raise ValueError(f"未知のフィルター {k!r}。使えるのは {', '.join(FILTERS)}")
+        if not VALID[k](v):
+            raise ValueError(f"{k} に {v!r} は使えません。使える値: {HINT[k]}")
+
+
+def apply_filters(bars, sig, flt):
+    validate(flt)
+    for k, v in flt.items():
         sig = FILTERS[k](bars, sig, v)
     return sig

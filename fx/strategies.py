@@ -159,7 +159,7 @@ STRATEGIES = {
     "rsi2_pullback": {
         "label": "RSI(2)押し目",
         "func": rsi2_pullback,
-        "grid": _grid(trend=[100, 200], low=[10, 20], high=[80, 90]) + _grid(trend=[200], low=[10, 20], high=[80, 90], f_dir=["short"]),
+        "grid": _grid(trend=[100, 200], low=[10, 20], high=[80, 90]),
     },
     "bb_squeeze": {
         "label": "ボリンジャー・スクイーズ",

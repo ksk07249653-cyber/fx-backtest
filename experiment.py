@@ -13,15 +13,30 @@
   python experiment.py compare --title "短い題名" --hypothesis "なぜ良くなると考えたか" \
       --base SPEC --variant SPEC [--pairs ...]
 
+  # 3) 過去の実験の一覧（仮説を立てる前に必ず見る）
+  python experiment.py history
+
 判定ルール（過剰最適化を避けるため、学習期間と検証期間の両方で確認する）:
-  改善       : 検証期間の損益が上がり、学習期間でも悪化しない、かつ検証期間の取引が10件以上
+  改善       : 次の3つをすべて満たす
+               - 検証期間の損益が上がった（全ペア合計）
+               - 学習期間の損益も下がっていない（全ペア合計）
+               - 検証期間で、取引のある通貨ペアの6割以上で損益が上がった
+                 （一部のペアの大勝ちだけで良く見える改良を除くため）
+               かつ改良版の検証期間の取引が10件以上
   悪化       : 学習期間・検証期間の両方で損益が下がった
-  判定保留   : それ以外（片方の期間だけ良い・取引が少ない）
+  判定保留   : それ以外（片方の期間だけ良い・一部のペアだけ良い・取引が少ない）
+
+同じ実験の繰り返しは禁止: 今のやり方・改良版・対象ペア・検証期間の長さが同じ実験を
+直近 RETEST_DAYS 日以内に行っていたら、実行せずに前回の結果を表示して終了します（終了コード3）。
+何度も試すと、偶然良い結果が出た時に「改善」と判定されやすくなるためです。
+
 価格データは run.py が保存した .cache/prices.json を使います（無ければ取得します）。
+検証に使う期間は直近 WINDOW_DAYS 日（ドル高・ドル安など、複数の相場局面を含めるため180日）。
 """
 
 import argparse
 import json
+import math
 import os
 import sys
 import time
@@ -29,11 +44,15 @@ import time
 from analyze import analyze, stats
 from fx.data import PAIRS, fetch_hourly
 from fx.engine import Converter, describe
+from fx.filters import split_params, validate
 from fx.research import evaluate, score, INITIAL_BALANCE
+from fx.strategies import STRATEGIES
 
 CACHE = os.path.join(".cache", "prices.json")
 OUT = os.path.join("docs", "data")
-WINDOW_DAYS = 60
+WINDOW_DAYS = 180       # run.py の WINDOW_DAYS と同じにする
+RETEST_DAYS = 14        # 同じ実験はこの日数が経つまで再実行しない
+PAIR_MAJORITY = 0.6     # 「改善」には、取引のあるペアのこの割合以上での改善が必要
 
 
 def load_prices():
@@ -54,7 +73,39 @@ def parse_spec(s):
     spec.setdefault("params", {})
     if "exit" not in spec or "sl_atr" not in spec["exit"] or "tp_atr" not in spec["exit"]:
         sys.exit("exit に sl_atr と tp_atr を指定してください")
+    if spec.get("strat") not in STRATEGIES:
+        sys.exit(f"手法 {spec.get('strat')!r} はありません。使えるのは {', '.join(STRATEGIES)}")
+    try:
+        validate(split_params(spec["params"])[1])
+    except ValueError as e:
+        sys.exit(str(e))
     return spec
+
+
+def signature(base, var, pairs):
+    return json.dumps({"base": base, "variant": var, "pairs": sorted(pairs), "window": WINDOW_DAYS},
+                      sort_keys=True, ensure_ascii=False)
+
+
+def load_experiments(out):
+    path = os.path.join(out, "experiments.json")
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
+
+
+def show_history(out):
+    exps = load_experiments(out)
+    if not exps:
+        print("まだ実験はありません")
+        return
+    print(f"過去の実験 {len(exps)} 件（新しい順）。同じ改良を {RETEST_DAYS} 日以内に繰り返すことはできません。")
+    for e in reversed(exps):
+        day = time.strftime("%m/%d", time.gmtime(e["time"] + 9 * 3600))
+        mark = "★取り入れ済み" if e.get("adopted") else ""
+        win = e.get("window_days", 60)
+        print(f"#{e['id']:>3} {day} [{e['verdict']}]{mark} {e['title']}（{win}日）")
+        print(f"      改良版: {e['variant_desc']}")
+        if e.get("lesson"):
+            print(f"      学び: {e['lesson'][:120]}")
 
 
 def run_spec(spec, data, conv, pairs):
@@ -77,7 +128,7 @@ def agg(trades, n_pairs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["diagnose", "compare"])
+    ap.add_argument("mode", choices=["diagnose", "compare", "history"])
     ap.add_argument("--spec")
     ap.add_argument("--base")
     ap.add_argument("--variant")
@@ -86,6 +137,10 @@ def main():
     ap.add_argument("--pairs", default="all")
     ap.add_argument("--out", default=OUT)
     args = ap.parse_args()
+
+    if args.mode == "history":
+        show_history(args.out)
+        return
 
     data = load_prices()
     conv = Converter(data["USDJPY"])
@@ -111,20 +166,48 @@ def main():
     base, var = parse_spec(args.base), parse_spec(args.variant)
     if not args.title or not args.hypothesis:
         sys.exit("--title と --hypothesis を指定してください")
+    if base == var:
+        sys.exit("今のやり方と改良版が同じです")
+
+    exps = load_experiments(args.out)
+    sig = signature(base, var, pairs)
+    now = int(time.time())
+    prev = [e for e in exps if e.get("signature") == sig and now - e["time"] < RETEST_DAYS * 86400]
+    if prev:
+        p = prev[-1]
+        print(f"この実験は #{p['id']}（{p['title']}）で実施済みのため、実行しません。")
+        print(f"  前回の判定: {p['verdict']}（{p['verdict_reason']}）")
+        if p.get("lesson"):
+            print(f"  前回の学び: {p['lesson']}")
+        print(f"  {RETEST_DAYS} 日経つまで同じ実験はできません。別の仮説を立ててください（python experiment.py history で一覧）。")
+        sys.exit(3)
+
     b_pp, b_tr, b_te = run_spec(base, data, conv, pairs)
     v_pp, v_tr, v_te = run_spec(var, data, conv, pairs)
     n = len(b_pp)
     B = {"train": agg(b_tr, n), "test": agg(b_te, n)}
     V = {"train": agg(v_tr, n), "test": agg(v_te, n)}
 
+    # ペアごとの検証期間の損益（どちらかに取引があるペアだけ数える）
+    per_pair = {}
+    for p in b_pp:
+        bt, vt = b_pp[p]["test"], v_pp.get(p, {}).get("test", {"net": 0, "trades": 0})
+        if bt["trades"] or vt["trades"]:
+            per_pair[p] = (bt["net"], vt["net"])
+    improved = sum(1 for b, v in per_pair.values() if v > b)
+    need = max(1, math.ceil(len(per_pair) * PAIR_MAJORITY))
+
     d_test = V["test"]["net"] - B["test"]["net"]
     d_train = V["train"]["net"] - B["train"]["net"]
     if V["test"]["n"] < 10:
         verdict = "判定保留"
         reason = "改良版の検証期間の取引が10件未満で、判断材料が足りない"
-    elif d_test > 0 and d_train >= 0:
+    elif d_test > 0 and d_train >= 0 and improved >= need:
         verdict = "改善"
-        reason = "学習期間・検証期間の両方で損益が改善"
+        reason = f"学習期間・検証期間の両方で損益が改善し、{len(per_pair)}ペア中{improved}ペアで改善"
+    elif d_test > 0 and d_train >= 0:
+        verdict = "判定保留"
+        reason = f"合計では改善したが、改善したのは{len(per_pair)}ペア中{improved}ペアだけ（{need}ペア以上が必要）。一部のペアの結果に頼った改善の可能性"
     elif d_test < 0 and d_train < 0:
         verdict = "悪化"
         reason = "学習期間・検証期間の両方で損益が悪化"
@@ -133,7 +216,6 @@ def main():
         reason = "片方の期間だけ改善（過去への合わせ込みの可能性）"
 
     path = os.path.join(args.out, "experiments.json")
-    exps = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
     rec = {
         "id": (exps[-1]["id"] + 1) if exps else 1, "time": int(time.time()),
         "title": args.title, "hypothesis": args.hypothesis,
@@ -142,6 +224,8 @@ def main():
         "variant_desc": describe(var["strat"], var["params"], var["exit"]),
         "pairs": list(b_pp), "result": {"base": B, "variant": V},
         "per_pair_test": {p: {"base": b_pp[p]["test"]["net"], "variant": v_pp.get(p, {}).get("test", {}).get("net")} for p in b_pp},
+        "pairs_improved": improved, "pairs_counted": len(per_pair), "window_days": WINDOW_DAYS,
+        "signature": sig,
         "verdict": verdict, "verdict_reason": reason, "adopted": False, "lesson": "",
     }
     exps.append(rec)
@@ -154,6 +238,7 @@ def main():
     for w, label in (("train", "学習期間"), ("test", "検証期間")):
         b, v = B[w], V[w]
         print(f"  {label}: 損益 {b['net']:+,} → {v['net']:+,} 円 / 件数 {b['n']} → {v['n']} / 勝率 {b['win_rate']} → {v['win_rate']}% / PF {b['pf']} → {v['pf']}")
+    print("  検証期間のペア別: " + " / ".join(f"{p} {b:+,}→{v:+,}" for p, (b, v) in per_pair.items()))
     print(f"  判定: {verdict}（{reason}）")
     print(f"  学びを記録: python note.py lesson {rec['id']} \"...\"" + (" --adopted" if verdict == "改善" else ""))
 

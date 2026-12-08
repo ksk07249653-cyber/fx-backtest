@@ -4822,5 +4822,379 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "高ボラ限定は学習+61.9k→+25.2k、検証+4.8k→+16.2kと期間で逆向きで判定保留。不採用。次はexitのtp_atrやtrail_atrで買い/売り別の最適化を試す。"
+ },
+ {
+  "id": 41,
+  "time": 1796721208,
+  "title": "再検証: MAクロス売り限定",
+  "hypothesis": "検証期間を180日に延ばし、ペアの6割以上での改善を条件にした新ルールで、売り限定の改良を再確認する",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 678,
+     "net": 2022,
+     "win_rate": 32.7,
+     "pf": 1.0,
+     "avg_win": 2421,
+     "avg_loss": -1174,
+     "expectancy": 3,
+     "ret_pct_per_pair": 0.14
+    },
+    "test": {
+     "n": 265,
+     "net": 49575,
+     "win_rate": 36.2,
+     "pf": 1.24,
+     "avg_win": 2648,
+     "avg_loss": -1211,
+     "expectancy": 187,
+     "ret_pct_per_pair": 3.54
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 322,
+     "net": 39885,
+     "win_rate": 37.9,
+     "pf": 1.15,
+     "avg_win": 2535,
+     "avg_loss": -1347,
+     "expectancy": 124,
+     "ret_pct_per_pair": 2.85
+    },
+    "test": {
+     "n": 121,
+     "net": 82358,
+     "win_rate": 45.5,
+     "pf": 1.94,
+     "avg_win": 3096,
+     "avg_loss": -1332,
+     "expectancy": 681,
+     "ret_pct_per_pair": 5.88
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -1116,
+    "variant": 2774
+   },
+   "EURJPY": {
+    "base": 3135,
+    "variant": 6346
+   },
+   "GBPJPY": {
+    "base": 11517,
+    "variant": 18391
+   },
+   "AUDJPY": {
+    "base": 12384,
+    "variant": 20436
+   },
+   "EURUSD": {
+    "base": 4080,
+    "variant": 9844
+   },
+   "GBPUSD": {
+    "base": 10256,
+    "variant": 13101
+   },
+   "AUDUSD": {
+    "base": 9319,
+    "variant": 11466
+   }
+  },
+  "pairs_improved": 7,
+  "pairs_counted": 7,
+  "window_days": 180,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"fast\": 5, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"fast\": 5, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 180}",
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中7ペアで改善",
+  "adopted": true,
+  "lesson": "検証期間180日・ペアの6割以上で改善という新ルールでも改善を確認したため、売り限定の候補を維持する。"
+ },
+ {
+  "id": 42,
+  "time": 1796721212,
+  "title": "再検証: ブレイクアウト売り限定",
+  "hypothesis": "検証期間を180日に延ばし、ペアの6割以上での改善を条件にした新ルールで、売り限定の改良を再確認する",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=20／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ブレイクアウト（lookback=20 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 898,
+     "net": -130231,
+     "win_rate": 39.1,
+     "pf": 0.86,
+     "avg_win": 2310,
+     "avg_loss": -1720,
+     "expectancy": -145,
+     "ret_pct_per_pair": -9.3
+    },
+    "test": {
+     "n": 403,
+     "net": 19202,
+     "win_rate": 44.2,
+     "pf": 1.04,
+     "avg_win": 2506,
+     "avg_loss": -1897,
+     "expectancy": 48,
+     "ret_pct_per_pair": 1.37
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 442,
+     "net": -13212,
+     "win_rate": 42.1,
+     "pf": 0.97,
+     "avg_win": 2394,
+     "avg_loss": -1791,
+     "expectancy": -30,
+     "ret_pct_per_pair": -0.94
+    },
+    "test": {
+     "n": 218,
+     "net": 62088,
+     "win_rate": 49.5,
+     "pf": 1.29,
+     "avg_win": 2551,
+     "avg_loss": -1940,
+     "expectancy": 285,
+     "ret_pct_per_pair": 4.43
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -20824,
+    "variant": -19101
+   },
+   "EURJPY": {
+    "base": -4892,
+    "variant": 8004
+   },
+   "GBPJPY": {
+    "base": -11054,
+    "variant": 1313
+   },
+   "AUDJPY": {
+    "base": 5333,
+    "variant": 9945
+   },
+   "EURUSD": {
+    "base": 12640,
+    "variant": 26828
+   },
+   "GBPUSD": {
+    "base": 22723,
+    "variant": 18674
+   },
+   "AUDUSD": {
+    "base": 15276,
+    "variant": 16425
+   }
+  },
+  "pairs_improved": 6,
+  "pairs_counted": 7,
+  "window_days": 180,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"lookback\": 20}, \"strat\": \"breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"lookback\": 20}, \"strat\": \"breakout\"}, \"window\": 180}",
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中6ペアで改善",
+  "adopted": true,
+  "lesson": "検証期間180日・ペアの6割以上で改善という新ルールでも改善を確認したため、売り限定の候補を維持する。"
+ },
+ {
+  "id": 43,
+  "time": 1796721212,
+  "title": "再検証: RSI2押し目売り限定",
+  "hypothesis": "検証期間を180日に延ばし、ペアの6割以上での改善を条件にした新ルールで、売り限定の改良を再確認する",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 10,
+    "high": 80
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 10,
+    "high": 80,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=10 high=80 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 443,
+     "net": -25381,
+     "win_rate": 38.8,
+     "pf": 0.95,
+     "avg_win": 2669,
+     "avg_loss": -1788,
+     "expectancy": -57,
+     "ret_pct_per_pair": -1.81
+    },
+    "test": {
+     "n": 227,
+     "net": 56028,
+     "win_rate": 44.9,
+     "pf": 1.26,
+     "avg_win": 2661,
+     "avg_loss": -1723,
+     "expectancy": 247,
+     "ret_pct_per_pair": 4.0
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 227,
+     "net": 15451,
+     "win_rate": 41.9,
+     "pf": 1.07,
+     "avg_win": 2650,
+     "avg_loss": -1790,
+     "expectancy": 68,
+     "ret_pct_per_pair": 1.1
+    },
+    "test": {
+     "n": 144,
+     "net": 58392,
+     "win_rate": 48.6,
+     "pf": 1.44,
+     "avg_win": 2730,
+     "avg_loss": -1793,
+     "expectancy": 406,
+     "ret_pct_per_pair": 4.17
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 2486,
+    "variant": -4324
+   },
+   "EURJPY": {
+    "base": 2738,
+    "variant": 13276
+   },
+   "GBPJPY": {
+    "base": 1064,
+    "variant": 5470
+   },
+   "AUDJPY": {
+    "base": 2832,
+    "variant": -840
+   },
+   "EURUSD": {
+    "base": 317,
+    "variant": 3149
+   },
+   "GBPUSD": {
+    "base": 7706,
+    "variant": 9002
+   },
+   "AUDUSD": {
+    "base": 38885,
+    "variant": 32659
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 180,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"high\": 80, \"low\": 10, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"high\": 80, \"low\": 10, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"window\": 180}",
+  "verdict": "判定保留",
+  "verdict_reason": "合計では改善したが、改善したのは7ペア中4ペアだけ（5ペア以上が必要）。一部のペアの結果に頼った改善の可能性",
+  "adopted": false,
+  "lesson": "新ルール（検証期間180日・ペアの6割以上で改善）では改善と言えなかったため、売り限定の候補を外した。"
  }
 ]

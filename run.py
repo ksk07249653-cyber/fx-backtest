@@ -123,7 +123,7 @@ def market_open(t):
     return True
 
 
-WINDOW_DAYS = 60   # 検証に使う直近の期間
+WINDOW_DAYS = 180  # 検証に使う直近の期間（複数の相場局面を含めるため180日。experiment.py と同じにする）
 STEP_HOURS = 4     # 定期実行の間隔（バックフィルもこの刻みで再現する）
 
 
