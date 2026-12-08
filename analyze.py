@@ -53,6 +53,7 @@ DIMENSIONS = {
     "トレンドとの向き": direction_vs_trend,
     "ボラティリティ": lambda t: (t.get("ctx") or {}).get("vol", "不明"),
     "保有時間": hold_bucket,
+    "世界情勢ウォッチ": lambda t: "注意期間に建てた" if t.get("watch") else "通常",
 }
 
 

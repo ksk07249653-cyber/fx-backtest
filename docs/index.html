@@ -82,6 +82,7 @@ footer { color: var(--ink2); font-size: 12px; max-width: 1200px; margin: 0 auto;
     <button role="tab" data-p="trades">トレード一覧</button>
     <button role="tab" data-p="improve">振り返り・改善</button>
     <button role="tab" data-p="strategy">手法・検証</button>
+    <button role="tab" data-p="core">コア口座・世界情勢</button>
     <button role="tab" data-p="market">相場</button>
   </div>
 
@@ -119,6 +120,16 @@ footer { color: var(--ink2); font-size: 12px; max-width: 1200px; margin: 0 auto;
       <div class="sub" style="margin-bottom:8px">過去52週について毎週その時点のデータだけで手法を選び直し、翌週を売買した損益を「その手法を入れた場合」と「入れない場合」で比べる。新しい手法は試験中として追加し、ここで「改善」になったときだけ本採用する。</div>
       <div class="scroll" id="wfTable"></div></div>
     <div class="card"><h2>調査メモ（取り入れた手法・相場の見立て）</h2><div id="journal"></div></div>
+  </section>
+  <section class="panel" id="p-core">
+    <div class="tiles" id="coreTiles"></div>
+    <div class="card"><h2>コア口座（比較用の仮想口座・これから先の相場で前向きに検証中）</h2>
+      <div class="sub" style="margin-bottom:8px">約2年10か月分のデータで、期間を変えても崩れにくかった「荒れた時に、長めのトレンドの方向へ、行き過ぎた戻りを狙う逆張り」を、全7ペア・決め打ちの設定で売買する。本番口座とは別の20万円で、同じ足・同じ条件で動かして比べる。</div>
+      <div id="coreStatus"></div></div>
+    <div class="card"><h2>コア口座の決済済みトレード</h2><div class="scroll" id="coreTrades"></div></div>
+    <div class="card"><h2>世界情勢ウォッチ（ニュース・指標発表の注意期間）</h2>
+      <div class="sub" style="margin-bottom:8px">毎回の実行でニュースと指標発表の予定を調べ、荒れそうな時間帯を「注意期間」として先に書いておく（過去にはさかのぼれない）。その期間に建てたトレードに印を付け、印の無いトレードと成績を比べる。数字で「注意期間は負けやすい」と分かったら、自動で新規を見送るように切り替わる。</div>
+      <div id="watchStatus"></div><div class="scroll" id="watchTable"></div></div>
   </section>
   <section class="panel" id="p-market">
     <div class="mk" id="market"></div>
@@ -236,9 +247,10 @@ function groupBy(trades, keyFn) {
 }
 
 async function main() {
-  const [S, trades, runs, market, journal, A, exps, wf] = await Promise.all([
+  const [S, trades, runs, market, journal, A, exps, wf, C, CT, WATCH] = await Promise.all([
     get("summary.json", null), get("trades.json", []), get("runs.json", []), get("market.json", null), get("journal.json", []),
-    get("analysis.json", null), get("experiments.json", []), get("walkforward.json", [])]);
+    get("analysis.json", null), get("experiments.json", []), get("walkforward.json", []),
+    get("core.json", null), get("core_trades.json", []), get("watch.json", null)]);
   if (!S) { $("meta").textContent = "まだ1回も実行されていません。最初の実行後に表示されます。"; return; }
   const init = S.initial_balance;
   $("meta").innerHTML = `最終更新 ${fmtT(S.updated)}（日本時間）・実行 ${S.run_count} 回・開始 ${fmtT(S.started).slice(0, 10)}・初期資金 ${yen(init)}・レバレッジ上限 ${S.leverage} 倍`;
@@ -308,7 +320,7 @@ async function main() {
   // 手法
   const dsrTxt = (v) => v == null ? "–" : `<span class="${v >= 0.95 ? "up" : v < 0.5 ? "down" : ""}">${(v * 100).toFixed(0)}%</span>`;
   const longTxt = (m) => m ? `<span class="${cls(m.net)}">${yen(m.net, true)}</span><br><span class="sub">${m.days}日・${m.trades}件・PF ${m.pf}</span>` : "–";
-  table($("activeList"), [{ h: "ペア", f: r => r.pair }, { h: "手法", f: r => esc(r.desc) }, { h: "スコア", n: 1, f: r => r.score },
+  table($("activeList"), [{ h: "ペア", f: r => r.pair }, { h: "手法", f: r => esc(r.desc) + (r.core ? ' <span class="chip">コア</span>' : "") }, { h: "スコア", n: 1, f: r => r.score ?? "–" },
     { h: "DSR", n: 1, f: r => dsrTxt(r.dsr) }, { h: "長期", n: 1, f: r => longTxt(r.long) }],
     S.active || [], "検証に合格した手法がないため、今は新規の売買を休んでいます");
   const R = S.research;
@@ -386,6 +398,58 @@ async function main() {
       <div class="sub" style="margin-top:4px">判定理由: ${esc(e.verdict_reason)}</div>
       ${e.lesson ? `<div class="note" style="margin-top:4px">学び: ${esc(e.lesson)}</div>` : ""}
     </div>`).join("") : '<div class="empty">まだ実験はありません</div>';
+
+  // コア口座・世界情勢ウォッチ
+  if (C) {
+    const cn = C.balance - C.initial_balance, cs = stats(CT);
+    $("coreTiles").innerHTML = [
+      ["コア口座の残高", yen(C.balance), `含み損益 <span class="${cls(C.unrealized)}">${yen(C.unrealized, true)}</span>`],
+      ["コア口座の損益", `<span class="${cls(cn)}">${yen(cn, true)}</span>`, `${fmtT(C.started).slice(0, 10)} から`],
+      ["コア口座のPF", cs.n ? pfTxt(cs.pf) : "–", `${cs.n} 件決済・勝率 ${cs.n ? cs.wr.toFixed(0) : "–"}%`],
+      ["本番での使用", C.promoted ? '<span class="up">使用中</span>' : "比較中", C.promoted ? `${fmtT(C.promoted.time).slice(0, 10)} に切り替え` : "条件を満たすと自動で切り替え"],
+    ].map(([k, v, d]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+    const cp = C.compare, rl = C.rule, ok = (b) => b ? '<span class="up">達成</span>' : '<span class="sub">未達</span>';
+    const crow = (lab, m) => `<tr><td>${lab}</td><td class="n">${m.n}</td><td class="n">${m.n ? (m.pf === 99 ? "∞" : m.pf) : "–"}</td><td class="n"><span class="${cls(m.net)}">${yen(m.net, true)}</span></td><td class="n">${pct(m.ret_pct, true)}</td></tr>`;
+    $("coreStatus").innerHTML = `
+      <div style="overflow-x:auto"><table style="max-width:640px;white-space:nowrap"><thead><tr><th>同じ期間（${cp.days}日）</th><th class="n">決済</th><th class="n">PF</th><th class="n">損益</th><th class="n">損益率</th></tr></thead><tbody>
+        ${crow("コア口座", cp.core)}${crow("本番口座", cp.main)}</tbody></table></div>
+      <h2 style="margin-top:12px">本番に切り替える条件（すべて満たすと自動で切り替え）</h2>
+      <div style="overflow-x:auto"><table style="max-width:640px;white-space:nowrap"><tbody>
+        <tr><td>経過日数 ${rl.min_days}日以上</td><td class="n">${cp.days}日</td><td>${ok(cp.days >= rl.min_days)}</td></tr>
+        <tr><td>決済 ${rl.min_n}件以上</td><td class="n">${cp.core.n}件</td><td>${ok(cp.core.n >= rl.min_n)}</td></tr>
+        <tr><td>PF ${rl.min_pf}以上・損益プラス</td><td class="n">${cp.core.n ? cp.core.pf : "–"}</td><td>${ok(cp.core.pf >= rl.min_pf && cp.core.net > 0)}</td></tr>
+        <tr><td>本番口座より損益率が高い</td><td class="n">${pct(cp.core.ret_pct, true)} / ${pct(cp.main.ret_pct, true)}</td><td>${ok(cp.core.ret_pct > cp.main.ret_pct)}</td></tr>
+      </tbody></table></div>
+      <div class="sub" style="margin-top:6px">切り替えた後、本番の決済が${rl.demote_n}件以上たまってPFが${rl.demote_pf}未満なら、元の選び方（ペアごとの総当たり1位）に自動で戻す。</div>
+      <h2 style="margin-top:12px">使う手法</h2>${C.specs.map(s => `<div>・${esc(s.desc)}</div>`).join("")}
+      <div class="sub" style="margin-top:6px">調査時のバックテスト（${esc(C.backtest.period)}、全7ペアを1つの口座で）: ${C.backtest.trades}件・PF ${C.backtest.pf}・損益 ${yen(C.backtest.net, true)}・最大の落ち込み ${yen(C.backtest.max_dd)}。前半で選んで後半で確かめた PF ${esc(C.backtest.holdout_pf)}。${esc(C.backtest.neighbors)}。</div>
+      ${(C.events || []).length ? `<h2 style="margin-top:12px">切り替えの記録</h2>${C.events.map(e => `<div>${fmtT(e.time)} ${esc(e.kind)}</div>`).join("")}` : ""}
+      ${(C.open_positions || []).length ? `<h2 style="margin-top:12px">保有中</h2>${C.open_positions.map(p => `<div>${p.pair} ${side(p.side)} ${p.units.toLocaleString()} 通貨・建値 ${p.entry_px}・含み損益 <span class="${cls(p.unrealized)}">${yen(p.unrealized, true)}</span><span class="sub">（${esc(p.desc)}）</span></div>`).join("")}` : ""}`;
+    table($("coreTrades"), [
+      { h: "#", n: 1, f: r => r.id }, { h: "ペア", f: r => r.pair }, { h: "売買", f: r => side(r.side) },
+      { h: "建てた時刻", f: r => fmtT(r.entry_t) }, { h: "決済時刻", f: r => fmtT(r.exit_t) }, { h: "理由", f: r => r.reason },
+      { h: "損益", n: 1, f: r => `<span class="${cls(r.pnl)}">${yen(r.pnl, true)}</span>` },
+      { h: "残高", n: 1, f: r => yen(r.balance_after) }, { h: "ウォッチ", f: r => r.watch ? '<span class="chip">注意期間</span>' : "" },
+      { h: "手法", f: r => esc(r.desc) }], CT.slice().reverse().slice(0, 200), "まだ決済はありません（次回以降の実行から売買します）");
+  } else {
+    $("coreStatus").innerHTML = '<div class="empty">次回の実行から表示されます</div>';
+  }
+  if (WATCH) {
+    const st = WATCH.stats || { flagged: { n: 0, pf: 0, net: 0 }, plain: { n: 0, pf: 0, net: 0 } };
+    const nowT = S.updated;
+    $("watchStatus").innerHTML = `<div style="margin-bottom:8px">状態: ${WATCH.enforce ? '<span class="chip down">high の注意期間は新規を見送り中</span>' : '<span class="chip">記録のみ（売買は変えていない）</span>'}</div>
+      <div style="overflow-x:auto"><table style="max-width:640px;white-space:nowrap"><thead><tr><th></th><th class="n">決済</th><th class="n">PF</th><th class="n">損益</th></tr></thead><tbody>
+      <tr><td>注意期間に建てた</td><td class="n">${st.flagged.n}</td><td class="n">${st.flagged.n ? st.flagged.pf : "–"}</td><td class="n"><span class="${cls(st.flagged.net)}">${yen(st.flagged.net, true)}</span></td></tr>
+      <tr><td>それ以外</td><td class="n">${st.plain.n}</td><td class="n">${st.plain.n ? st.plain.pf : "–"}</td><td class="n"><span class="${cls(st.plain.net)}">${yen(st.plain.net, true)}</span></td></tr>
+      </tbody></table></div>
+      <div class="sub" style="margin:6px 0 10px">本番口座とコア口座の合計。注意期間の決済が30件以上たまり、PFが0.9未満で、それ以外より0.2以上悪ければ、自動で見送りに切り替える。</div>`;
+    const ws = (WATCH.windows || []).slice().sort((a, b) => b.from - a.from).slice(0, 60);
+    table($("watchTable"), [
+      { h: "期間（日本時間）", f: r => `${fmtT(r.from)} 〜 ${fmtT(r.until).slice(11)}${r.until - r.from > 86400 ? `（${fmtT(r.until).slice(5, 10)}）` : ""}` },
+      { h: "状態", f: r => r.until <= nowT ? '<span class="sub">終了</span>' : r.from <= nowT ? '<span class="chip down">注意期間中</span>' : '<span class="chip">予定</span>' },
+      { h: "通貨", f: r => r.cur.join(", ") }, { h: "強さ", f: r => r.level === "high" ? '<span class="down">high</span>' : "mid" },
+      { h: "理由", f: r => `<div class="note">${esc(r.reason)}</div>` }], ws, "まだ注意期間はありません");
+  }
 
   // 相場
   $("market").innerHTML = market && market.pairs.length ? market.pairs.map(p => `<div class="card">

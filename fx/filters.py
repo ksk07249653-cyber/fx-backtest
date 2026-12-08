@@ -7,6 +7,7 @@
   f_trend   : 整数N（2以上）。EMA(N) が24本前より上なら買いだけ、下なら売りだけ
   f_vol     : "high" = ATRが過去100本平均より大きい時だけ / "low" = 小さい時だけ
   f_dir     : "short" = 売りだけ / "long" = 買いだけ
+  f_sma     : 整数N（2以上）。終値が SMA(N) より上なら買いだけ、下なら売りだけ（長めのトレンドの方向にだけ入る）
 
 決められた値以外を書くとエラーで止まります（書き間違いが黙って別の意味になるのを防ぐため）。
 新しいフィルターを足すときは FILTERS と VALID の両方に登録し、キー名は必ず "f_" で始めること。
@@ -64,20 +65,40 @@ def f_dir(bars, sig, value):
     return [s if s == want else 0 for s in sig]
 
 
-FILTERS = {"f_session": f_session, "f_trend": f_trend, "f_vol": f_vol, "f_dir": f_dir}
+def f_sma(bars, sig, n):
+    """終値が SMA(n) より上なら買いだけ、下なら売りだけ（i 本目までの終値だけを使う）。"""
+    c = [b["c"] for b in bars]
+    m = sma(c, int(n))
+    out = []
+    for i, s in enumerate(sig):
+        if not s or m[i] is None:
+            out.append(0)
+            continue
+        out.append(s if (s == 1 and c[i] > m[i]) or (s == -1 and c[i] < m[i]) else 0)
+    return out
+
+
+FILTERS = {"f_session": f_session, "f_trend": f_trend, "f_vol": f_vol, "f_dir": f_dir, "f_sma": f_sma}
+
+
+def _int2(v):
+    return isinstance(v, int) and not isinstance(v, bool) and v >= 2
+
 
 # 各フィルターに書いてよい値。ここに無い値はエラーにする。
 VALID = {
     "f_session": lambda v: v in SESSIONS,
-    "f_trend": lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 2,
+    "f_trend": _int2,
     "f_vol": lambda v: v in ("high", "low"),
     "f_dir": lambda v: v in ("long", "short"),
+    "f_sma": _int2,
 }
 HINT = {
     "f_session": " / ".join(SESSIONS),
     "f_trend": "2以上の整数（例: 100）",
     "f_vol": "high / low",
     "f_dir": "long / short",
+    "f_sma": "2以上の整数（例: 200）",
 }
 
 

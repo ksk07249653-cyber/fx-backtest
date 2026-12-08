@@ -95,13 +95,23 @@ def entry_context(slot, i):
     return {"hour": h, "session": session, "trend": trend, "vol": vol}
 
 
+def watch_hits(windows, pair, t):
+    """建てる時刻 t に有効だった「世界情勢ウォッチ」の注意期間（fx/watch.py）のうち、pair の通貨に関係するもの。
+    注意期間を書いた時刻（made）より後の足だけが対象（後から過去を塗り替えられないようにする）。"""
+    return [w for w in windows or ()
+            if w["from"] <= t < w["until"] and w["made"] <= t and any(c in pair for c in w["cur"])]
+
+
 class Account:
-    def __init__(self, balance, leverage, positions=None, next_id=1):
+    def __init__(self, balance, leverage, positions=None, next_id=1, watch=None, watch_enforce=False):
         self.balance = balance
         self.leverage = leverage
         self.positions = dict(positions or {})  # slot_key -> position dict
         self.closed = []
         self.next_id = next_id
+        self.watch = watch or []            # 世界情勢ウォッチの注意期間
+        self.watch_enforce = watch_enforce  # True なら level="high" の期間は新規に建てない
+        self.skipped = []                   # 注意期間のため見送った新規（記録用）
 
     def notional(self, conv):
         return sum(p["units"] * p["entry_px"] * conv.q2jpy(p["pair"], p["entry_t"]) for p in self.positions.values())
@@ -129,6 +139,10 @@ class Account:
         if not a or a <= 0:
             return
         pair = slot["pair"]
+        hits = watch_hits(self.watch, pair, bar["t"])
+        if self.watch_enforce and any(w.get("level") == "high" for w in hits):
+            self.skipped.append({"key": slot["key"], "t": bar["t"], "side": side, "watch": [w["id"] for w in hits]})
+            return
         spread = SPREAD_PIPS[pair] * pip_size(pair)
         entry = bar["o"] + spread if side == 1 else bar["o"]
         stop_dist = a * slot["exit"]["sl_atr"]
@@ -146,6 +160,8 @@ class Account:
             "tp": round(entry + side * a * slot["exit"]["tp_atr"], 5),
             "entry_atr": a, "bars_held": 0, "ctx": entry_context(slot, i),
         }
+        if hits:
+            self.positions[slot["key"]]["watch"] = [w["id"] for w in hits]
 
     def step(self, slot, i, conv):
         """slot の i 本目の足を処理する。"""

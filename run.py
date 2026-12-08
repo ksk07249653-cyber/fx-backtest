@@ -15,6 +15,7 @@ import tempfile
 import time
 from datetime import datetime, timezone, timedelta
 
+from fx import core as corefx, watch as watchfx
 from fx.data import PAIRS, fetch_hourly, synthetic_hourly, pip_size
 from fx.engine import (Account, Converter, prepare_slot, run_slots,
                        metrics, describe)
@@ -165,9 +166,11 @@ def run_once(data, long_data, errors, now_t, out, quiet=False):
         # 仮想口座は初回実行の時点からスタート（それ以前の足では売買しない）
         state["last_t"] = {p: (bars[-1]["t"] if bars else 0) for p, bars in data.items()}
     run_id = state["run_count"] + 1
+    watch = watchfx.load(out, now_t)  # 世界情勢ウォッチの注意期間（fx/watch.py）
 
     # 1) 前回までに採用されていた手法で、前回以降の新しい足を売買
-    acc = Account(state["balance"], state["leverage"], state["positions"], state["next_trade_id"])
+    acc = Account(state["balance"], state["leverage"], state["positions"], state["next_trade_id"],
+                  watch=watch["windows"], watch_enforce=watch["enforce"])
     active_keys = {a["key"] for a in state["active"]}
     slots = []
     for a in state["active"]:
@@ -205,11 +208,24 @@ def run_once(data, long_data, errors, now_t, out, quiet=False):
         open_list.append(dict(pos, key=key, unrealized=u, last_px=round(last["c"], 5),
                               desc=describe(pos["strat"], pos["params"], pos["exit"])))
 
-    # 2) 総当たりバックテストで、次回から使う手法を選び直す
+    # 1b) コア口座（比較用の仮想口座・fx/core.py）も同じ足で売買し、本番との比較・切り替えを判断する
+    core_sum, core_closed, core_event = corefx.run(data, conv, out, now_t, run_id, trades, state["initial_balance"],
+                                                   watch["windows"], watch["enforce"])
+    # 1c) 世界情勢ウォッチの効果を測り、数字が条件を満たせば注意期間の新規を見送るように切り替える
+    all_trades = trades + load(os.path.join(out, "core_trades.json"), [])
+    watch["stats"] = watchfx.measure(all_trades, watch.get("since"))
+    watch_switched = watchfx.decide(watch, watch["stats"], now_t)
+    watch["skipped"] = (watch.get("skipped", []) + acc.skipped)[-500:]
+    watchfx.save(out, watch)
+
+    # 2) 総当たりバックテストで、次回から使う手法を選び直す（コアが本番に切り替わっていればコアの手法を使う）
     results, ranked, new_active, info = research(data, conv, long_data, Converter(long_data["USDJPY"]))
+    core_mode = bool(core_sum.get("promoted"))
+    if core_mode:
+        new_active = corefx.active_list([p for p in PAIRS if p in data])
     rejected = [r for r in ranked if r.get("reject")]
     info.update(window_days=WINDOW_DAYS, long_days=round((long_data["USDJPY"][-1]["t"] - long_data["USDJPY"][0]["t"]) / 86400),
-                use_pbo=USE_PBO, use_long=USE_LONG)
+                use_pbo=USE_PBO, use_long=USE_LONG, core_mode=core_mode)
     prev_keys = [a["key"] for a in state["active"]]
     state["active"] = new_active
 
@@ -230,6 +246,9 @@ def run_once(data, long_data, errors, now_t, out, quiet=False):
         "overfit": info,
         "active": [a["desc"] + f"［{a['pair']}］" for a in new_active],
         "active_changed": prev_keys != [a["key"] for a in new_active],
+        "core": {"trades": len(core_closed), "pnl": sum(t["pnl"] for t in core_closed),
+                 "balance": core_sum["balance"], "event": core_event},
+        "core_mode": core_mode, "watch_enforce": watch["enforce"], "watch_switched": watch_switched,
         "errors": errors, "note": "",
     })
 
@@ -242,6 +261,7 @@ def run_once(data, long_data, errors, now_t, out, quiet=False):
         "balance": acc.balance, "unrealized": unrealized, "equity": acc.balance + unrealized,
         "open_positions": open_list, "active": new_active, "run_count": run_id,
         "started": state["created"], "total": metrics(trades, state["initial_balance"]), "research": info,
+        "core_mode": core_mode,
     })
 
     if not results:
@@ -253,12 +273,27 @@ def run_once(data, long_data, errors, now_t, out, quiet=False):
     print(f"  検証した組み合わせ {len(results)} 件 / 合格 {len(ranked)} 件 / 採用 {len(new_active)} 件")
     print("  過剰最適化チェック PBO: " + " / ".join(f"{p} {v}" for p, v in info["pbo"].items())
           + (f"（{info['pbo_max']} 以上のペアからは採用しない）" if USE_PBO else "（参考値。採用の判定には使わない）"))
-    for a in new_active:
+    if core_mode:
+        print(f"    採用: コア口座の手法（{len(corefx.CORE_SPECS)} 手法 × {len(new_active) // len(corefx.CORE_SPECS)} ペア）")
+    for a in ([] if core_mode else new_active):
         lg = a.get("long") or {}
         print(f"    採用: [{a['pair']}] {a['desc']} score={a['score']} DSR={a.get('dsr')} "
               f"長期{lg.get('days', '-')}日 {lg.get('net', 0):+,}円 PF{lg.get('pf', '-')}")
     for r in rejected[:5]:
         print(f"    見送り: [{r['pair']}] {r['desc']} score={r['score']} → {r['reject']}")
+    c = core_sum["compare"]
+    print(f"  コア口座（比較用）: 今回 {len(core_closed)} 件 {sum(t['pnl'] for t in core_closed):+,} 円 / 残高 {core_sum['balance']:,} 円"
+          f" / 開始から{c['days']}日: コア {c['core']['n']}件 PF{c['core']['pf']} {c['core']['ret_pct']:+}%"
+          f" ・本番 {c['main']['n']}件 PF{c['main']['pf']} {c['main']['ret_pct']:+}%"
+          + ("（本番もコアの手法で売買中）" if core_mode else ""))
+    if core_event:
+        print(f"  ★ コア口座: {core_event['kind']}")
+    ws = watch["stats"]
+    print(f"  世界情勢ウォッチ: 注意期間 {sum(1 for w in watch['windows'] if w['until'] > now_t)} 件が有効"
+          f" / 印付き決済 {ws['flagged']['n']}件 PF{ws['flagged']['pf']}・印なし {ws['plain']['n']}件 PF{ws['plain']['pf']}"
+          + ("（high の期間は新規を見送り中）" if watch["enforce"] else "（記録のみ）"))
+    if watch_switched:
+        print("  ★ 世界情勢ウォッチ: 数字が条件を満たしたため、high の注意期間は新規を見送るように切り替えました")
     if errors:
         print("  取得エラー:", errors)
     print(f"  出力先: {out}")
