@@ -1,42 +1,11 @@
 {
- "updated": 1796703872,
+ "updated": 1796718277,
  "initial_balance": 200000,
  "leverage": 10,
- "balance": 206557,
- "unrealized": 2473,
- "equity": 209030,
+ "balance": 209663,
+ "unrealized": -491,
+ "equity": 209172,
  "open_positions": [
-  {
-   "pair": "AUDUSD",
-   "strat": "rsi2_pullback",
-   "params": {
-    "trend": 200,
-    "low": 10,
-    "high": 80
-   },
-   "exit": {
-    "sl_atr": 2.0,
-    "tp_atr": 3.0
-   },
-   "side": -1,
-   "units": 5000,
-   "entry_t": 1796392800,
-   "entry_px": 0.65967,
-   "sl": 0.66226,
-   "tp": 0.6558,
-   "entry_atr": 0.0012906193733215332,
-   "bars_held": 38,
-   "ctx": {
-    "hour": 23,
-    "session": "NY",
-    "trend": "下降",
-    "vol": "高"
-   },
-   "key": "AUDUSD|rsi2_pullback|high=80,low=10,trend=200|sl_atr=2.0/tp_atr=3.0",
-   "unrealized": 2741,
-   "last_px": 0.65625,
-   "desc": "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）"
-  },
   {
    "pair": "EURUSD",
    "strat": "rsi_reversion",
@@ -57,7 +26,7 @@
    "sl": 1.08842,
    "tp": 1.08418,
    "entry_atr": 0.0012106469699314662,
-   "bars_held": 13,
+   "bars_held": 17,
    "ctx": {
     "hour": 0,
     "session": "NY",
@@ -65,9 +34,40 @@
     "vol": "高"
    },
    "key": "EURUSD|rsi_reversion|high=70,low=25,period=14,trend=0|sl_atr=1.5/tp_atr=2.0",
-   "unrealized": -268,
-   "last_px": 1.08684,
+   "unrealized": 130,
+   "last_px": 1.08648,
    "desc": "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）"
+  },
+  {
+   "pair": "AUDUSD",
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 10,
+    "high": 80
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   },
+   "side": -1,
+   "units": 6000,
+   "entry_t": 1796709600,
+   "entry_px": 0.65751,
+   "sl": 0.65949,
+   "tp": 0.65453,
+   "entry_atr": 0.0009911528655460902,
+   "bars_held": 2,
+   "ctx": {
+    "hour": 15,
+    "session": "東京",
+    "trend": "下降",
+    "vol": "高"
+   },
+   "key": "AUDUSD|rsi2_pullback|high=80,low=10,trend=200|sl_atr=2.0/tp_atr=3.0",
+   "unrealized": -621,
+   "last_px": 0.65815,
+   "desc": "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）"
   }
  ],
  "active": [
@@ -86,39 +86,41 @@
    },
    "key": "AUDUSD|rsi2_pullback|high=80,low=10,trend=200|sl_atr=2.0/tp_atr=3.0",
    "desc": "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）",
-   "score": 14.67
+   "score": 14.1
+  },
+  {
+   "pair": "EURJPY",
+   "strat": "bollinger_reversion",
+   "label": "ボリンジャー逆張り",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "key": "EURJPY|bollinger_reversion|f_vol=high,k=2.0,period=20|sl_atr=1.5/tp_atr=2.0",
+   "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+   "score": 12.03
   },
   {
    "pair": "AUDJPY",
    "strat": "ma_cross",
    "label": "移動平均クロス",
    "params": {
-    "fast": 5,
-    "slow": 30
-   },
-   "exit": {
-    "sl_atr": 2.0,
-    "tp_atr": 3.0
-   },
-   "key": "AUDJPY|ma_cross|fast=5,slow=30|sl_atr=2.0/tp_atr=3.0",
-   "desc": "移動平均クロス（fast=5 slow=30／損切りATR×2.0・利確ATR×3.0）",
-   "score": 13.81
-  },
-  {
-   "pair": "GBPUSD",
-   "strat": "breakout",
-   "label": "ブレイクアウト",
-   "params": {
-    "lookback": 40,
+    "fast": 10,
+    "slow": 30,
     "f_dir": "short"
    },
    "exit": {
     "sl_atr": 2.0,
     "tp_atr": 3.0
    },
-   "key": "GBPUSD|breakout|f_dir=short,lookback=40|sl_atr=2.0/tp_atr=3.0",
-   "desc": "ブレイクアウト（lookback=40 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
-   "score": 11.19
+   "key": "AUDJPY|ma_cross|f_dir=short,fast=10,slow=30|sl_atr=2.0/tp_atr=3.0",
+   "desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+   "score": 11.8
   },
   {
    "pair": "EURUSD",
@@ -139,14 +141,14 @@
    "score": 10.9
   }
  ],
- "run_count": 79,
+ "run_count": 80,
  "started": 1795082569,
  "total": {
-  "trades": 39,
-  "net": 6557,
-  "ret_pct": 3.28,
-  "win_rate": 46.2,
-  "pf": 1.2,
+  "trades": 40,
+  "net": 9663,
+  "ret_pct": 4.83,
+  "win_rate": 47.5,
+  "pf": 1.3,
   "max_dd_pct": 2.86
  }
 }
