@@ -16,5 +16,11 @@
   "title": "RSI(2)のFX適用に関する調査",
   "body": "日足EURUSDではRSI(2)は期待薄、1時間足では200本MAフィルタ併用が一般的との情報。既に『RSI(2)押し目』を実装済みのため新規追加なし。",
   "adopted": false
+ },
+ {
+  "time": 1796703913,
+  "title": "インサイドバー・ブレイクアウト／Connors Double 7s",
+  "body": "調査のみ。1時間足FXでは公開検証でインサイドバーは勝率約47〜49%・エッジ無し（formiq.jp等）、Double 7sはSPY日足の結果のみ。根拠が弱いため実装は見送り。",
+  "adopted": false
  }
 ]

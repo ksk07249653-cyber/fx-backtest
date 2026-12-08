@@ -4334,5 +4334,247 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が改善",
   "adopted": true,
   "lesson": "MAクロス売り限定(short)は学習+37.6k→+46.6k、検証+30.9k→+41.6k(PF1.42→2.59)と両期間で改善。ただし既にgridに f_dir=short 候補が入っており総当たりで競争済みのため追加変更なし。次はBB逆張り・RSI2押し目にf_dir=shortを試す。"
+ },
+ {
+  "id": 37,
+  "time": 1796703882,
+  "title": "BB逆張り 売り限定(short)",
+  "hypothesis": "実トレードで売りがPF2.68・買いがPF0.47と偏る。MAクロスでf_dir=shortが改善したので、BB逆張りも売り限定で改善するか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 246,
+     "net": -17483,
+     "win_rate": 42.7,
+     "pf": 0.93,
+     "avg_win": 2249,
+     "avg_loss": -1799,
+     "expectancy": -71,
+     "ret_pct_per_pair": -1.25
+    },
+    "test": {
+     "n": 102,
+     "net": 48454,
+     "win_rate": 54.9,
+     "pf": 1.62,
+     "avg_win": 2252,
+     "avg_loss": -1688,
+     "expectancy": 475,
+     "ret_pct_per_pair": 3.46
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 108,
+     "net": 15852,
+     "win_rate": 43.5,
+     "pf": 1.15,
+     "avg_win": 2624,
+     "avg_loss": -1762,
+     "expectancy": 147,
+     "ret_pct_per_pair": 1.13
+    },
+    "test": {
+     "n": 44,
+     "net": 38181,
+     "win_rate": 59.1,
+     "pf": 2.27,
+     "avg_win": 2626,
+     "avg_loss": -1672,
+     "expectancy": 868,
+     "ret_pct_per_pair": 2.73
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -2480,
+    "variant": -4650
+   },
+   "EURJPY": {
+    "base": 5746,
+    "variant": 4116
+   },
+   "GBPJPY": {
+    "base": 2329,
+    "variant": 4259
+   },
+   "AUDJPY": {
+    "base": 6361,
+    "variant": 5690
+   },
+   "EURUSD": {
+    "base": 21674,
+    "variant": 11929
+   },
+   "GBPUSD": {
+    "base": 3444,
+    "variant": 6384
+   },
+   "AUDUSD": {
+    "base": 11380,
+    "variant": 10453
+   }
+  },
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "BB逆張りの売り限定は学習+15.9k(PF1.15)と改善だが検証は+48.5k→+38.2k(PF2.27)と損益減で判定保留。件数半減が原因。次はf_trendとの併用を試す。"
+ },
+ {
+  "id": 38,
+  "time": 1796703882,
+  "title": "RSI2押し目 売り限定(short)",
+  "hypothesis": "売りが好成績・買い不振。RSI2押し目にもf_dir=shortを足すと改善するか",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 10,
+    "high": 80
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 10,
+    "high": 80,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=10 high=80／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=10 high=80 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 124,
+     "net": 46032,
+     "win_rate": 47.6,
+     "pf": 1.41,
+     "avg_win": 2694,
+     "avg_loss": -1737,
+     "expectancy": 371,
+     "ret_pct_per_pair": 3.29
+    },
+    "test": {
+     "n": 81,
+     "net": 5738,
+     "win_rate": 42.0,
+     "pf": 1.07,
+     "avg_win": 2437,
+     "avg_loss": -1641,
+     "expectancy": 71,
+     "ret_pct_per_pair": 0.41
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 72,
+     "net": 60152,
+     "win_rate": 58.3,
+     "pf": 2.08,
+     "avg_win": 2754,
+     "avg_loss": -1850,
+     "expectancy": 835,
+     "ret_pct_per_pair": 4.3
+    },
+    "test": {
+     "n": 60,
+     "net": 5966,
+     "win_rate": 45.0,
+     "pf": 1.1,
+     "avg_win": 2372,
+     "avg_loss": -1760,
+     "expectancy": 99,
+     "ret_pct_per_pair": 0.43
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 7979,
+    "variant": -2667
+   },
+   "EURJPY": {
+    "base": -2283,
+    "variant": -387
+   },
+   "GBPJPY": {
+    "base": -3915,
+    "variant": 1396
+   },
+   "AUDJPY": {
+    "base": 985,
+    "variant": 2251
+   },
+   "EURUSD": {
+    "base": -4833,
+    "variant": -4833
+   },
+   "GBPUSD": {
+    "base": -1002,
+    "variant": 1399
+   },
+   "AUDUSD": {
+    "base": 8807,
+    "variant": 8807
+   }
+  },
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善",
+  "adopted": true,
+  "lesson": "RSI2押し目の売り限定(f_dir=short)は学習+46.0k→+60.2k、検証+5.7k→+6.0kと両期間改善。trend=200の4候補をgridに追加（12×2exit=24通り）。次は買い側のexit別設定や他手法でのshort限定を検証。"
  }
 ]
