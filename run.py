@@ -19,8 +19,9 @@ from fx.data import PAIRS, fetch_hourly, synthetic_hourly, pip_size
 from fx.engine import (Account, Converter, prepare_slot, run_slots,
                        metrics, describe)
 from fx.indicators import ema, rsi, atr
-from fx.research import evaluate, score, INITIAL_BALANCE, LEVERAGE  # 初期資金20万円・レバレッジ上限10倍
-from fx.strategies import STRATEGIES, EXIT_GRID
+from fx.research import (research_all, select, INITIAL_BALANCE, LEVERAGE,  # 初期資金20万円・レバレッジ上限10倍
+                         USE_PBO, USE_LONG)
+from fx.strategies import STRATEGIES
 
 MAX_ACTIVE = 4              # 同時に採用する手法の数
 PRICE_CACHE = os.path.join(".cache", "prices.json")
@@ -51,31 +52,12 @@ def get_prices(offline):
 
 
 # ---------------------------------------------------------------- 研究（総当たりバックテスト）
-def research(data, conv):
-    results = []
-    for pair, bars in data.items():
-        if len(bars) < 300:
-            continue
-        for strat, spec in STRATEGIES.items():
-            exits = spec.get("exits", EXIT_GRID)
-            for params in spec["grid"]:
-                for ex in exits:
-                    ev = evaluate(pair, bars, strat, params, ex, conv)
-                    row = {"pair": pair, "strat": strat, "label": spec["label"], "params": params,
-                           "exit": ex, "key": ev["key"], "desc": describe(strat, params, ex),
-                           "train": ev["train"], "test": ev["test"]}
-                    row["score"] = score(row)
-                    results.append(row)
-    ranked = sorted([r for r in results if r["score"] is not None], key=lambda r: -r["score"])
-    active, used_pairs = [], set()
-    for r in ranked:
-        if r["pair"] in used_pairs:
-            continue
-        active.append({k: r[k] for k in ("pair", "strat", "label", "params", "exit", "key", "desc", "score")})
-        used_pairs.add(r["pair"])
-        if len(active) >= MAX_ACTIVE:
-            break
-    return results, ranked, active
+def research(data, conv, long_data, long_conv):
+    """直近 WINDOW_DAYS 日で総当たり検証し、過剰最適化のチェック（PBO）で外れなかったペアから採用する。
+    全期間で通した成績（長期）は参考として付ける（fx/research.py）。"""
+    results, info = research_all(data, conv)
+    ranked, active = select(results, MAX_ACTIVE, long_data, long_conv, use_pbo=USE_PBO, use_long=USE_LONG)
+    return results, ranked, active, info
 
 
 # ---------------------------------------------------------------- 相場の概況
@@ -123,7 +105,7 @@ def market_open(t):
     return True
 
 
-WINDOW_DAYS = 180  # 検証に使う直近の期間（複数の相場局面を含めるため180日。experiment.py と同じにする）
+WINDOW_DAYS = 180  # 採用する手法を選ぶ総当たり検証に使う直近の期間（長期の裏付けと改善実験は取得できる全期間を使う）
 STEP_HOURS = 4     # 定期実行の間隔（バックフィルもこの刻みで再現する）
 
 
@@ -160,15 +142,15 @@ def main():
         start = now - args.backfill * 86400
         cutoffs = [c for c in range(start, now, STEP_HOURS * 3600) if market_open(c)] + [now]
     for cut in cutoffs:
-        data = {p: [b for b in bars if cut - WINDOW_DAYS * 86400 < b["t"] and b["t"] + 3600 <= cut]
-                for p, bars in full.items()}
-        run_once(data, errors, cut, args.out, quiet=len(cutoffs) > 1 and cut != now)
+        long_data = {p: [b for b in bars if b["t"] + 3600 <= cut] for p, bars in full.items()}
+        data = {p: [b for b in bars if cut - WINDOW_DAYS * 86400 < b["t"]] for p, bars in long_data.items()}
+        run_once(data, long_data, errors, cut, args.out, quiet=len(cutoffs) > 1 and cut != now)
 
     if args.selftest:
         print("selftest OK")
 
 
-def run_once(data, errors, now_t, out, quiet=False):
+def run_once(data, long_data, errors, now_t, out, quiet=False):
     started = time.time()
     conv = Converter(data["USDJPY"])
     state = load(os.path.join(out, "state.json"), None)
@@ -224,7 +206,10 @@ def run_once(data, errors, now_t, out, quiet=False):
                               desc=describe(pos["strat"], pos["params"], pos["exit"])))
 
     # 2) 総当たりバックテストで、次回から使う手法を選び直す
-    results, ranked, new_active = research(data, conv)
+    results, ranked, new_active, info = research(data, conv, long_data, Converter(long_data["USDJPY"]))
+    rejected = [r for r in ranked if r.get("reject")]
+    info.update(window_days=WINDOW_DAYS, long_days=round((long_data["USDJPY"][-1]["t"] - long_data["USDJPY"][0]["t"]) / 86400),
+                use_pbo=USE_PBO, use_long=USE_LONG)
     prev_keys = [a["key"] for a in state["active"]]
     state["active"] = new_active
 
@@ -239,7 +224,10 @@ def run_once(data, errors, now_t, out, quiet=False):
         "wins": sum(1 for t in new_trades if t["pnl"] > 0),
         "balance": acc.balance, "equity": acc.balance + unrealized, "open_positions": len(open_list),
         "tested": len(results), "passed": len(ranked),
-        "top": [{k: r[k] for k in ("pair", "label", "desc", "score", "train", "test")} for r in ranked[:10]],
+        "top": [{k: r.get(k) for k in ("pair", "label", "desc", "score", "train", "test", "dsr", "pbo", "long", "reject")}
+                for r in ranked[:10]],
+        "rejected": [{k: r.get(k) for k in ("pair", "desc", "score", "reject")} for r in rejected[:10]],
+        "overfit": info,
         "active": [a["desc"] + f"［{a['pair']}］" for a in new_active],
         "active_changed": prev_keys != [a["key"] for a in new_active],
         "errors": errors, "note": "",
@@ -253,7 +241,7 @@ def run_once(data, errors, now_t, out, quiet=False):
         "updated": now_t, "initial_balance": state["initial_balance"], "leverage": state["leverage"],
         "balance": acc.balance, "unrealized": unrealized, "equity": acc.balance + unrealized,
         "open_positions": open_list, "active": new_active, "run_count": run_id,
-        "started": state["created"], "total": metrics(trades, state["initial_balance"]),
+        "started": state["created"], "total": metrics(trades, state["initial_balance"]), "research": info,
     })
 
     if not results:
@@ -263,13 +251,19 @@ def run_once(data, errors, now_t, out, quiet=False):
     print(f"実行 #{run_id}: 処理した足 {bars_processed} 本 / 新規決済 {len(new_trades)} 件 / 損益 {run_pnl:+,} 円")
     print(f"  残高 {acc.balance:,} 円 / 含み損益 {unrealized:+,} 円 / 保有 {len(open_list)} 件")
     print(f"  検証した組み合わせ {len(results)} 件 / 合格 {len(ranked)} 件 / 採用 {len(new_active)} 件")
+    print("  過剰最適化チェック PBO: " + " / ".join(f"{p} {v}" for p, v in info["pbo"].items())
+          + (f"（{info['pbo_max']} 以上のペアからは採用しない）" if USE_PBO else "（参考値。採用の判定には使わない）"))
     for a in new_active:
-        print(f"    採用: [{a['pair']}] {a['desc']} score={a['score']}")
+        lg = a.get("long") or {}
+        print(f"    採用: [{a['pair']}] {a['desc']} score={a['score']} DSR={a.get('dsr')} "
+              f"長期{lg.get('days', '-')}日 {lg.get('net', 0):+,}円 PF{lg.get('pf', '-')}")
+    for r in rejected[:5]:
+        print(f"    見送り: [{r['pair']}] {r['desc']} score={r['score']} → {r['reject']}")
     if errors:
         print("  取得エラー:", errors)
     print(f"  出力先: {out}")
-    for name in STRATEGIES:
-        if not any(r["strat"] == name for r in results):
+    for name, spec in STRATEGIES.items():
+        if not spec.get("trial") and not any(r["strat"] == name for r in results):
             raise RuntimeError(f"{name} が検証されていません")
 
 

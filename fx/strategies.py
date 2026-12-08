@@ -15,7 +15,13 @@
   - 決済方法: その手法に "exits": [...] を足す（無ければ EXIT_GRID を使う）。
       使えるキー: sl_atr, tp_atr（必須）, trail_atr（トレーリングストップ）, max_bars（最長保有本数）
   - 1手法あたり grid × exits は 24 通り以内に保つ。増えすぎたら成績の悪い候補から外す。
+
+"trial": True の手法は「試験中」: 総当たり検証（採用の候補）には入らず、experiment.py でだけ使える。
+本採用は walkforward.py の判定が「改善」だった場合だけ（"trial" を消す）。
 """
+
+import calendar
+import time
 
 from fx.indicators import sma, ema, rsi, stdev, highest, lowest
 
@@ -127,6 +133,78 @@ def bb_squeeze(bars, period, look):
     return sig
 
 
+_UK_DST = {}
+
+
+def uk_offset(t):
+    """英国の UTC からの時差（夏時間 = 3月最終日曜 01:00 UTC 〜 10月最終日曜 01:00 UTC は 1、それ以外は 0）。"""
+    y = time.gmtime(t).tm_year
+    if y not in _UK_DST:
+        def last_sunday(month):
+            d = calendar.monthrange(y, month)[1]
+            while calendar.weekday(y, month, d) != 6:
+                d -= 1
+            return calendar.timegm((y, month, d, 1, 0, 0))
+        _UK_DST[y] = (last_sunday(3), last_sunday(10))
+    a, b = _UK_DST[y]
+    return 1 if a <= t < b else 0
+
+
+def london_breakout(bars, range_hours, window):
+    """ロンドン・ブレイクアウト（出典: je-suis-tm/quant-trading の London Breakout）。
+    ロンドン市場が開く直前（英国時間 8時までの range_hours 時間）の高値・安値を記録し、
+    8時から window 時間のうちに、終値でその高値を上抜けたら買い・安値を割ったら売り。1日1回まで。
+    使うのは i 本目までの確定足だけ（先読みなし）。夏時間は英国の規則で切り替える。"""
+    sig = [0] * len(bars)
+    day, hi, lo, n_rng, done = None, None, None, 0, False
+    for i, b in enumerate(bars):
+        lt = b["t"] + uk_offset(b["t"]) * 3600
+        d, h = lt // 86400, (lt // 3600) % 24
+        if d != day:
+            day, hi, lo, n_rng, done = d, None, None, 0, False
+        if 8 - range_hours <= h < 8:
+            hi = b["h"] if hi is None else max(hi, b["h"])
+            lo = b["l"] if lo is None else min(lo, b["l"])
+            n_rng += 1
+        elif 8 <= h < 8 + window and not done and n_rng == range_hours:
+            if b["c"] > hi:
+                sig[i], done = 1, True
+            elif b["c"] < lo:
+                sig[i], done = -1, True
+    return sig
+
+
+def dual_thrust(bars, n, k):
+    """デュアル・スラスト（Michael Chalek 考案。出典: je-suis-tm/quant-trading、QuantConnect の解説）。
+    1日（22時 UTC 区切り＝NYの引け）の始値から、直近 n 日の値幅 Range = max(最高値−最安終値, 最高終値−最安値) の
+    k 倍だけ上を終値で上抜けたら買い、k 倍だけ下を割ったら売り。使うのは前日までの日足と当日の始値だけ。"""
+    sig = [0] * len(bars)
+    days = []          # 確定した日足 [高値, 安値, 終値]
+    cur = None         # 当日 [日番号, 始値, 高値, 安値, 終値]
+    for i, b in enumerate(bars):
+        d = (b["t"] + 2 * 3600) // 86400
+        if cur is None or d != cur[0]:
+            if cur is not None:
+                days.append((cur[2], cur[3], cur[4]))
+            cur = [d, b["o"], b["h"], b["l"], b["c"]]
+            prev_c = b["o"]
+        else:
+            prev_c = bars[i - 1]["c"]
+            cur[2], cur[3], cur[4] = max(cur[2], b["h"]), min(cur[3], b["l"]), b["c"]
+        if len(days) < n:
+            continue
+        w = days[-n:]
+        hh, ll = max(x[0] for x in w), min(x[1] for x in w)
+        hc, lc = max(x[2] for x in w), min(x[2] for x in w)
+        rng = max(hh - lc, hc - ll)
+        up, dn = cur[1] + k * rng, cur[1] - k * rng
+        if b["c"] > up >= prev_c:
+            sig[i] = 1
+        elif b["c"] < dn <= prev_c:
+            sig[i] = -1
+    return sig
+
+
 def _grid(**axes):
     keys = list(axes)
     out = [{}]
@@ -154,7 +232,7 @@ STRATEGIES = {
     "breakout": {
         "label": "ブレイクアウト",
         "func": breakout,
-        "grid": [dict(lookback=lb, **d) for lb in [20, 40, 60, 120] for d in ({}, {"f_dir": "short"})],
+        "grid": _grid(lookback=[20, 40, 60, 120]),
     },
     "rsi2_pullback": {
         "label": "RSI(2)押し目",
@@ -170,6 +248,23 @@ STRATEGIES = {
         "label": "ボリンジャー逆張り",
         "func": bollinger_reversion,
         "grid": _grid(period=[20, 40], k=[2.0, 2.5]) + [{"period": 20, "k": 2.0, "f_vol": "high"}, {"period": 20, "k": 2.5, "f_vol": "high"}],
+    },
+    "london_breakout": {
+        "label": "ロンドン・ブレイクアウト",
+        "func": london_breakout,
+        "trial": True,  # 2026-12 のウォークフォワード検証で、入れると成績が下がったため試験中
+        "grid": _grid(range_hours=[1, 3, 6], window=[4, 8]),
+        "exits": [
+            {"sl_atr": 1.5, "tp_atr": 2.0},
+            {"sl_atr": 2.0, "tp_atr": 3.0},
+            {"sl_atr": 1.5, "tp_atr": 2.0, "max_bars": 10},
+        ],
+    },
+    "dual_thrust": {
+        "label": "デュアル・スラスト",
+        "func": dual_thrust,
+        "trial": True,  # 同上
+        "grid": _grid(n=[2, 4], k=[0.3, 0.5, 0.7]),
     },
 }
 

@@ -31,7 +31,8 @@
 何度も試すと、偶然良い結果が出た時に「改善」と判定されやすくなるためです。
 
 価格データは run.py が保存した .cache/prices.json を使います（無ければ取得します）。
-検証に使う期間は直近 WINDOW_DAYS 日（ドル高・ドル安など、複数の相場局面を含めるため180日）。
+検証には取得できる全期間（Yahoo Finance の1時間足で約2年半〜3年）を使います。
+ドル高・ドル安・円高・円安など多くの相場局面を含み、取引件数も多くなるので、偶然の当たり外れに左右されにくくなります。
 """
 
 import argparse
@@ -50,7 +51,7 @@ from fx.strategies import STRATEGIES
 
 CACHE = os.path.join(".cache", "prices.json")
 OUT = os.path.join("docs", "data")
-WINDOW_DAYS = 180       # run.py の WINDOW_DAYS と同じにする
+WINDOW_DAYS = 0         # 0 = 取得できる全期間を使う（数字を入れると直近その日数だけ）
 RETEST_DAYS = 14        # 同じ実験はこの日数が経つまで再実行しない
 PAIR_MAJORITY = 0.6     # 「改善」には、取引のあるペアのこの割合以上での改善が必要
 
@@ -62,6 +63,8 @@ def load_prices():
         full = {p: fetch_hourly(p) for p in PAIRS}
         os.makedirs(".cache", exist_ok=True)
         json.dump({"fetched": int(time.time()), "data": full}, open(CACHE, "w", encoding="utf-8"))
+    if not WINDOW_DAYS:
+        return full
     end = max(b["t"] for bars in full.values() for b in bars[-1:])
     return {p: [b for b in bars if b["t"] > end - WINDOW_DAYS * 86400] for p, bars in full.items()}
 
@@ -102,7 +105,7 @@ def show_history(out):
         day = time.strftime("%m/%d", time.gmtime(e["time"] + 9 * 3600))
         mark = "★取り入れ済み" if e.get("adopted") else ""
         win = e.get("window_days", 60)
-        print(f"#{e['id']:>3} {day} [{e['verdict']}]{mark} {e['title']}（{win}日）")
+        print(f"#{e['id']:>3} {day} [{e['verdict']}]{mark} {e['title']}（{win}日分のデータ）")
         print(f"      改良版: {e['variant_desc']}")
         if e.get("lesson"):
             print(f"      学び: {e['lesson'][:120]}")
@@ -144,12 +147,13 @@ def main():
 
     data = load_prices()
     conv = Converter(data["USDJPY"])
+    span_days = round((data["USDJPY"][-1]["t"] - data["USDJPY"][0]["t"]) / 86400)
     pairs = PAIRS if args.pairs == "all" else args.pairs.split(",")
 
     if args.mode == "diagnose":
         spec = parse_spec(args.spec)
         per_pair, tr, te = run_spec(spec, data, conv, pairs)
-        print("診断:", describe(spec["strat"], spec["params"], spec["exit"]))
+        print("診断:", describe(spec["strat"], spec["params"], spec["exit"]), f"（{span_days}日分のデータ）")
         for p, r in per_pair.items():
             print(f"  {p}: 学習 {r['train']['ret_pct']:+}%（{r['train']['trades']}件） / 検証 {r['test']['ret_pct']:+}%（{r['test']['trades']}件・PF {r['test']['pf']}）")
         res = analyze(tr + te)
@@ -224,7 +228,7 @@ def main():
         "variant_desc": describe(var["strat"], var["params"], var["exit"]),
         "pairs": list(b_pp), "result": {"base": B, "variant": V},
         "per_pair_test": {p: {"base": b_pp[p]["test"]["net"], "variant": v_pp.get(p, {}).get("test", {}).get("net")} for p in b_pp},
-        "pairs_improved": improved, "pairs_counted": len(per_pair), "window_days": WINDOW_DAYS,
+        "pairs_improved": improved, "pairs_counted": len(per_pair), "window_days": span_days,
         "signature": sig,
         "verdict": verdict, "verdict_reason": reason, "adopted": False, "lesson": "",
     }
@@ -232,7 +236,7 @@ def main():
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(exps, fh, ensure_ascii=False, indent=1)
 
-    print(f"実験 #{rec['id']}: {args.title}")
+    print(f"実験 #{rec['id']}: {args.title}（{span_days}日分のデータ）")
     print(f"  今のやり方: {rec['base_desc']}")
     print(f"  改良版    : {rec['variant_desc']}")
     for w, label in (("train", "学習期間"), ("test", "検証期間")):

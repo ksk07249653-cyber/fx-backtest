@@ -19,7 +19,7 @@ def pip_size(pair):
     return 0.01 if pair.endswith("JPY") else 0.0001
 
 
-def fetch_hourly(pair, days=200, retries=3):
+def fetch_hourly(pair, days=730, retries=3):
     url = (
         f"https://query1.finance.yahoo.com/v8/finance/chart/{pair}=X"
         f"?interval=1h&range={days}d"
@@ -47,7 +47,7 @@ def fetch_hourly(pair, days=200, retries=3):
     raise RuntimeError(f"{pair} の価格取得に失敗: {last_err}")
 
 
-def synthetic_hourly(pair, days=200, seed=0):
+def synthetic_hourly(pair, days=730, seed=0):
     """オフライン動作確認用のダミー価格（ランダムウォーク）。"""
     rnd = random.Random(f"{pair}-{seed}")
     base = {"USDJPY": 150, "EURJPY": 162, "GBPJPY": 190, "AUDJPY": 98,

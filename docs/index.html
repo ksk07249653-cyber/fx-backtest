@@ -110,9 +110,14 @@ footer { color: var(--ink2); font-size: 12px; max-width: 1200px; margin: 0 auto;
     <div class="card"><h2>改善の実験（仮説 → バックテストで比較 → 判定）</h2><div id="experiments"></div></div>
   </section>
   <section class="panel" id="p-strategy">
-    <div class="card"><h2>現在採用中の手法</h2><div id="activeList"></div></div>
+    <div class="card"><h2>現在採用中の手法</h2><div class="scroll" id="activeList"></div>
+      <div class="sub" style="margin-top:6px">DSR＝試した組み合わせの多さを割り引いても「偶然ではない」と言える確率（0.95以上が目安）。長期＝取得できる全期間で通したときの成績。</div></div>
+    <div class="card"><h2>過剰最適化チェック（たまたま良く見えただけの手法を外す）</h2><div id="overfit"></div></div>
     <div class="card"><h2>手法別の通算成績</h2><div id="byStrat"></div></div>
     <div class="card"><h2>最新の総当たり検証 上位10件</h2><div class="scroll" id="topTable"></div></div>
+    <div class="card"><h2>手法の本採用・取り外しの検証（ウォークフォワード）</h2>
+      <div class="sub" style="margin-bottom:8px">過去52週について毎週その時点のデータだけで手法を選び直し、翌週を売買した損益を「その手法を入れた場合」と「入れない場合」で比べる。新しい手法は試験中として追加し、ここで「改善」になったときだけ本採用する。</div>
+      <div class="scroll" id="wfTable"></div></div>
     <div class="card"><h2>調査メモ（取り入れた手法・相場の見立て）</h2><div id="journal"></div></div>
   </section>
   <section class="panel" id="p-market">
@@ -231,9 +236,9 @@ function groupBy(trades, keyFn) {
 }
 
 async function main() {
-  const [S, trades, runs, market, journal, A, exps] = await Promise.all([
+  const [S, trades, runs, market, journal, A, exps, wf] = await Promise.all([
     get("summary.json", null), get("trades.json", []), get("runs.json", []), get("market.json", null), get("journal.json", []),
-    get("analysis.json", null), get("experiments.json", [])]);
+    get("analysis.json", null), get("experiments.json", []), get("walkforward.json", [])]);
   if (!S) { $("meta").textContent = "まだ1回も実行されていません。最初の実行後に表示されます。"; return; }
   const init = S.initial_balance;
   $("meta").innerHTML = `最終更新 ${fmtT(S.updated)}（日本時間）・実行 ${S.run_count} 回・開始 ${fmtT(S.started).slice(0, 10)}・初期資金 ${yen(init)}・レバレッジ上限 ${S.leverage} 倍`;
@@ -301,8 +306,23 @@ async function main() {
     { h: "残高", n: 1, f: r => yen(r.balance_after) }, { h: "手法", f: r => esc(r.desc) }], trades.slice().reverse());
 
   // 手法
-  table($("activeList"), [{ h: "ペア", f: r => r.pair }, { h: "手法", f: r => esc(r.desc) }, { h: "スコア", n: 1, f: r => r.score }],
+  const dsrTxt = (v) => v == null ? "–" : `<span class="${v >= 0.95 ? "up" : v < 0.5 ? "down" : ""}">${(v * 100).toFixed(0)}%</span>`;
+  const longTxt = (m) => m ? `<span class="${cls(m.net)}">${yen(m.net, true)}</span><br><span class="sub">${m.days}日・${m.trades}件・PF ${m.pf}</span>` : "–";
+  table($("activeList"), [{ h: "ペア", f: r => r.pair }, { h: "手法", f: r => esc(r.desc) }, { h: "スコア", n: 1, f: r => r.score },
+    { h: "DSR", n: 1, f: r => dsrTxt(r.dsr) }, { h: "長期", n: 1, f: r => longTxt(r.long) }],
     S.active || [], "検証に合格した手法がないため、今は新規の売買を休んでいます");
+  const R = S.research;
+  if (R && R.pbo) {
+    const rej = (lastRun && lastRun.rejected) || [];
+    $("overfit").innerHTML = `<div class="sub" style="margin-bottom:8px">直近${R.window_days}日で ${R.trials.toLocaleString()} 通りを総当たり。これだけ試すと、実力が無くても偶然1日あたりシャープレシオ ${R.sr_expected_max} 程度の組み合わせは出てくる。
+      PBO＝期間を10個に分け、半分の期間で1位だった組み合わせが残り半分で平均以下に落ちた割合（252通りの分け方で計算）。${R.use_pbo ? `${R.pbo_max} 以上のペアからは採用しない。` : "（参考値）"}${R.use_long ? `さらに全期間（約${R.long_days}日）で損益がプラスにならない手法も採用しない。` : ""}</div>
+      <div style="overflow-x:auto"><table style="max-width:560px;white-space:nowrap"><thead><tr><th>ペア</th><th class="n">PBO</th><th>判定</th></tr></thead><tbody>${
+        Object.entries(R.pbo).map(([p, v]) => `<tr><td>${p}</td><td class="n">${v == null ? "–" : v.toFixed(2)}</td><td>${v == null ? "データ不足" : v >= R.pbo_max ? '<span class="down">1位が当てにならない</span>' : v >= 0.3 ? "やや注意" : '<span class="up">信頼できる</span>'}</td></tr>`).join("")}</tbody></table></div>
+      ${rej.length ? `<h2 style="margin-top:12px">見送った上位候補（前回の実行）</h2><div style="overflow-x:auto"><table style="white-space:nowrap"><thead><tr><th>ペア</th><th>手法</th><th class="n">スコア</th><th>見送った理由</th></tr></thead><tbody>${
+        rej.map(r => `<tr><td>${r.pair}</td><td>${esc(r.desc)}</td><td class="n">${r.score}</td><td>${esc(r.reject)}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
+  } else {
+    $("overfit").innerHTML = '<div class="empty">次回の実行から表示されます</div>';
+  }
   const bs = new Map(); for (const t of trades) { const k = t.label || t.strat; const lb = (t.desc || k).split("（")[0]; if (!bs.has(lb)) bs.set(lb, []); bs.get(lb).push(t); }
   table($("byStrat"), [{ h: "手法", f: r => esc(r.k) }, { h: "決済", n: 1, f: r => r.n }, { h: "勝率", n: 1, f: r => r.wr.toFixed(0) + "%" },
     { h: "PF", n: 1, f: r => pfTxt(r.pf) }, { h: "損益", n: 1, f: r => `<span class="${cls(r.net)}">${yen(r.net, true)}</span>` }],
@@ -311,7 +331,15 @@ async function main() {
   table($("topTable"), [{ h: "ペア", f: r => r.pair }, { h: "手法", f: r => esc(r.desc) }, { h: "スコア", n: 1, f: r => r.score },
     { h: "学習期間", n: 1, f: r => `${pct(r.train.ret_pct, true)}<br><span class="sub">${r.train.trades}件・勝率${r.train.win_rate}%</span>` },
     { h: "検証期間", n: 1, f: r => `${pct(r.test.ret_pct, true)}<br><span class="sub">${r.test.trades}件・PF ${r.test.pf}</span>` },
-    { h: "最大DD（検証）", n: 1, f: r => pct(r.test.max_dd_pct) }], top, "合格した組み合わせはありません");
+    { h: "最大DD（検証）", n: 1, f: r => pct(r.test.max_dd_pct) },
+    { h: "DSR", n: 1, f: r => dsrTxt(r.dsr) }, { h: "PBO", n: 1, f: r => r.pbo == null ? "–" : r.pbo.toFixed(2) },
+    { h: "長期", n: 1, f: r => longTxt(r.long) }, { h: "見送り", f: r => r.reject ? `<span class="down">${esc(r.reject)}</span>` : "" }], top, "合格した組み合わせはありません");
+  const wfCell = (m) => `<span class="${cls(m.pnl)}">${yen(m.pnl, true)}</span><br><span class="sub">${m.trades}件・プラスの週 ${m.weeks_pos}/${m.weeks}・落ち込み ${Math.round(m.max_dd).toLocaleString()}円</span>`;
+  table($("wfTable"), [{ h: "#", n: 1, f: r => r.id }, { h: "日時", f: r => fmtT(r.time).slice(0, 10) },
+    { h: "検証", f: r => `${esc(r.label)}の${r.mode === "candidate" ? "本採用" : "取り外し"}<br><span class="sub">${r.weeks}週</span>` },
+    { h: "入れた場合", n: 1, f: r => wfCell(r.with) }, { h: "入れない場合", n: 1, f: r => wfCell(r.without) },
+    { h: "判定", f: r => `<span class="chip ${r.verdict === "改善" ? "up" : r.verdict === "悪化" ? "down" : ""}">${r.verdict}</span><br><span class="sub">${esc(r.reason)}</span>` }],
+    wf.slice().reverse(), "まだ検証はありません");
   $("journal").innerHTML = journal.length ? journal.slice().reverse().map(j =>
     `<div style="padding:8px 0;border-bottom:1px solid var(--grid)"><b>${esc(j.title)}</b> <span class="sub">${fmtT(j.time)}</span> ${j.adopted ? '<span class="chip">手法に追加</span>' : ""}<div class="note">${esc(j.body)}</div></div>`).join("")
     : '<div class="empty">まだメモはありません</div>';
@@ -350,7 +378,7 @@ async function main() {
     <td class="n">${b.n} → ${v.n}</td><td class="n">${b.win_rate}% → ${v.win_rate}%</td><td class="n">${b.pf === 99 ? "∞" : b.pf} → ${v.pf === 99 ? "∞" : v.pf}</td></tr>`;
   $("experiments").innerHTML = exps.length ? exps.slice().reverse().map(e => `
     <div style="padding:12px 0;border-bottom:1px solid var(--grid)">
-      <div><b>#${e.id} ${esc(e.title)}</b> <span class="chip ${vc(e.verdict)}">${e.verdict}</span>${e.adopted ? ' <span class="chip">取り入れ済み</span>' : ""} <span class="sub">${fmtT(e.time)}</span></div>
+      <div><b>#${e.id} ${esc(e.title)}</b> <span class="chip ${vc(e.verdict)}">${e.verdict}</span>${e.adopted ? ' <span class="chip">取り入れ済み</span>' : ""} <span class="sub">${fmtT(e.time)}${e.window_days ? `・${e.window_days}日分のデータ` : ""}</span></div>
       <div class="sub" style="margin:4px 0">仮説: ${esc(e.hypothesis)}</div>
       <div class="sub">今のやり方: ${esc(e.base_desc)}<br>改良版: ${esc(e.variant_desc)}<br>対象: ${e.pairs.join(", ")}</div>
       <div style="overflow-x:auto"><table style="margin-top:6px;max-width:720px;white-space:nowrap"><thead><tr><th>期間</th><th class="n">今のやり方</th><th class="n">改良版</th><th class="n">件数</th><th class="n">勝率</th><th class="n">PF</th></tr></thead><tbody>
