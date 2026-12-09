@@ -85,16 +85,16 @@
    "key": "EURUSD|bollinger_reversion|f_vol=high,k=2.0,period=20|sl_atr=1.5/tp_atr=2.0",
    "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
    "score": 26.97,
-   "dsr": 0.311,
-   "pbo": 0.143,
+   "dsr": 0.323,
+   "pbo": 0.131,
    "long": {
-    "trades": 541,
-    "net": 116860,
-    "ret_pct": 58.43,
-    "win_rate": 47.3,
+    "trades": 540,
+    "net": 117915,
+    "ret_pct": 58.96,
+    "win_rate": 47.4,
     "pf": 1.18,
-    "max_dd_pct": 20.22,
-    "days": 1022
+    "max_dd_pct": 20.32,
+    "days": 1021
    }
   },
   {
@@ -114,8 +114,8 @@
    "key": "GBPJPY|ma_cross|f_dir=short,fast=5,slow=30|sl_atr=1.5/tp_atr=3.0/trail_atr=1.5",
    "desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
    "score": 25.14,
-   "dsr": 0.403,
-   "pbo": 0.06,
+   "dsr": 0.407,
+   "pbo": 0.048,
    "long": {
     "trades": 381,
     "net": -1389,
@@ -123,7 +123,7 @@
     "win_rate": 35.7,
     "pf": 1.0,
     "max_dd_pct": 26.58,
-    "days": 1022
+    "days": 1021
    }
   },
   {
@@ -140,17 +140,17 @@
    },
    "key": "USDJPY|bollinger_reversion|k=2.0,period=40|sl_atr=2.0/tp_atr=3.0",
    "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）",
-   "score": 22.84,
-   "dsr": 0.184,
-   "pbo": 0.298,
+   "score": 22.41,
+   "dsr": 0.178,
+   "pbo": 0.333,
    "long": {
     "trades": 533,
-    "net": -12368,
-    "ret_pct": -6.18,
+    "net": -12408,
+    "ret_pct": -6.2,
     "win_rate": 41.7,
     "pf": 0.97,
-    "max_dd_pct": 38.63,
-    "days": 1022
+    "max_dd_pct": 38.99,
+    "days": 1021
    }
   },
   {
@@ -168,8 +168,8 @@
    "key": "EURJPY|bb_squeeze|look=60,period=20|sl_atr=2.0/tp_atr=3.0",
    "desc": "ボリンジャー・スクイーズ（period=20 look=60／損切りATR×2.0・利確ATR×3.0）",
    "score": 9.43,
-   "dsr": 0.036,
-   "pbo": 0.425,
+   "dsr": 0.037,
+   "pbo": 0.476,
    "long": {
     "trades": 260,
     "net": 15251,
@@ -177,11 +177,11 @@
     "win_rate": 41.5,
     "pf": 1.06,
     "max_dd_pct": 11.63,
-    "days": 1022
+    "days": 1021
    }
   }
  ],
  "next_trade_id": 43,
- "run_count": 83,
- "updated": 1796761485
+ "run_count": 84,
+ "updated": 1796775873
 }
