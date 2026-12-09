@@ -1542,5 +1542,43 @@
   "balance_after": 210924,
   "run_id": 85,
   "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 40,
+   "k": 2.0
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": -1,
+  "units": 2000,
+  "entry_t": 1796781600,
+  "entry_px": 160.905,
+  "sl": 161.13472,
+  "tp": 160.56042,
+  "entry_atr": 0.11485944475446429,
+  "bars_held": 4,
+  "ctx": {
+   "hour": 11,
+   "session": "東京",
+   "trend": "上昇",
+   "vol": "低"
+  },
+  "watch": [
+   3
+  ],
+  "id": 45,
+  "exit_t": 1796792400,
+  "exit_px": 161.13472,
+  "reason": "損切り",
+  "pnl": -459,
+  "pips": -23.0,
+  "balance_after": 210465,
+  "run_id": 86,
+  "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）"
  }
 ]

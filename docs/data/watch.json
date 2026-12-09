@@ -33,14 +33,25 @@
    ],
    "level": "mid",
    "reason": "USDJPY 160-161 の介入警戒圏（4か月ぶり高値161.47）。報道ベース"
+  },
+  {
+   "id": 4,
+   "made": 1796804722,
+   "from": 1796806800,
+   "until": 1796889600,
+   "cur": [
+    "JPY"
+   ],
+   "level": "mid",
+   "reason": "USDJPY 161近辺で日本当局が介入警戒を再表明（FXStreet 12/9報道）。BoJ 12/18利上げ観測"
   }
  ],
  "enforce": false,
  "decided": null,
  "stats": {
   "flagged": {
-   "n": 0,
-   "net": 0,
+   "n": 1,
+   "net": -459,
    "pf": 0.0,
    "win_rate": 0.0
   },
