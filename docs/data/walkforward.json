@@ -1,0 +1,27 @@
+[
+ {
+  "id": 1,
+  "time": 1796847921,
+  "mode": "candidate",
+  "strategy": "london_breakout",
+  "label": "ロンドン・ブレイクアウト",
+  "weeks": 52,
+  "window_days": 180,
+  "with": {
+   "pnl": -18924,
+   "trades": 701,
+   "weeks_pos": 18,
+   "weeks": 52,
+   "max_dd": 59328
+  },
+  "without": {
+   "pnl": 19575,
+   "trades": 686,
+   "weeks_pos": 21,
+   "weeks": 52,
+   "max_dd": 55557
+  },
+  "verdict": "悪化",
+  "reason": "損益が減った"
+ }
+]

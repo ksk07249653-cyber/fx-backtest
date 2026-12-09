@@ -1580,5 +1580,43 @@
   "balance_after": 210465,
   "run_id": 86,
   "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 40,
+   "k": 2.0
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": -1,
+  "units": 7000,
+  "entry_t": 1796814000,
+  "entry_px": 161.235,
+  "sl": 161.51057,
+  "tp": 160.82165,
+  "entry_atr": 0.13778468540736608,
+  "bars_held": 9,
+  "ctx": {
+   "hour": 20,
+   "session": "ロンドン",
+   "trend": "上昇",
+   "vol": "低"
+  },
+  "watch": [
+   4
+  ],
+  "id": 46,
+  "exit_t": 1796842800,
+  "exit_px": 161.51057,
+  "reason": "損切り",
+  "pnl": -1929,
+  "pips": -27.6,
+  "balance_after": 208536,
+  "run_id": 89,
+  "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）"
  }
 ]

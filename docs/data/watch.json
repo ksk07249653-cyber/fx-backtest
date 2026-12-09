@@ -50,8 +50,8 @@
  "decided": null,
  "stats": {
   "flagged": {
-   "n": 1,
-   "net": -459,
+   "n": 2,
+   "net": -2388,
    "pf": 0.0,
    "win_rate": 0.0
   },
