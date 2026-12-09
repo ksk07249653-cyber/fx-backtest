@@ -1,1 +1,76 @@
-[]
+[
+ {
+  "pair": "GBPUSD",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.5,
+   "f_vol": "high",
+   "f_sma": 200
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 6000,
+  "entry_t": 1796749200,
+  "entry_px": 1.30095,
+  "sl": 1.30291,
+  "tp": 1.29834,
+  "entry_atr": 0.001304924488067627,
+  "bars_held": 16,
+  "ctx": {
+   "hour": 2,
+   "session": "NY",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 1,
+  "exit_t": 1796803200,
+  "exit_px": 1.30291,
+  "reason": "損切り",
+  "pnl": -1895,
+  "pips": -19.6,
+  "balance_after": 198105,
+  "run_id": 87,
+  "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=200／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "GBPUSD",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.5,
+   "f_vol": "high",
+   "f_sma": 400
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 3000,
+  "entry_t": 1796749200,
+  "entry_px": 1.30095,
+  "sl": 1.30291,
+  "tp": 1.29834,
+  "entry_atr": 0.001304924488067627,
+  "bars_held": 16,
+  "ctx": {
+   "hour": 2,
+   "session": "NY",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 2,
+  "exit_t": 1796803200,
+  "exit_px": 1.30291,
+  "reason": "損切り",
+  "pnl": -948,
+  "pips": -19.6,
+  "balance_after": 197157,
+  "run_id": 87,
+  "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
+ }
+]

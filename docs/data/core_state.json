@@ -2,76 +2,19 @@
  "created": 1796747070,
  "initial_balance": 200000,
  "leverage": 10,
- "balance": 200000,
- "positions": {
-  "GBPUSD|bollinger_reversion|f_sma=200,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0": {
-   "pair": "GBPUSD",
-   "strat": "bollinger_reversion",
-   "params": {
-    "period": 20,
-    "k": 2.5,
-    "f_vol": "high",
-    "f_sma": 200
-   },
-   "exit": {
-    "sl_atr": 1.5,
-    "tp_atr": 2.0
-   },
-   "side": -1,
-   "units": 6000,
-   "entry_t": 1796749200,
-   "entry_px": 1.30095,
-   "sl": 1.30291,
-   "tp": 1.29834,
-   "entry_atr": 0.001304924488067627,
-   "bars_held": 15,
-   "ctx": {
-    "hour": 2,
-    "session": "NY",
-    "trend": "レンジ",
-    "vol": "高"
-   }
-  },
-  "GBPUSD|bollinger_reversion|f_sma=400,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0": {
-   "pair": "GBPUSD",
-   "strat": "bollinger_reversion",
-   "params": {
-    "period": 20,
-    "k": 2.5,
-    "f_vol": "high",
-    "f_sma": 400
-   },
-   "exit": {
-    "sl_atr": 1.5,
-    "tp_atr": 2.0
-   },
-   "side": -1,
-   "units": 3000,
-   "entry_t": 1796749200,
-   "entry_px": 1.30095,
-   "sl": 1.30291,
-   "tp": 1.29834,
-   "entry_atr": 0.001304924488067627,
-   "bars_held": 15,
-   "ctx": {
-    "hour": 2,
-    "session": "NY",
-    "trend": "レンジ",
-    "vol": "高"
-   }
-  }
- },
+ "balance": 197157,
+ "positions": {},
  "last_t": {
-  "USDJPY": 1796799600,
-  "EURJPY": 1796799600,
-  "GBPJPY": 1796799600,
-  "AUDJPY": 1796799600,
-  "EURUSD": 1796799600,
-  "GBPUSD": 1796799600,
-  "AUDUSD": 1796799600
+  "USDJPY": 1796814000,
+  "EURJPY": 1796814000,
+  "GBPJPY": 1796814000,
+  "AUDJPY": 1796814000,
+  "EURUSD": 1796814000,
+  "GBPUSD": 1796814000,
+  "AUDUSD": 1796814000
  },
- "next_trade_id": 1,
+ "next_trade_id": 3,
  "promoted": null,
  "events": [],
- "updated": 1796804682
+ "updated": 1796819077
 }
