@@ -3,7 +3,7 @@
 どの手法のパラメータにも次のキーを足すだけで使えます（改善の実験用）。
   f_session : 取引する時間帯（日本時間）
       "tokyo"     9〜15時       "london"   16〜24時     "ny" 21〜翌6時
-      "london_ny" 16〜翌6時     "no_tokyo" 東京時間(9〜15時)以外
+      "london_ny" 16〜翌6時     "no_tokyo" 東京時間(9〜15時)以外   "no_london" ロンドン時間(16〜24時)以外
   f_trend   : 整数N（2以上）。EMA(N) が24本前より上なら買いだけ、下なら売りだけ
   f_vol     : "high" = ATRが過去100本平均より大きい時だけ / "low" = 小さい時だけ
   f_dir     : "short" = 売りだけ / "long" = 買いだけ
@@ -21,6 +21,7 @@ SESSIONS = {
     "ny": lambda h: h >= 21 or h < 6,
     "london_ny": lambda h: h >= 16 or h < 6,
     "no_tokyo": lambda h: not (9 <= h < 15),
+    "no_london": lambda h: not (16 <= h < 24),
 }
 
 
