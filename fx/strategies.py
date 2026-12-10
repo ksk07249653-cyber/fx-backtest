@@ -232,7 +232,7 @@ STRATEGIES = {
     "breakout": {
         "label": "ブレイクアウト",
         "func": breakout,
-        "grid": [dict(lookback=lb, **d) for lb in [20, 40, 60, 120] for d in ({}, {"f_dir": "short"})],
+        "grid": [dict(lookback=lb, **d) for lb in [20, 40, 60, 120] for d in ({}, {"f_dir": "short"}, {"f_dir": "short", "f_vol": "high"})],
     },
     "rsi2_pullback": {
         "label": "RSI(2)押し目",
@@ -264,7 +264,7 @@ STRATEGIES = {
         "label": "デュアル・スラスト",
         "func": dual_thrust,
         "trial": True,  # 同上
-        "grid": _grid(n=[2, 4], k=[0.3, 0.5, 0.7]) + [{"n": 4, "k": 0.5, "f_dir": "short"}],
+        "grid": _grid(n=[2, 4], k=[0.3, 0.5, 0.7]) + [{"n": 4, "k": 0.5, "f_dir": "short"}, {"n": 4, "k": 0.5, "f_dir": "short", "f_vol": "high"}],
     },
 }
 

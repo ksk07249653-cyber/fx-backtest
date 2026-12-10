@@ -8464,5 +8464,255 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中6ペアで改善",
   "adopted": true,
   "lesson": "ブレイクアウト売り限定は両期間で損益改善(検証-226k→-34k、6/7ペア改善)。ただし検証PFは0.96で依然赤字。gridに追加し競争させる。次は売り限定+高ボラやlookback別、exit変更を試す。"
+ },
+ {
+  "id": 70,
+  "time": 1796905484,
+  "title": "ブレイクアウト売り限定に高ボラ",
+  "hypothesis": "売り限定ブレイクアウトは検証PF0.96で赤字。実トレードで低ボラが負けているため高ボラ限定で質が上がるか",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 40,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 40,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=40 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ブレイクアウト（lookback=40 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1636,
+     "net": -192405,
+     "win_rate": 40.0,
+     "pf": 0.89,
+     "avg_win": 2412,
+     "avg_loss": -1802,
+     "expectancy": -118,
+     "ret_pct_per_pair": -13.74
+    },
+    "test": {
+     "n": 745,
+     "net": -33901,
+     "win_rate": 41.9,
+     "pf": 0.96,
+     "avg_win": 2323,
+     "avg_loss": -1752,
+     "expectancy": -46,
+     "ret_pct_per_pair": -2.42
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1024,
+     "net": -110772,
+     "win_rate": 40.5,
+     "pf": 0.9,
+     "avg_win": 2408,
+     "avg_loss": -1823,
+     "expectancy": -108,
+     "ret_pct_per_pair": -7.91
+    },
+    "test": {
+     "n": 471,
+     "net": 21991,
+     "win_rate": 43.9,
+     "pf": 1.05,
+     "avg_win": 2406,
+     "avg_loss": -1803,
+     "expectancy": 47,
+     "ret_pct_per_pair": 1.57
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -23572,
+    "variant": -15125
+   },
+   "EURJPY": {
+    "base": 25670,
+    "variant": 34100
+   },
+   "GBPJPY": {
+    "base": -645,
+    "variant": 20378
+   },
+   "AUDJPY": {
+    "base": 10672,
+    "variant": 15801
+   },
+   "EURUSD": {
+    "base": -36676,
+    "variant": -11187
+   },
+   "GBPUSD": {
+    "base": -957,
+    "variant": -10423
+   },
+   "AUDUSD": {
+    "base": -8393,
+    "variant": -11553
+   }
+  },
+  "pairs_improved": 5,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"lookback\": 40}, \"strat\": \"breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 40}, \"strat\": \"breakout\"}, \"window\": 0}",
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中5ペアで改善",
+  "adopted": true,
+  "lesson": "ブレイクアウト売り限定+高ボラは両期間で改善(検証-34k→+22k、5/7ペア改善、PF1.05)。gridに追加し競争させる。次はlookback別・exit変更、他手法(dual_thrust)の高ボラ併用を試す。"
+ },
+ {
+  "id": 71,
+  "time": 1796905502,
+  "title": "デュアル・スラスト売り限定に高ボラ",
+  "hypothesis": "売り限定は検証PF約1.0。高ボラ限定でブレイクアウト系の質が上がったため同様に効くか",
+  "base": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.5,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.5,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "デュアル・スラスト（n=4 k=0.5 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "デュアル・スラスト（n=4 k=0.5 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 710,
+     "net": -73891,
+     "win_rate": 40.3,
+     "pf": 0.9,
+     "avg_win": 2455,
+     "avg_loss": -1830,
+     "expectancy": -104,
+     "ret_pct_per_pair": -5.28
+    },
+    "test": {
+     "n": 298,
+     "net": -1138,
+     "win_rate": 43.0,
+     "pf": 1.0,
+     "avg_win": 2387,
+     "avg_loss": -1804,
+     "expectancy": -4,
+     "ret_pct_per_pair": -0.08
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 538,
+     "net": -66530,
+     "win_rate": 40.0,
+     "pf": 0.89,
+     "avg_win": 2418,
+     "avg_loss": -1815,
+     "expectancy": -124,
+     "ret_pct_per_pair": -4.75
+    },
+    "test": {
+     "n": 233,
+     "net": 2400,
+     "win_rate": 43.3,
+     "pf": 1.01,
+     "avg_win": 2426,
+     "avg_loss": -1838,
+     "expectancy": 10,
+     "ret_pct_per_pair": 0.17
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 12000,
+    "variant": 13926
+   },
+   "EURJPY": {
+    "base": 6108,
+    "variant": 13625
+   },
+   "GBPJPY": {
+    "base": 6021,
+    "variant": -4471
+   },
+   "AUDJPY": {
+    "base": -2314,
+    "variant": -336
+   },
+   "EURUSD": {
+    "base": -12329,
+    "variant": -4665
+   },
+   "GBPUSD": {
+    "base": 8862,
+    "variant": -2219
+   },
+   "AUDUSD": {
+    "base": -19486,
+    "variant": -13460
+   }
+  },
+  "pairs_improved": 5,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"k\": 0.5, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"k\": 0.5, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"window\": 0}",
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中5ペアで改善",
+  "adopted": true,
+  "lesson": "dual_thrust売り限定+高ボラは両期間で小幅改善(検証PF1.0→1.01、5/7ペア)。効果は薄いが試験中のgridに追加。本採用はwalkforward再検証が必要。次はlookback/n別やexit変更。"
  }
 ]

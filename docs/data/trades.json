@@ -1618,5 +1618,41 @@
   "balance_after": 208536,
   "run_id": 89,
   "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "EURUSD",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.0,
+   "f_vol": "high"
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 5000,
+  "entry_t": 1796853600,
+  "entry_px": 1.08932,
+  "sl": 1.09162,
+  "tp": 1.08627,
+  "entry_atr": 0.00152761595589774,
+  "bars_held": 11,
+  "ctx": {
+   "hour": 7,
+   "session": "早朝",
+   "trend": "上昇",
+   "vol": "高"
+  },
+  "id": 47,
+  "exit_t": 1796889600,
+  "exit_px": 1.08627,
+  "reason": "利確",
+  "pnl": 2458,
+  "pips": 30.5,
+  "balance_after": 210994,
+  "run_id": 93,
+  "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）"
  }
 ]

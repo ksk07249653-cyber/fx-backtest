@@ -24261,5 +24261,408 @@
   "watch_switched": false,
   "errors": [],
   "note": "FRB利上げ後もドル高・円安基調（USDJPY 160円台で介入警戒、17-18日に日銀会合）。今回は新規決済0件で損益±0、残高208,536円（含み益+2,372円）。実験: MAクロス売り限定のロンドン除外は判定保留、ブレイクアウト売り限定は改善でgridに追加（検証PFはまだ0.96）。コア口座は本番よりやや良い（-1.42% vs -2.27%）が条件未達で切替なし。注意期間は具体的な日時の確認が取れず今回は追加なし。"
+ },
+ {
+  "run_id": 93,
+  "time": 1796905469,
+  "elapsed_s": 7.8,
+  "bars_processed": 16,
+  "trade_ids": [
+   47
+  ],
+  "trades": 1,
+  "pnl": 2458,
+  "wins": 1,
+  "balance": 210994,
+  "equity": 210001,
+  "open_positions": 2,
+  "tested": 672,
+  "passed": 116,
+  "top": [
+   {
+    "pair": "EURUSD",
+    "label": "ボリンジャー逆張り",
+    "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+    "score": 27.17,
+    "train": {
+     "trades": 58,
+     "net": 47700,
+     "ret_pct": 23.85,
+     "win_rate": 60.3,
+     "pf": 2.01,
+     "max_dd_pct": 2.95
+    },
+    "test": {
+     "trades": 30,
+     "net": 16309,
+     "ret_pct": 8.15,
+     "win_rate": 53.3,
+     "pf": 1.66,
+     "max_dd_pct": 4.9
+    },
+    "dsr": 0.45,
+    "pbo": 0.183,
+    "long": {
+     "trades": 542,
+     "net": 121114,
+     "ret_pct": 60.56,
+     "win_rate": 47.4,
+     "pf": 1.19,
+     "max_dd_pct": 20.32,
+     "days": 1021
+    },
+    "reject": null
+   },
+   {
+    "pair": "GBPJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+    "score": 27.0,
+    "train": {
+     "trades": 59,
+     "net": 40765,
+     "ret_pct": 20.38,
+     "win_rate": 47.5,
+     "pf": 2.07,
+     "max_dd_pct": 4.14
+    },
+    "test": {
+     "trades": 24,
+     "net": 16204,
+     "ret_pct": 8.1,
+     "win_rate": 45.8,
+     "pf": 2.0,
+     "max_dd_pct": 2.0
+    },
+    "dsr": 0.434,
+    "pbo": 0.063,
+    "long": {
+     "trades": 592,
+     "net": -63336,
+     "ret_pct": -31.67,
+     "win_rate": 31.9,
+     "pf": 0.82,
+     "max_dd_pct": 49.44,
+     "days": 1021
+    },
+    "reject": null
+   },
+   {
+    "pair": "AUDUSD",
+    "label": "RSI(2)押し目",
+    "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0）",
+    "score": 26.33,
+    "train": {
+     "trades": 125,
+     "net": 36859,
+     "ret_pct": 18.43,
+     "win_rate": 49.6,
+     "pf": 1.27,
+     "max_dd_pct": 5.85
+    },
+    "test": {
+     "trades": 50,
+     "net": 24557,
+     "ret_pct": 12.28,
+     "win_rate": 54.0,
+     "pf": 1.5,
+     "max_dd_pct": 6.89
+    },
+    "dsr": 0.162,
+    "pbo": 0.552,
+    "long": null,
+    "reject": "PBO 0.552（このペアは総当たりの1位が当てにならない）"
+   },
+   {
+    "pair": "GBPJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+    "score": 24.84,
+    "train": {
+     "trades": 36,
+     "net": 34780,
+     "ret_pct": 17.39,
+     "win_rate": 55.6,
+     "pf": 2.54,
+     "max_dd_pct": 1.96
+    },
+    "test": {
+     "trades": 17,
+     "net": 18391,
+     "ret_pct": 9.2,
+     "win_rate": 52.9,
+     "pf": 2.43,
+     "max_dd_pct": 3.88
+    },
+    "dsr": 0.41,
+    "pbo": 0.063,
+    "long": null,
+    "reject": null
+   },
+   {
+    "pair": "EURUSD",
+    "label": "ボリンジャー逆張り",
+    "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+    "score": 24.11,
+    "train": {
+     "trades": 54,
+     "net": 33760,
+     "ret_pct": 16.88,
+     "win_rate": 55.6,
+     "pf": 1.71,
+     "max_dd_pct": 4.02
+    },
+    "test": {
+     "trades": 27,
+     "net": 22051,
+     "ret_pct": 11.03,
+     "win_rate": 59.3,
+     "pf": 2.16,
+     "max_dd_pct": 3.5
+    },
+    "dsr": 0.321,
+    "pbo": 0.183,
+    "long": null,
+    "reject": null
+   },
+   {
+    "pair": "GBPJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+    "score": 22.96,
+    "train": {
+     "trades": 29,
+     "net": 32134,
+     "ret_pct": 16.07,
+     "win_rate": 65.5,
+     "pf": 3.36,
+     "max_dd_pct": 2.53
+    },
+    "test": {
+     "trades": 12,
+     "net": 21789,
+     "ret_pct": 10.89,
+     "win_rate": 66.7,
+     "pf": 5.06,
+     "max_dd_pct": 1.36
+    },
+    "dsr": 0.612,
+    "pbo": 0.063,
+    "long": null,
+    "reject": null
+   },
+   {
+    "pair": "GBPJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+    "score": 21.39,
+    "train": {
+     "trades": 77,
+     "net": 29947,
+     "ret_pct": 14.97,
+     "win_rate": 39.0,
+     "pf": 1.55,
+     "max_dd_pct": 3.51
+    },
+    "test": {
+     "trades": 36,
+     "net": 13250,
+     "ret_pct": 6.62,
+     "win_rate": 38.9,
+     "pf": 1.52,
+     "max_dd_pct": 5.54
+    },
+    "dsr": 0.101,
+    "pbo": 0.063,
+    "long": null,
+    "reject": null
+   },
+   {
+    "pair": "USDJPY",
+    "label": "ボリンジャー逆張り",
+    "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）",
+    "score": 20.93,
+    "train": {
+     "trades": 60,
+     "net": 34332,
+     "ret_pct": 17.17,
+     "win_rate": 55.0,
+     "pf": 1.68,
+     "max_dd_pct": 4.67
+    },
+    "test": {
+     "trades": 31,
+     "net": 12566,
+     "ret_pct": 6.28,
+     "win_rate": 51.6,
+     "pf": 1.43,
+     "max_dd_pct": 3.78
+    },
+    "dsr": 0.178,
+    "pbo": 0.385,
+    "long": {
+     "trades": 535,
+     "net": -15228,
+     "ret_pct": -7.61,
+     "win_rate": 41.5,
+     "pf": 0.96,
+     "max_dd_pct": 38.99,
+     "days": 1021
+    },
+    "reject": null
+   },
+   {
+    "pair": "GBPJPY",
+    "label": "移動平均クロス",
+    "desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+    "score": 20.93,
+    "train": {
+     "trades": 29,
+     "net": 30302,
+     "ret_pct": 15.15,
+     "win_rate": 65.5,
+     "pf": 2.62,
+     "max_dd_pct": 1.8
+    },
+    "test": {
+     "trades": 12,
+     "net": 12552,
+     "ret_pct": 6.28,
+     "win_rate": 66.7,
+     "pf": 2.65,
+     "max_dd_pct": 1.75
+    },
+    "dsr": 0.527,
+    "pbo": 0.063,
+    "long": null,
+    "reject": null
+   },
+   {
+    "pair": "EURUSD",
+    "label": "RSI逆張り",
+    "desc": "RSI逆張り（period=14 low=25 high=70 trend=0／損切りATR×1.5・利確ATR×2.0）",
+    "score": 19.53,
+    "train": {
+     "trades": 40,
+     "net": 27339,
+     "ret_pct": 13.67,
+     "win_rate": 57.5,
+     "pf": 1.86,
+     "max_dd_pct": 3.51
+    },
+    "test": {
+     "trades": 15,
+     "net": 15784,
+     "ret_pct": 7.89,
+     "win_rate": 66.7,
+     "pf": 2.62,
+     "max_dd_pct": 0.98
+    },
+    "dsr": 0.413,
+    "pbo": 0.183,
+    "long": null,
+    "reject": null
+   }
+  ],
+  "rejected": [
+   {
+    "pair": "AUDUSD",
+    "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0）",
+    "score": 26.33,
+    "reject": "PBO 0.552（このペアは総当たりの1位が当てにならない）"
+   },
+   {
+    "pair": "AUDUSD",
+    "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×2.0・利確ATR×3.0）",
+    "score": 16.79,
+    "reject": "PBO 0.552（このペアは総当たりの1位が当てにならない）"
+   },
+   {
+    "pair": "EURJPY",
+    "desc": "ブレイクアウト（lookback=20 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+    "score": 13.33,
+    "reject": "PBO 0.619（このペアは総当たりの1位が当てにならない）"
+   },
+   {
+    "pair": "AUDJPY",
+    "desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+    "score": 13.13,
+    "reject": "PBO 0.528（このペアは総当たりの1位が当てにならない）"
+   },
+   {
+    "pair": "AUDUSD",
+    "desc": "RSI(2)押し目（trend=200 low=20 high=90／損切りATR×2.0・利確ATR×3.0）",
+    "score": 11.29,
+    "reject": "PBO 0.552（このペアは総当たりの1位が当てにならない）"
+   },
+   {
+    "pair": "AUDJPY",
+    "desc": "ブレイクアウト（lookback=20 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+    "score": 10.81,
+    "reject": "PBO 0.528（このペアは総当たりの1位が当てにならない）"
+   },
+   {
+    "pair": "AUDJPY",
+    "desc": "ブレイクアウト（lookback=20 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+    "score": 10.2,
+    "reject": "PBO 0.528（このペアは総当たりの1位が当てにならない）"
+   },
+   {
+    "pair": "AUDJPY",
+    "desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+    "score": 9.8,
+    "reject": "PBO 0.528（このペアは総当たりの1位が当てにならない）"
+   },
+   {
+    "pair": "EURJPY",
+    "desc": "ボリンジャー・スクイーズ（period=20 look=60／損切りATR×2.0・利確ATR×3.0）",
+    "score": 9.43,
+    "reject": "PBO 0.619（このペアは総当たりの1位が当てにならない）"
+   },
+   {
+    "pair": "AUDJPY",
+    "desc": "ブレイクアウト（lookback=60 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+    "score": 9.0,
+    "reject": "PBO 0.528（このペアは総当たりの1位が当てにならない）"
+   }
+  ],
+  "overfit": {
+   "trials": 672,
+   "sr_var": 0.006114,
+   "sr_expected_max": 0.2455,
+   "pbo": {
+    "USDJPY": 0.385,
+    "EURJPY": 0.619,
+    "GBPJPY": 0.063,
+    "AUDJPY": 0.528,
+    "EURUSD": 0.183,
+    "GBPUSD": 0.829,
+    "AUDUSD": 0.552
+   },
+   "pbo_max": 0.5,
+   "long_min_pf": 1.0,
+   "window_days": 180,
+   "long_days": 1021,
+   "use_pbo": true,
+   "use_long": false,
+   "core_mode": false
+  },
+  "active": [
+   "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）［EURUSD］",
+   "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）［GBPJPY］",
+   "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）［USDJPY］"
+  ],
+  "active_changed": true,
+  "core": {
+   "trades": 0,
+   "pnl": 0,
+   "balance": 197157,
+   "event": null
+  },
+  "core_mode": false,
+  "watch_enforce": false,
+  "watch_switched": false,
+  "errors": [],
+  "note": "相場: USDJPYは161付近から押し、介入警戒とFOMC(12/9)・米CPI(12/10)直後で荒れやすい局面。今回は新規決済1件+2,458円、残高210,994円。改善実験: ブレイクアウト売り限定+高ボラ(#70)とデュアル・スラスト売り限定+高ボラ(#71)が『改善』判定でgridに追加（前者は検証-34k→+22k）。コア口座は2件PF0.0で比較はまだ初期、本番とほぼ同等のマイナス圏。注意期間は新規に書かず（出典で確認できた予定のみ。既存の介入警戒期間が有効）。"
  }
 ]
