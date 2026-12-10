@@ -1654,5 +1654,82 @@
   "balance_after": 210994,
   "run_id": 93,
   "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "EURUSD",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.0,
+   "f_vol": "high"
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 6000,
+  "entry_t": 1796896800,
+  "entry_px": 1.08699,
+  "sl": 1.08494,
+  "tp": 1.08971,
+  "entry_atr": 0.0013611742428370885,
+  "bars_held": 4,
+  "ctx": {
+   "hour": 19,
+   "session": "ロンドン",
+   "trend": "上昇",
+   "vol": "高"
+  },
+  "id": 48,
+  "exit_t": 1796907600,
+  "exit_px": 1.08494,
+  "reason": "損切り",
+  "pnl": -1984,
+  "pips": -20.5,
+  "balance_after": 209010,
+  "run_id": 94,
+  "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDJPY",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 5,
+   "slow": 30,
+   "f_dir": "short"
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 3.0,
+   "trail_atr": 1.5
+  },
+  "side": -1,
+  "units": 4000,
+  "entry_t": 1796886000,
+  "entry_px": 106.053,
+  "sl": 106.33254,
+  "tp": 105.21193,
+  "entry_atr": 0.2803562709263393,
+  "bars_held": 7,
+  "ctx": {
+   "hour": 16,
+   "session": "ロンドン",
+   "trend": "上昇",
+   "vol": "高"
+  },
+  "watch": [
+   4
+  ],
+  "trailed": true,
+  "id": 49,
+  "exit_t": 1796907600,
+  "exit_px": 106.33254,
+  "reason": "トレール決済",
+  "pnl": -1118,
+  "pips": -28.0,
+  "balance_after": 207892,
+  "run_id": 94,
+  "desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
  }
 ]

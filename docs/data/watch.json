@@ -50,16 +50,16 @@
  "decided": null,
  "stats": {
   "flagged": {
-   "n": 2,
-   "net": -2388,
-   "pf": 0.0,
-   "win_rate": 0.0
+   "n": 5,
+   "net": 1680,
+   "pf": 1.48,
+   "win_rate": 40.0
   },
   "plain": {
-   "n": 3,
-   "net": -5002,
-   "pf": 0.0,
-   "win_rate": 0.0
+   "n": 5,
+   "net": -4528,
+   "pf": 0.35,
+   "win_rate": 20.0
   }
  },
  "skipped": []
