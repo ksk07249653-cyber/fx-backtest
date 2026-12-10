@@ -1,18 +1,18 @@
 {
- "updated": 1796919874,
+ "updated": 1796934284,
  "started": 1796747070,
  "initial_balance": 200000,
- "balance": 202343,
+ "balance": 195277,
  "unrealized": 0,
- "equity": 202343,
+ "equity": 195277,
  "open_positions": [],
  "total": {
-  "trades": 4,
-  "net": 2343,
-  "ret_pct": 1.17,
-  "win_rate": 50.0,
-  "pf": 1.82,
-  "max_dd_pct": 1.42
+  "trades": 8,
+  "net": -4723,
+  "ret_pct": -2.36,
+  "win_rate": 25.0,
+  "pf": 0.52,
+  "max_dd_pct": 3.49
  },
  "specs": [
   {
@@ -61,18 +61,18 @@
   }
  ],
  "compare": {
-  "days": 2.0,
+  "days": 2.2,
   "core": {
-   "n": 4,
-   "net": 2343,
-   "pf": 1.82,
-   "ret_pct": 1.17
+   "n": 8,
+   "net": -4723,
+   "pf": 0.52,
+   "ret_pct": -2.36
   },
   "main": {
-   "n": 6,
-   "net": -5191,
-   "pf": 0.32,
-   "ret_pct": -2.6
+   "n": 8,
+   "net": -3244,
+   "pf": 0.67,
+   "ret_pct": -1.62
   }
  },
  "promoted": null,

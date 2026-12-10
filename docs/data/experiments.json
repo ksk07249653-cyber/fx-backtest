@@ -8971,5 +8971,262 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "RSI逆張り高ボラのsl2.0/tp3.0は両期間で悪化(検証+33k→-0.6k)。exitを広げても質は上がらず不採用。次はsl1.0/tp1.5など逆方向か別手法のexitを試す"
+ },
+ {
+  "id": 74,
+  "time": 1796934316,
+  "title": "RSI逆張り高ボラのsl1.0/tp1.5",
+  "hypothesis": "前回のexit拡大は悪化。逆方向に狭めると回転が上がるか",
+  "base": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.0,
+    "tp_atr": 1.5
+   }
+  },
+  "base_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×1.0・利確ATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 987,
+     "net": 85359,
+     "win_rate": 44.8,
+     "pf": 1.08,
+     "avg_win": 2495,
+     "avg_loss": -1866,
+     "expectancy": 86,
+     "ret_pct_per_pair": 6.1
+    },
+    "test": {
+     "n": 377,
+     "net": 31935,
+     "win_rate": 44.0,
+     "pf": 1.08,
+     "avg_win": 2484,
+     "avg_loss": -1803,
+     "expectancy": 85,
+     "ret_pct_per_pair": 2.28
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1040,
+     "net": -30023,
+     "win_rate": 39.6,
+     "pf": 0.97,
+     "avg_win": 2749,
+     "avg_loss": -1852,
+     "expectancy": -29,
+     "ret_pct_per_pair": -2.14
+    },
+    "test": {
+     "n": 391,
+     "net": 24153,
+     "win_rate": 41.2,
+     "pf": 1.06,
+     "avg_win": 2787,
+     "avg_loss": -1846,
+     "expectancy": 62,
+     "ret_pct_per_pair": 1.73
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 720,
+    "variant": 19421
+   },
+   "EURJPY": {
+    "base": -15322,
+    "variant": -13938
+   },
+   "GBPJPY": {
+    "base": -28479,
+    "variant": -28999
+   },
+   "AUDJPY": {
+    "base": -1096,
+    "variant": -7431
+   },
+   "EURUSD": {
+    "base": 48892,
+    "variant": 41685
+   },
+   "GBPUSD": {
+    "base": 4707,
+    "variant": 19705
+   },
+   "AUDUSD": {
+    "base": 22513,
+    "variant": -6290
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.0, \"tp_atr\": 1.5}, \"params\": {\"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "RSI逆張り高ボラのsl1.0/tp1.5は両期間で悪化(学習+85k→-30k)。exitは広げても狭めても悪化で、現行sl1.5/tp2.0が最適付近。exit調整は打ち止め。次はMAクロス売り限定の高ボラ限定や別手法の時間帯絞り込みを試す"
+ },
+ {
+  "id": 75,
+  "time": 1796934323,
+  "title": "MAクロス売り限定に高ボラ",
+  "hypothesis": "売り限定MAクロス(24件PF1.23)に高ボラを足すと質が上がるか。買い含む版は悪化だったが売り限定は未検証",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1930,
+     "net": -227714,
+     "win_rate": 32.4,
+     "pf": 0.86,
+     "avg_win": 2293,
+     "avg_loss": -1275,
+     "expectancy": -118,
+     "ret_pct_per_pair": -16.27
+    },
+    "test": {
+     "n": 792,
+     "net": 134815,
+     "win_rate": 37.9,
+     "pf": 1.2,
+     "avg_win": 2704,
+     "avg_loss": -1375,
+     "expectancy": 170,
+     "ret_pct_per_pair": 9.63
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 841,
+     "net": -81403,
+     "win_rate": 32.9,
+     "pf": 0.89,
+     "avg_win": 2362,
+     "avg_loss": -1304,
+     "expectancy": -97,
+     "ret_pct_per_pair": -5.81
+    },
+    "test": {
+     "n": 294,
+     "net": 109294,
+     "win_rate": 42.9,
+     "pf": 1.47,
+     "avg_win": 2707,
+     "avg_loss": -1380,
+     "expectancy": 372,
+     "ret_pct_per_pair": 7.81
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -12561,
+    "variant": 9886
+   },
+   "EURJPY": {
+    "base": -2331,
+    "variant": 14343
+   },
+   "GBPJPY": {
+    "base": 50150,
+    "variant": 25288
+   },
+   "AUDJPY": {
+    "base": 36001,
+    "variant": 21299
+   },
+   "EURUSD": {
+    "base": 33992,
+    "variant": 10276
+   },
+   "GBPUSD": {
+    "base": 7183,
+    "variant": 14953
+   },
+   "AUDUSD": {
+    "base": 22381,
+    "variant": 13249
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"fast\": 5, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"fast\": 5, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "MAクロス売り限定+高ボラは学習-227k→-81kと縮むが検証+135k→+109kで損益減、PFは1.2→1.47。判定保留で不採用。件数が1/3になる点が弱い。次はrsi2_pullback売り限定のexit変更やスクイーズの時間帯絞り込みを試す"
  }
 ]
