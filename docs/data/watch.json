@@ -44,6 +44,17 @@
    ],
    "level": "mid",
    "reason": "USDJPY 161近辺で日本当局が介入警戒を再表明（FXStreet 12/9報道）。BoJ 12/18利上げ観測"
+  },
+  {
+   "id": 5,
+   "made": 1796934373,
+   "from": 1796936400,
+   "until": 1797022800,
+   "cur": [
+    "JPY"
+   ],
+   "level": "mid",
+   "reason": "USDJPYが161円台の4か月高値圏で、片山財務相が過度な一方向の動きへの断固対応を警告（為替介入警戒、FXStreet 12/10報道）"
   }
  ],
  "enforce": false,
