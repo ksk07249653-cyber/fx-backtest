@@ -7714,5 +7714,257 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "スクイーズ売り限定へのtrail1.5は両期間で悪化(PF1.08→1.00)。トレンド初動の伸びを取れず勝率が落ちた。スクイーズ系のtrailは不採用。次は別手法(dual_thrust/london_breakout試験中)の改良か、walkforward検証へ。"
+ },
+ {
+  "id": 64,
+  "time": 1796862296,
+  "title": "スクイーズ売り限定に高ボラ",
+  "hypothesis": "スクイーズ売り限定は検証で改善したが7ペア中4で保留。ブレイクは高ボラで伸びやすいと考え f_vol=high を足す",
+  "base": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 60,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 60,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー・スクイーズ（period=20 look=60 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー・スクイーズ（period=20 look=60 f_dir=short f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 620,
+     "net": 53486,
+     "win_rate": 41.6,
+     "pf": 1.08,
+     "avg_win": 2788,
+     "avg_loss": -1839,
+     "expectancy": 86,
+     "ret_pct_per_pair": 3.82
+    },
+    "test": {
+     "n": 281,
+     "net": 23975,
+     "win_rate": 41.6,
+     "pf": 1.08,
+     "avg_win": 2798,
+     "avg_loss": -1850,
+     "expectancy": 85,
+     "ret_pct_per_pair": 1.71
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 140,
+     "net": -16170,
+     "win_rate": 38.6,
+     "pf": 0.9,
+     "avg_win": 2594,
+     "avg_loss": -1817,
+     "expectancy": -116,
+     "ret_pct_per_pair": -1.16
+    },
+    "test": {
+     "n": 64,
+     "net": 20043,
+     "win_rate": 48.4,
+     "pf": 1.33,
+     "avg_win": 2598,
+     "avg_loss": -1833,
+     "expectancy": 313,
+     "ret_pct_per_pair": 1.43
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -5205,
+    "variant": -5751
+   },
+   "EURJPY": {
+    "base": -7075,
+    "variant": 6568
+   },
+   "GBPJPY": {
+    "base": 3265,
+    "variant": 14254
+   },
+   "AUDJPY": {
+    "base": 13435,
+    "variant": 1753
+   },
+   "EURUSD": {
+    "base": 16515,
+    "variant": 5496
+   },
+   "GBPUSD": {
+    "base": -13870,
+    "variant": -6299
+   },
+   "AUDUSD": {
+    "base": 16910,
+    "variant": 4022
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"look\": 60, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"look\": 60, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "スクイーズ売り限定+高ボラは学習+53k→-16kで悪化(検証PFは1.33に上がるが件数1/4)。スクイーズ系の絞り込み(高ボラ/look/trail)は打ち止め。次は試験中のdual_thrust/london_breakoutにf_dir・時間帯を試す。"
+ },
+ {
+  "id": 65,
+  "time": 1796862296,
+  "title": "RSI(2)押し目を売り限定",
+  "hypothesis": "RSI2押し目は買い側が弱い（前回学び）ため f_dir=short に絞る",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 4540,
+     "net": -48327,
+     "win_rate": 42.9,
+     "pf": 0.99,
+     "avg_win": 2665,
+     "avg_loss": -2018,
+     "expectancy": -11,
+     "ret_pct_per_pair": -3.45
+    },
+    "test": {
+     "n": 1874,
+     "net": -178400,
+     "win_rate": 40.4,
+     "pf": 0.91,
+     "avg_win": 2250,
+     "avg_loss": -1684,
+     "expectancy": -95,
+     "ret_pct_per_pair": -12.74
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1967,
+     "net": -129776,
+     "win_rate": 41.8,
+     "pf": 0.94,
+     "avg_win": 2468,
+     "avg_loss": -1885,
+     "expectancy": -66,
+     "ret_pct_per_pair": -9.27
+    },
+    "test": {
+     "n": 875,
+     "net": 9268,
+     "win_rate": 42.9,
+     "pf": 1.01,
+     "avg_win": 2493,
+     "avg_loss": -1851,
+     "expectancy": 11,
+     "ret_pct_per_pair": 0.66
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -44958,
+    "variant": -44100
+   },
+   "EURJPY": {
+    "base": -56351,
+    "variant": -40249
+   },
+   "GBPJPY": {
+    "base": -39400,
+    "variant": -10090
+   },
+   "AUDJPY": {
+    "base": -42650,
+    "variant": 6253
+   },
+   "EURUSD": {
+    "base": -48928,
+    "variant": -11559
+   },
+   "GBPUSD": {
+    "base": 4768,
+    "variant": 39345
+   },
+   "AUDUSD": {
+    "base": 49119,
+    "variant": 69668
+   }
+  },
+  "pairs_improved": 7,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "RSI2押し目の売り限定は検証-178k→+9kと大幅改善も学習は-48k→-130kで悪化、判定保留。期間で割れるため不採用。RSI2押し目は全体に期待値が薄く、売り限定+別exit(sl2.0/tp3.0)か別手法の改良を優先。"
  }
 ]
