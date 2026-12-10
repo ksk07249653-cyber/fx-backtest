@@ -264,7 +264,7 @@ STRATEGIES = {
         "label": "デュアル・スラスト",
         "func": dual_thrust,
         "trial": True,  # 同上
-        "grid": _grid(n=[2, 4], k=[0.3, 0.5, 0.7]),
+        "grid": _grid(n=[2, 4], k=[0.3, 0.5, 0.7]) + [{"n": 4, "k": 0.5, "f_dir": "short"}],
     },
 }
 

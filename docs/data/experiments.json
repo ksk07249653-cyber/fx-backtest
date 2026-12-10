@@ -7966,5 +7966,253 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "RSI2押し目の売り限定は検証-178k→+9kと大幅改善も学習は-48k→-130kで悪化、判定保留。期間で割れるため不採用。RSI2押し目は全体に期待値が薄く、売り限定+別exit(sl2.0/tp3.0)か別手法の改良を優先。"
+ },
+ {
+  "id": 66,
+  "time": 1796876684,
+  "title": "デュアル・スラスト売り限定",
+  "hypothesis": "買いが全体に弱い（実トレード買いPF0.59）ため売り限定で改善するか",
+  "base": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.5
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.5,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "デュアル・スラスト（n=4 k=0.5／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "デュアル・スラスト（n=4 k=0.5 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1433,
+     "net": -158637,
+     "win_rate": 40.3,
+     "pf": 0.89,
+     "avg_win": 2314,
+     "avg_loss": -1745,
+     "expectancy": -111,
+     "ret_pct_per_pair": -11.33
+    },
+    "test": {
+     "n": 607,
+     "net": -71420,
+     "win_rate": 40.4,
+     "pf": 0.89,
+     "avg_win": 2341,
+     "avg_loss": -1782,
+     "expectancy": -118,
+     "ret_pct_per_pair": -5.1
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 710,
+     "net": -73891,
+     "win_rate": 40.3,
+     "pf": 0.9,
+     "avg_win": 2455,
+     "avg_loss": -1830,
+     "expectancy": -104,
+     "ret_pct_per_pair": -5.28
+    },
+    "test": {
+     "n": 296,
+     "net": 512,
+     "win_rate": 43.2,
+     "pf": 1.0,
+     "avg_win": 2387,
+     "avg_loss": -1815,
+     "expectancy": 2,
+     "ret_pct_per_pair": 0.04
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 2514,
+    "variant": 12000
+   },
+   "EURJPY": {
+    "base": -8822,
+    "variant": 6108
+   },
+   "GBPJPY": {
+    "base": -9553,
+    "variant": 6021
+   },
+   "AUDJPY": {
+    "base": -4406,
+    "variant": -2314
+   },
+   "EURUSD": {
+    "base": -10561,
+    "variant": -11701
+   },
+   "GBPUSD": {
+    "base": 1662,
+    "variant": 8862
+   },
+   "AUDUSD": {
+    "base": -42254,
+    "variant": -18464
+   }
+  },
+  "pairs_improved": 6,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"k\": 0.5, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"k\": 0.5, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"window\": 0}",
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中6ペアで改善",
+  "adopted": true,
+  "lesson": "dual_thrustの売り限定は両期間で改善(検証-71k→+0.5k、6/7ペア改善)だが検証PFは約1.0で試験中のまま。gridに追加。次は売り限定+高ボラや時間帯、改良後にwalkforward再検証。"
+ },
+ {
+  "id": 67,
+  "time": 1796876685,
+  "title": "ロンドンブレイクアウト売り限定",
+  "hypothesis": "売り優位の傾向がブレイクアウト系でも出るか",
+  "base": {
+   "strat": "london_breakout",
+   "params": {
+    "range_hours": 3,
+    "window": 4
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "london_breakout",
+   "params": {
+    "range_hours": 3,
+    "window": 4,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ロンドン・ブレイクアウト（range_hours=3 window=4／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ロンドン・ブレイクアウト（range_hours=3 window=4 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2656,
+     "net": 67033,
+     "win_rate": 43.1,
+     "pf": 1.02,
+     "avg_win": 2639,
+     "avg_loss": -1956,
+     "expectancy": 25,
+     "ret_pct_per_pair": 4.79
+    },
+    "test": {
+     "n": 1119,
+     "net": 62977,
+     "win_rate": 44.0,
+     "pf": 1.05,
+     "avg_win": 2493,
+     "avg_loss": -1856,
+     "expectancy": 56,
+     "ret_pct_per_pair": 4.5
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1220,
+     "net": -41365,
+     "win_rate": 41.8,
+     "pf": 0.97,
+     "avg_win": 2475,
+     "avg_loss": -1836,
+     "expectancy": -34,
+     "ret_pct_per_pair": -2.95
+    },
+    "test": {
+     "n": 489,
+     "net": 38770,
+     "win_rate": 44.8,
+     "pf": 1.08,
+     "avg_win": 2429,
+     "avg_loss": -1827,
+     "expectancy": 79,
+     "ret_pct_per_pair": 2.77
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -26642,
+    "variant": -14209
+   },
+   "EURJPY": {
+    "base": 14458,
+    "variant": 22225
+   },
+   "GBPJPY": {
+    "base": 13922,
+    "variant": -2792
+   },
+   "AUDJPY": {
+    "base": 6610,
+    "variant": 3451
+   },
+   "EURUSD": {
+    "base": 70848,
+    "variant": 25999
+   },
+   "GBPUSD": {
+    "base": 1101,
+    "variant": 6323
+   },
+   "AUDUSD": {
+    "base": -17320,
+    "variant": -2227
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"range_hours\": 3, \"window\": 4}, \"strat\": \"london_breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"range_hours\": 3, \"window\": 4}, \"strat\": \"london_breakout\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "london_breakoutの売り限定は両期間で悪化。ブレイクアウト系の方向限定は不採用。次は時間帯(window)やexit側を試す。"
  }
 ]
