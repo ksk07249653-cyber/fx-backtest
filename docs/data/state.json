@@ -22,7 +22,7 @@
    "sl": 161.87015,
    "tp": 160.84228,
    "entry_atr": 0.20557294573102677,
-   "bars_held": 11,
+   "bars_held": 15,
    "ctx": {
     "hour": 2,
     "session": "NY",
@@ -49,7 +49,7 @@
    "sl": 1.07214,
    "tp": 1.08177,
    "entry_atr": 0.0019270011356898717,
-   "bars_held": 7,
+   "bars_held": 11,
    "ctx": {
     "hour": 6,
     "session": "早朝",
@@ -59,13 +59,13 @@
   }
  },
  "last_t": {
-  "USDJPY": 1796958000,
-  "EURJPY": 1796958000,
-  "GBPJPY": 1796958000,
-  "AUDJPY": 1796958000,
-  "EURUSD": 1796958000,
-  "GBPUSD": 1796958000,
-  "AUDUSD": 1796958000
+  "USDJPY": 1796972400,
+  "EURJPY": 1796972400,
+  "GBPJPY": 1796972400,
+  "AUDJPY": 1796972400,
+  "EURUSD": 1796972400,
+  "GBPUSD": 1796972400,
+  "AUDUSD": 1796972400
  },
  "active": [
   {
@@ -84,7 +84,7 @@
    "key": "GBPJPY|ma_cross|fast=10,slow=30|sl_atr=1.5/tp_atr=3.0/trail_atr=1.5",
    "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
    "score": 29.11,
-   "dsr": 0.48,
+   "dsr": 0.479,
    "pbo": 0.111,
    "long": {
     "trades": 593,
@@ -111,15 +111,15 @@
    },
    "key": "EURUSD|bollinger_reversion|f_vol=high,k=2.0,period=20|sl_atr=2.0/tp_atr=3.0",
    "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
-   "score": 23.81,
-   "dsr": 0.207,
-   "pbo": 0.298,
+   "score": 24.74,
+   "dsr": 0.248,
+   "pbo": 0.25,
    "long": {
     "trades": 491,
-    "net": 79188,
-    "ret_pct": 39.59,
+    "net": 81740,
+    "ret_pct": 40.87,
     "win_rate": 46.0,
-    "pf": 1.15,
+    "pf": 1.16,
     "max_dd_pct": 19.21,
     "days": 1019
    }
@@ -138,14 +138,14 @@
    },
    "key": "USDJPY|bollinger_reversion|k=2.0,period=40|sl_atr=2.0/tp_atr=3.0",
    "desc": "ボリンジャー逆張り（period=40 k=2.0／損切りATR×2.0・利確ATR×3.0）",
-   "score": 19.67,
-   "dsr": 0.166,
-   "pbo": 0.389,
+   "score": 22.87,
+   "dsr": 0.195,
+   "pbo": 0.337,
    "long": {
     "trades": 533,
-    "net": -21213,
-    "ret_pct": -10.61,
-    "win_rate": 41.1,
+    "net": -19681,
+    "ret_pct": -9.84,
+    "win_rate": 41.3,
     "pf": 0.95,
     "max_dd_pct": 38.46,
     "days": 1019
@@ -153,6 +153,6 @@
   }
  ],
  "next_trade_id": 52,
- "run_count": 97,
- "updated": 1796963089
+ "run_count": 98,
+ "updated": 1796977470
 }

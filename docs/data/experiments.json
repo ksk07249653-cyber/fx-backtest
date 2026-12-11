@@ -9606,5 +9606,253 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "ボリンジャー高ボラのロンドン・NY限定は両期間で損益悪化(検証+130k→+113k)。時間帯絞りは不要で不採用。次はboll以外(dual_thrust/bb_squeeze)の時間帯・売買方向絞りを試す。"
+ },
+ {
+  "id": 79,
+  "time": 1796977491,
+  "title": "スクイーズに高ボラ限定",
+  "hypothesis": "bb_squeezeは未試験。ブレイク系は高ボラで有利(ブレイクアウトで改善実績)",
+  "base": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー・スクイーズ（period=20 look=120／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー・スクイーズ（period=20 look=120 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 827,
+     "net": -53722,
+     "win_rate": 40.9,
+     "pf": 0.94,
+     "avg_win": 2372,
+     "avg_loss": -1749,
+     "expectancy": -65,
+     "ret_pct_per_pair": -3.84
+    },
+    "test": {
+     "n": 367,
+     "net": -3233,
+     "win_rate": 42.0,
+     "pf": 0.99,
+     "avg_win": 2489,
+     "avg_loss": -1815,
+     "expectancy": -9,
+     "ret_pct_per_pair": -0.23
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 152,
+     "net": -60545,
+     "win_rate": 33.6,
+     "pf": 0.67,
+     "avg_win": 2381,
+     "avg_loss": -1802,
+     "expectancy": -398,
+     "ret_pct_per_pair": -4.32
+    },
+    "test": {
+     "n": 51,
+     "net": -12301,
+     "win_rate": 37.3,
+     "pf": 0.79,
+     "avg_win": 2425,
+     "avg_loss": -1824,
+     "expectancy": -241,
+     "ret_pct_per_pair": -0.88
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -1842,
+    "variant": 335
+   },
+   "EURJPY": {
+    "base": 7349,
+    "variant": 46
+   },
+   "GBPJPY": {
+    "base": -807,
+    "variant": 2729
+   },
+   "AUDJPY": {
+    "base": 11611,
+    "variant": -8428
+   },
+   "EURUSD": {
+    "base": 3820,
+    "variant": 1874
+   },
+   "GBPUSD": {
+    "base": -6816,
+    "variant": -2063
+   },
+   "AUDUSD": {
+    "base": -16548,
+    "variant": -6794
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "スクイーズの高ボラ限定は件数が1/5に減り両期間で悪化(検証PF0.99→0.79)。スクイーズは低ボラ後の拡大を狙う手法で高ボラ限定は逆効果。不採用。次はスクイーズのexit(tp3.0+trail)か売買方向別を試す。"
+ },
+ {
+  "id": 80,
+  "time": 1796977493,
+  "title": "デュアル・スラストにロンドンNY限定",
+  "hypothesis": "dual_thrustの時間帯絞りは未試験。ボリンジャーでは不要だったが別系統で確認",
+  "base": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.5
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.5,
+    "f_session": "london_ny"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "デュアル・スラスト（n=4 k=0.5／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "デュアル・スラスト（n=4 k=0.5 f_session=london_ny／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1425,
+     "net": -156139,
+     "win_rate": 40.1,
+     "pf": 0.89,
+     "avg_win": 2302,
+     "avg_loss": -1727,
+     "expectancy": -110,
+     "ret_pct_per_pair": -11.15
+    },
+    "test": {
+     "n": 611,
+     "net": -71017,
+     "win_rate": 40.4,
+     "pf": 0.89,
+     "avg_win": 2336,
+     "avg_loss": -1780,
+     "expectancy": -116,
+     "ret_pct_per_pair": -5.07
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1214,
+     "net": -136714,
+     "win_rate": 40.1,
+     "pf": 0.89,
+     "avg_win": 2336,
+     "avg_loss": -1753,
+     "expectancy": -113,
+     "ret_pct_per_pair": -9.77
+    },
+    "test": {
+     "n": 509,
+     "net": -77516,
+     "win_rate": 39.7,
+     "pf": 0.86,
+     "avg_win": 2324,
+     "avg_loss": -1782,
+     "expectancy": -152,
+     "ret_pct_per_pair": -5.54
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -2564,
+    "variant": -2212
+   },
+   "EURJPY": {
+    "base": -5550,
+    "variant": -7440
+   },
+   "GBPJPY": {
+    "base": -6267,
+    "variant": -13190
+   },
+   "AUDJPY": {
+    "base": -2013,
+    "variant": -12949
+   },
+   "EURUSD": {
+    "base": -11719,
+    "variant": -8062
+   },
+   "GBPUSD": {
+    "base": -109,
+    "variant": 3894
+   },
+   "AUDUSD": {
+    "base": -42795,
+    "variant": -37557
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"k\": 0.5, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_session\": \"london_ny\", \"k\": 0.5, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "dual_thrustのロンドンNY限定は学習のみ改善・検証悪化で判定保留。そもそもsl1.5/tp2.0のn=4,k=0.5素の形は両期間赤字で、売り限定+高ボラ版の方が筋が良い。不採用。次はその売り限定高ボラ版のexit変更を試す。"
  }
 ]
