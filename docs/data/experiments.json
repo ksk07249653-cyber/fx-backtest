@@ -9480,5 +9480,131 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "ボリンジャー高ボラの売り限定は件数半減し学習+129k→-103k、検証も減益で悪化。実トレードの買い不振は偶然で、ボリンジャーは両方向が必要。不採用。次はボリンジャーの時間帯(f_session)絞りを試す。"
+ },
+ {
+  "id": 78,
+  "time": 1796963113,
+  "title": "ボリンジャー高ボラにロンドン・NY限定",
+  "hypothesis": "ロンドン時間の負けが目立つが全体は不明。時間帯絞りがボリンジャーに効くか全期間で確認",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high",
+    "f_session": "london_ny"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high f_session=london_ny／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2289,
+     "net": 150045,
+     "win_rate": 43.9,
+     "pf": 1.06,
+     "avg_win": 2505,
+     "avg_loss": -1844,
+     "expectancy": 66,
+     "ret_pct_per_pair": 10.72
+    },
+    "test": {
+     "n": 921,
+     "net": 129844,
+     "win_rate": 45.7,
+     "pf": 1.14,
+     "avg_win": 2556,
+     "avg_loss": -1893,
+     "expectancy": 141,
+     "ret_pct_per_pair": 9.27
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1810,
+     "net": 90635,
+     "win_rate": 43.4,
+     "pf": 1.05,
+     "avg_win": 2411,
+     "avg_loss": -1758,
+     "expectancy": 50,
+     "ret_pct_per_pair": 6.47
+    },
+    "test": {
+     "n": 730,
+     "net": 112923,
+     "win_rate": 45.8,
+     "pf": 1.15,
+     "avg_win": 2555,
+     "avg_loss": -1870,
+     "expectancy": 155,
+     "ret_pct_per_pair": 8.07
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 5256,
+    "variant": 9529
+   },
+   "EURJPY": {
+    "base": 786,
+    "variant": 11500
+   },
+   "GBPJPY": {
+    "base": 36380,
+    "variant": 40470
+   },
+   "AUDJPY": {
+    "base": -27664,
+    "variant": -33034
+   },
+   "EURUSD": {
+    "base": 79194,
+    "variant": 65612
+   },
+   "GBPUSD": {
+    "base": 20084,
+    "variant": 13562
+   },
+   "AUDUSD": {
+    "base": 15808,
+    "variant": 5284
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_session\": \"london_ny\", \"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラのロンドン・NY限定は両期間で損益悪化(検証+130k→+113k)。時間帯絞りは不要で不採用。次はboll以外(dual_thrust/bb_squeeze)の時間帯・売買方向絞りを試す。"
  }
 ]
