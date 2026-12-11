@@ -23,5 +23,30 @@
   },
   "verdict": "悪化",
   "reason": "損益が減った"
+ },
+ {
+  "id": 2,
+  "time": 1796949300,
+  "mode": "candidate",
+  "strategy": "dual_thrust",
+  "label": "デュアル・スラスト",
+  "weeks": 52,
+  "window_days": 180,
+  "with": {
+   "pnl": 109252,
+   "trades": 683,
+   "weeks_pos": 36,
+   "weeks": 52,
+   "max_dd": 21583
+  },
+  "without": {
+   "pnl": 100353,
+   "trades": 699,
+   "weeks_pos": 32,
+   "weeks": 52,
+   "max_dd": 29636
+  },
+  "verdict": "改善",
+  "reason": "損益が増え、最大の落ち込みも1割以上は悪化していない"
  }
 ]
