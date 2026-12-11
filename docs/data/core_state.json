@@ -24,7 +24,7 @@
    "sl": 160.92364,
    "tp": 161.58014,
    "entry_atr": 0.1875730242047991,
-   "bars_held": 6,
+   "bars_held": 10,
    "ctx": {
     "hour": 19,
     "session": "ロンドン",
@@ -55,7 +55,7 @@
    "sl": 160.92364,
    "tp": 161.58014,
    "entry_atr": 0.1875730242047991,
-   "bars_held": 6,
+   "bars_held": 10,
    "ctx": {
     "hour": 19,
     "session": "ロンドン",
@@ -68,16 +68,16 @@
   }
  },
  "last_t": {
-  "USDJPY": 1797001200,
-  "EURJPY": 1797001200,
-  "GBPJPY": 1797001200,
-  "AUDJPY": 1797001200,
-  "EURUSD": 1797001200,
-  "GBPUSD": 1797001200,
-  "AUDUSD": 1797001200
+  "USDJPY": 1797015600,
+  "EURJPY": 1797015600,
+  "GBPJPY": 1797015600,
+  "AUDJPY": 1797015600,
+  "EURUSD": 1797015600,
+  "GBPUSD": 1797015600,
+  "AUDUSD": 1797015600
  },
  "next_trade_id": 9,
  "promoted": null,
  "events": [],
- "updated": 1797006287
+ "updated": 1797020678
 }
