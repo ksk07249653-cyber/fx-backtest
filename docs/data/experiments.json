@@ -10870,5 +10870,263 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "RSI高ボラ売り限定は検証+49k→+85k(PF1.53)だが学習+72k→+0.1kで判定保留。不採用。次はtp/sl変更や買い側の時間帯絞りを試す"
+ },
+ {
+  "id": 89,
+  "time": 1797222291,
+  "title": "RSI逆張り高ボラにtp3.0",
+  "hypothesis": "高ボラRSIは検証PF高い。ボリンジャー同様に利確を広げ利を伸ばせるか",
+  "base": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×1.5・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 986,
+     "net": 72297,
+     "win_rate": 44.6,
+     "pf": 1.07,
+     "avg_win": 2489,
+     "avg_loss": -1873,
+     "expectancy": 73,
+     "ret_pct_per_pair": 5.16
+    },
+    "test": {
+     "n": 378,
+     "net": 51173,
+     "win_rate": 45.2,
+     "pf": 1.14,
+     "avg_win": 2482,
+     "avg_loss": -1803,
+     "expectancy": 135,
+     "ret_pct_per_pair": 3.66
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 982,
+     "net": 11565,
+     "win_rate": 33.7,
+     "pf": 1.01,
+     "avg_win": 3602,
+     "avg_loss": -1814,
+     "expectancy": 12,
+     "ret_pct_per_pair": 0.83
+    },
+    "test": {
+     "n": 377,
+     "net": 1828,
+     "win_rate": 32.9,
+     "pf": 1.0,
+     "avg_win": 3633,
+     "avg_loss": -1773,
+     "expectancy": 5,
+     "ret_pct_per_pair": 0.13
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 6700,
+    "variant": 1697
+   },
+   "EURJPY": {
+    "base": -11447,
+    "variant": -15432
+   },
+   "GBPJPY": {
+    "base": -27808,
+    "variant": -24518
+   },
+   "AUDJPY": {
+    "base": -836,
+    "variant": -6636
+   },
+   "EURUSD": {
+    "base": 54219,
+    "variant": 47459
+   },
+   "GBPUSD": {
+    "base": 5003,
+    "variant": -29411
+   },
+   "AUDUSD": {
+    "base": 25342,
+    "variant": 28669
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "RSI高ボラのtp3.0は両期間で悪化(検証+51k→+1.8k)。RSIは利確を広げると勝率が落ちる。不採用。次はsl_atr(1.0/2.0)や買い側の時間帯絞りを試す"
+ },
+ {
+  "id": 90,
+  "time": 1797222295,
+  "title": "RSI逆張り高ボラにsl2.0",
+  "hypothesis": "高ボラRSIは損切り多発で、損切り幅を広げると反転を待てるか",
+  "base": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×2.0・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 986,
+     "net": 72297,
+     "win_rate": 44.6,
+     "pf": 1.07,
+     "avg_win": 2489,
+     "avg_loss": -1873,
+     "expectancy": 73,
+     "ret_pct_per_pair": 5.16
+    },
+    "test": {
+     "n": 378,
+     "net": 51173,
+     "win_rate": 45.2,
+     "pf": 1.14,
+     "avg_win": 2482,
+     "avg_loss": -1803,
+     "expectancy": 135,
+     "ret_pct_per_pair": 3.66
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 944,
+     "net": 5297,
+     "win_rate": 50.2,
+     "pf": 1.01,
+     "avg_win": 1751,
+     "avg_loss": -1754,
+     "expectancy": 6,
+     "ret_pct_per_pair": 0.38
+    },
+    "test": {
+     "n": 363,
+     "net": 43552,
+     "win_rate": 53.4,
+     "pf": 1.14,
+     "avg_win": 1775,
+     "avg_loss": -1780,
+     "expectancy": 120,
+     "ret_pct_per_pair": 3.11
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 6700,
+    "variant": 18976
+   },
+   "EURJPY": {
+    "base": -11447,
+    "variant": -13410
+   },
+   "GBPJPY": {
+    "base": -27808,
+    "variant": -11974
+   },
+   "AUDJPY": {
+    "base": -836,
+    "variant": 1832
+   },
+   "EURUSD": {
+    "base": 54219,
+    "variant": 30904
+   },
+   "GBPUSD": {
+    "base": 5003,
+    "variant": 5987
+   },
+   "AUDUSD": {
+    "base": 25342,
+    "variant": 11237
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "RSI高ボラのsl2.0は両期間で悪化(学習+72k→+5k)。損切りを広げても質は上がらない。不採用。RSI系の出口調整は打ち止めで、次は別手法(bb_squeeze等)の売り限定や時間帯を試す"
  }
 ]

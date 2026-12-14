@@ -1,5 +1,5 @@
 {
- "updated": 1797207909,
+ "updated": 1797222280,
  "overall": {
   "n": 53,
   "net": 15695,
@@ -10,13 +10,13 @@
   "expectancy": 296
  },
  "recent_7d": {
-  "n": 16,
-  "net": 5503,
-  "win_rate": 43.8,
-  "pf": 1.36,
+  "n": 15,
+  "net": 6942,
+  "win_rate": 46.7,
+  "pf": 1.5,
   "avg_win": 2968,
-  "avg_loss": -1697,
-  "expectancy": 344
+  "avg_loss": -1729,
+  "expectancy": 463
  },
  "max_losing_streak": 4,
  "breakdown": {
