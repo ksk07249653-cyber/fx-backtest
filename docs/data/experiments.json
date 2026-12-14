@@ -11377,5 +11377,254 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "NR7高ボラにtp3.0+trail1.5は検証-124k→-148kで悪化気味、NRは全体が赤字(PF0.89)でexit調整では救えない。不採用。次はNRの時間帯絞りか本採用検証(walkforward)で判断"
+ },
+ {
+  "id": 93,
+  "time": 1797251101,
+  "title": "スクイーズに売り限定",
+  "hypothesis": "売りが買いより成績良好(analyze)。スクイーズの売買方向別は未検証",
+  "base": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー・スクイーズ（period=20 look=120／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー・スクイーズ（period=20 look=120 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 826,
+     "net": -50306,
+     "win_rate": 40.9,
+     "pf": 0.94,
+     "avg_win": 2383,
+     "avg_loss": -1754,
+     "expectancy": -61,
+     "ret_pct_per_pair": -3.59
+    },
+    "test": {
+     "n": 366,
+     "net": -791,
+     "win_rate": 42.1,
+     "pf": 1.0,
+     "avg_win": 2495,
+     "avg_loss": -1816,
+     "expectancy": -2,
+     "ret_pct_per_pair": -0.06
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 392,
+     "net": -12896,
+     "win_rate": 41.8,
+     "pf": 0.97,
+     "avg_win": 2412,
+     "avg_loss": -1792,
+     "expectancy": -33,
+     "ret_pct_per_pair": -0.92
+    },
+    "test": {
+     "n": 172,
+     "net": 9238,
+     "win_rate": 43.0,
+     "pf": 1.05,
+     "avg_win": 2521,
+     "avg_loss": -1809,
+     "expectancy": 54,
+     "ret_pct_per_pair": 0.66
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -1842,
+    "variant": -2456
+   },
+   "EURJPY": {
+    "base": 7349,
+    "variant": 13744
+   },
+   "GBPJPY": {
+    "base": -807,
+    "variant": -589
+   },
+   "AUDJPY": {
+    "base": 11611,
+    "variant": 2756
+   },
+   "EURUSD": {
+    "base": 6262,
+    "variant": 5668
+   },
+   "GBPUSD": {
+    "base": -6816,
+    "variant": -6807
+   },
+   "AUDUSD": {
+    "base": -16548,
+    "variant": -3078
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "合計では改善したが、改善したのは7ペア中4ペアだけ（5ペア以上が必要）。一部のペアの結果に頼った改善の可能性",
+  "adopted": false,
+  "lesson": "スクイーズ売り限定は両期間で赤字縮小するが改善ペア4/7で判定保留。出口を広げれば質が上がる可能性(#94)。"
+ },
+ {
+  "id": 94,
+  "time": 1797251113,
+  "title": "スクイーズ売り限定のsl2.0/tp3.0",
+  "hypothesis": "#93でスクイーズ売り限定は両期間で赤字縮小。出口を広げて質が上がるか",
+  "base": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー・スクイーズ（period=20 look=120 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー・スクイーズ（period=20 look=120 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 392,
+     "net": -12896,
+     "win_rate": 41.8,
+     "pf": 0.97,
+     "avg_win": 2412,
+     "avg_loss": -1792,
+     "expectancy": -33,
+     "ret_pct_per_pair": -0.92
+    },
+    "test": {
+     "n": 172,
+     "net": 9238,
+     "win_rate": 43.0,
+     "pf": 1.05,
+     "avg_win": 2521,
+     "avg_loss": -1809,
+     "expectancy": 54,
+     "ret_pct_per_pair": 0.66
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 378,
+     "net": 36813,
+     "win_rate": 41.8,
+     "pf": 1.09,
+     "avg_win": 2756,
+     "avg_loss": -1812,
+     "expectancy": 97,
+     "ret_pct_per_pair": 2.63
+    },
+    "test": {
+     "n": 163,
+     "net": 46083,
+     "win_rate": 45.4,
+     "pf": 1.28,
+     "avg_win": 2882,
+     "avg_loss": -1878,
+     "expectancy": 283,
+     "ret_pct_per_pair": 3.29
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -2456,
+    "variant": -1556
+   },
+   "EURJPY": {
+    "base": 13744,
+    "variant": -7922
+   },
+   "GBPJPY": {
+    "base": -589,
+    "variant": 1358
+   },
+   "AUDJPY": {
+    "base": 2756,
+    "variant": 7472
+   },
+   "EURUSD": {
+    "base": 5668,
+    "variant": 27479
+   },
+   "GBPUSD": {
+    "base": -6807,
+    "variant": 8816
+   },
+   "AUDUSD": {
+    "base": -3078,
+    "variant": 10436
+   }
+  },
+  "pairs_improved": 6,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"window\": 0}",
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中6ペアで改善",
+  "adopted": true,
+  "lesson": "スクイーズ売り限定にsl2.0/tp3.0で学習-12.9k→+36.8k・検証+9k→+46k、6/7ペア改善。gridに売り限定を追加（exitsは既存EXIT_GRIDに含まれる）。次はlook(60/240)や時間帯絞り。"
  }
 ]

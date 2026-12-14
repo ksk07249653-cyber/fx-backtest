@@ -258,7 +258,7 @@ STRATEGIES = {
     "bb_squeeze": {
         "label": "ボリンジャー・スクイーズ",
         "func": bb_squeeze,
-        "grid": _grid(period=[20, 40], look=[60, 120, 240]),
+        "grid": _grid(period=[20, 40], look=[60, 120, 240]) + [{"period": 20, "look": 120, "f_dir": "short"}],
     },
     "bollinger_reversion": {
         "label": "ボリンジャー逆張り",
