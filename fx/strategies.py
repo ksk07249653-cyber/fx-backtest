@@ -205,6 +205,22 @@ def dual_thrust(bars, n, k):
     return sig
 
 
+def nr_breakout(bars, n):
+    """NRn ブレイクアウト（Crabel）: 直前の足の値幅が過去n本で最小（狭い足）なら、
+    次の足の終値がその狭い足の高値を上抜けで買い、安値を下抜けで売り。"""
+    sig = [0] * len(bars)
+    for i in range(n + 1, len(bars)):
+        rng = [bars[j]["h"] - bars[j]["l"] for j in range(i - n, i)]
+        if rng[-1] > min(rng):
+            continue
+        nb = bars[i - 1]
+        if bars[i]["c"] > nb["h"]:
+            sig[i] = 1
+        elif bars[i]["c"] < nb["l"]:
+            sig[i] = -1
+    return sig
+
+
 def _grid(**axes):
     keys = list(axes)
     out = [{}]
@@ -264,6 +280,12 @@ STRATEGIES = {
         "label": "デュアル・スラスト",
         "func": dual_thrust,
         "grid": _grid(n=[2, 4], k=[0.3, 0.5, 0.7]) + [{"n": 4, "k": 0.5, "f_dir": "short"}, {"n": 4, "k": 0.5, "f_dir": "short", "f_vol": "high"}],
+    },
+    "nr_breakout": {
+        "label": "NRブレイクアウト",
+        "func": nr_breakout,
+        "trial": True,  # 2026-12 追加。ウォークフォワード検証で勝ったら本採用
+        "grid": [dict(n=n, **d) for n in [4, 7] for d in ({}, {"f_dir": "short"}, {"f_vol": "high"}, {"f_trend": 100})],
     },
 }
 
