@@ -1876,5 +1876,41 @@
   "balance_after": 215695,
   "run_id": 100,
   "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "rsi2_pullback",
+  "params": {
+   "trend": 200,
+   "low": 20,
+   "high": 80
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 12000,
+  "entry_t": 1797231600,
+  "entry_px": 0.65176,
+  "sl": 0.65262,
+  "tp": 0.65062,
+  "entry_atr": 0.000571063586643764,
+  "bars_held": 1,
+  "ctx": {
+   "hour": 16,
+   "session": "ロンドン",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 54,
+  "exit_t": 1797231600,
+  "exit_px": 0.65062,
+  "reason": "利確",
+  "pnl": 2211,
+  "pips": 11.4,
+  "balance_after": 217906,
+  "run_id": 104,
+  "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0）"
  }
 ]

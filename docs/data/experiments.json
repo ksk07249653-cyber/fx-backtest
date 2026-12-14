@@ -11128,5 +11128,254 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "RSI高ボラのsl2.0は両期間で悪化(学習+72k→+5k)。損切りを広げても質は上がらない。不採用。RSI系の出口調整は打ち止めで、次は別手法(bb_squeeze等)の売り限定や時間帯を試す"
+ },
+ {
+  "id": 91,
+  "time": 1797236688,
+  "title": "MAクロスのトレール1.0",
+  "hypothesis": "MAクロスのトレール1.5は改善済み。もっと狭い1.0で利を早く確保できるか",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 5,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.0
+   }
+  },
+  "base_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=5 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 4116,
+     "net": -367543,
+     "win_rate": 30.6,
+     "pf": 0.88,
+     "avg_win": 2061,
+     "avg_loss": -1037,
+     "expectancy": -89,
+     "ret_pct_per_pair": -26.25
+    },
+    "test": {
+     "n": 1678,
+     "net": 681,
+     "win_rate": 33.7,
+     "pf": 1.0,
+     "avg_win": 2314,
+     "avg_loss": -1174,
+     "expectancy": 0,
+     "ret_pct_per_pair": 0.05
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 4116,
+     "net": -359686,
+     "win_rate": 34.1,
+     "pf": 0.85,
+     "avg_win": 1506,
+     "avg_loss": -913,
+     "expectancy": -87,
+     "ret_pct_per_pair": -25.69
+    },
+    "test": {
+     "n": 1678,
+     "net": -136636,
+     "win_rate": 34.3,
+     "pf": 0.87,
+     "avg_win": 1640,
+     "avg_loss": -979,
+     "expectancy": -81,
+     "ret_pct_per_pair": -9.76
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -3263,
+    "variant": -27130
+   },
+   "EURJPY": {
+    "base": -10520,
+    "variant": -14327
+   },
+   "GBPJPY": {
+    "base": 31344,
+    "variant": -6074
+   },
+   "AUDJPY": {
+    "base": -1059,
+    "variant": -41518
+   },
+   "EURUSD": {
+    "base": 1148,
+    "variant": 197
+   },
+   "GBPUSD": {
+    "base": -33167,
+    "variant": -31556
+   },
+   "AUDUSD": {
+    "base": 16198,
+    "variant": -16228
+   }
+  },
+  "pairs_improved": 1,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"fast\": 5, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.0}, \"params\": {\"fast\": 5, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "トレール1.0は検証で-137kと大幅悪化(過去#15と同結論)。1.5維持、MAのトレール調整は打ち止め。次は別手法(rsi2_pullback)への絞り込みを試す"
+ },
+ {
+  "id": 92,
+  "time": 1797236701,
+  "title": "NRブレイクアウトにトレール",
+  "hypothesis": "ブレイクアウト系は利を伸ばすトレールが効く(MAクロスで改善済み)。NR7にtp3.0+trail1.5を適用",
+  "base": {
+   "strat": "nr_breakout",
+   "params": {
+    "n": 7,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "nr_breakout",
+   "params": {
+    "n": 7,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "NRブレイクアウト（n=7 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "NRブレイクアウト（n=7 f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 3138,
+     "net": -275567,
+     "win_rate": 38.2,
+     "pf": 0.9,
+     "avg_win": 1966,
+     "avg_loss": -1358,
+     "expectancy": -88,
+     "ret_pct_per_pair": -19.68
+    },
+    "test": {
+     "n": 1354,
+     "net": -123683,
+     "win_rate": 38.1,
+     "pf": 0.89,
+     "avg_win": 1988,
+     "avg_loss": -1372,
+     "expectancy": -91,
+     "ret_pct_per_pair": -8.83
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 3137,
+     "net": -216737,
+     "win_rate": 32.6,
+     "pf": 0.9,
+     "avg_win": 1943,
+     "avg_loss": -1044,
+     "expectancy": -69,
+     "ret_pct_per_pair": -15.48
+    },
+    "test": {
+     "n": 1358,
+     "net": -148242,
+     "win_rate": 33.0,
+     "pf": 0.85,
+     "avg_win": 1893,
+     "avg_loss": -1095,
+     "expectancy": -109,
+     "ret_pct_per_pair": -10.59
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 3704,
+    "variant": -17485
+   },
+   "EURJPY": {
+    "base": -8301,
+    "variant": -19531
+   },
+   "GBPJPY": {
+    "base": -7488,
+    "variant": -7635
+   },
+   "AUDJPY": {
+    "base": -32475,
+    "variant": -30528
+   },
+   "EURUSD": {
+    "base": -30086,
+    "variant": -21538
+   },
+   "GBPUSD": {
+    "base": -47636,
+    "variant": -36799
+   },
+   "AUDUSD": {
+    "base": -1401,
+    "variant": -14726
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"n\": 7}, \"strat\": \"nr_breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_vol\": \"high\", \"n\": 7}, \"strat\": \"nr_breakout\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "NR7高ボラにtp3.0+trail1.5は検証-124k→-148kで悪化気味、NRは全体が赤字(PF0.89)でexit調整では救えない。不採用。次はNRの時間帯絞りか本採用検証(walkforward)で判断"
  }
 ]
