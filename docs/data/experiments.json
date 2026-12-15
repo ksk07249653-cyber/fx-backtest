@@ -12128,5 +12128,130 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "スクイーズ売り限定のno_london絞りは学習+37k→+81k(PF1.44)だが検証+46k→+25kで判定保留。件数半減。不採用。次はtokyo/NY単独やlook60を試す。"
+ },
+ {
+  "id": 99,
+  "time": 1797294307,
+  "title": "スクイーズ売り限定にlook60",
+  "hypothesis": "#95でlook240は悪化。逆方向のlook60なら件数が増え検証が安定するか確認",
+  "base": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 60,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー・スクイーズ（period=20 look=120 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー・スクイーズ（period=20 look=60 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 378,
+     "net": 36908,
+     "win_rate": 41.8,
+     "pf": 1.09,
+     "avg_win": 2756,
+     "avg_loss": -1812,
+     "expectancy": 98,
+     "ret_pct_per_pair": 2.64
+    },
+    "test": {
+     "n": 163,
+     "net": 46084,
+     "win_rate": 45.4,
+     "pf": 1.28,
+     "avg_win": 2882,
+     "avg_loss": -1878,
+     "expectancy": 283,
+     "ret_pct_per_pair": 3.29
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 618,
+     "net": 53803,
+     "win_rate": 41.7,
+     "pf": 1.08,
+     "avg_win": 2777,
+     "avg_loss": -1841,
+     "expectancy": 87,
+     "ret_pct_per_pair": 3.84
+    },
+    "test": {
+     "n": 280,
+     "net": 30331,
+     "win_rate": 41.8,
+     "pf": 1.1,
+     "avg_win": 2812,
+     "avg_loss": -1833,
+     "expectancy": 108,
+     "ret_pct_per_pair": 2.17
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -1556,
+    "variant": -5576
+   },
+   "EURJPY": {
+    "base": -7922,
+    "variant": -9249
+   },
+   "GBPJPY": {
+    "base": 1358,
+    "variant": 5795
+   },
+   "AUDJPY": {
+    "base": 7473,
+    "variant": 16535
+   },
+   "EURUSD": {
+    "base": 27479,
+    "variant": 19747
+   },
+   "GBPUSD": {
+    "base": 8816,
+    "variant": -13831
+   },
+   "AUDUSD": {
+    "base": 10436,
+    "variant": 16910
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"look\": 60, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "look60は件数が約1.7倍になるが検証+46k→+30k・PF1.28→1.10で、学習のみ改善の判定保留。look120維持。squeezeのlook調整は打ち止め。次は時間帯(tokyo/NY単独)かボリンジャー逆張りの売り買い別を試す。"
  }
 ]
