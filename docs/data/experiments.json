@@ -12503,5 +12503,257 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "ボリンジャー高ボラのNY限定は件数4割減、両期間で損益悪化(PFは上がるが総額減)。時間帯絞りは不採用。次は通貨ペア別の弱点(AUDJPY/AUDUSD)を診断。"
+ },
+ {
+  "id": 102,
+  "time": 1797323092,
+  "title": "RSI2押し目にロンドン除外",
+  "hypothesis": "analyzeでロンドンがPF0.67と最悪。RSI2でno_londonを未試験なので検証",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_session": "no_london"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_london／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 4568,
+     "net": -74476,
+     "win_rate": 42.8,
+     "pf": 0.99,
+     "avg_win": 2630,
+     "avg_loss": -1995,
+     "expectancy": -16,
+     "ret_pct_per_pair": -5.32
+    },
+    "test": {
+     "n": 1874,
+     "net": -161030,
+     "win_rate": 40.8,
+     "pf": 0.92,
+     "avg_win": 2272,
+     "avg_loss": -1709,
+     "expectancy": -86,
+     "ret_pct_per_pair": -11.5
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 3246,
+     "net": -99392,
+     "win_rate": 42.4,
+     "pf": 0.97,
+     "avg_win": 2573,
+     "avg_loss": -1949,
+     "expectancy": -31,
+     "ret_pct_per_pair": -7.1
+    },
+    "test": {
+     "n": 1412,
+     "net": -88757,
+     "win_rate": 41.3,
+     "pf": 0.94,
+     "avg_win": 2395,
+     "avg_loss": -1791,
+     "expectancy": -63,
+     "ret_pct_per_pair": -6.34
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -41165,
+    "variant": -12867
+   },
+   "EURJPY": {
+    "base": -56869,
+    "variant": -65446
+   },
+   "GBPJPY": {
+    "base": -35908,
+    "variant": -30129
+   },
+   "AUDJPY": {
+    "base": -38274,
+    "variant": -23507
+   },
+   "EURUSD": {
+    "base": -39973,
+    "variant": -13219
+   },
+   "GBPUSD": {
+    "base": 3224,
+    "variant": 18538
+   },
+   "AUDUSD": {
+    "base": 47935,
+    "variant": 37873
+   }
+  },
+  "pairs_improved": 5,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_session\": \"no_london\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "RSI2のno_londonは検証で赤字が-161k→-89kに縮むが学習は悪化で判定保留。RSI2は全体で赤字、時間帯では救えない。次はAUDUSDなど通貨別限定か別の決済を試す。"
+ },
+ {
+  "id": 103,
+  "time": 1797323093,
+  "title": "ボリンジャー高ボラ(sl2/tp3)にトレンド100",
+  "hypothesis": "トレンド逆行が-2,940円。sl2/tp3構成でf_trend=100は未試験",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high",
+    "f_trend": 100
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high f_trend=100／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2301,
+     "net": 116693,
+     "win_rate": 43.7,
+     "pf": 1.05,
+     "avg_win": 2492,
+     "avg_loss": -1842,
+     "expectancy": 51,
+     "ret_pct_per_pair": 8.34
+    },
+    "test": {
+     "n": 918,
+     "net": 155649,
+     "win_rate": 46.1,
+     "pf": 1.16,
+     "avg_win": 2602,
+     "avg_loss": -1909,
+     "expectancy": 170,
+     "ret_pct_per_pair": 11.12
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 966,
+     "net": -5077,
+     "win_rate": 41.0,
+     "pf": 1.0,
+     "avg_win": 2593,
+     "avg_loss": -1811,
+     "expectancy": -5,
+     "ret_pct_per_pair": -0.36
+    },
+    "test": {
+     "n": 419,
+     "net": 34367,
+     "win_rate": 43.2,
+     "pf": 1.08,
+     "avg_win": 2575,
+     "avg_loss": -1814,
+     "expectancy": 82,
+     "ret_pct_per_pair": 2.45
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 10294,
+    "variant": -6587
+   },
+   "EURJPY": {
+    "base": 10634,
+    "variant": -4581
+   },
+   "GBPJPY": {
+    "base": 35839,
+    "variant": 18296
+   },
+   "AUDJPY": {
+    "base": -28245,
+    "variant": -9325
+   },
+   "EURUSD": {
+    "base": 91888,
+    "variant": 27918
+   },
+   "GBPUSD": {
+    "base": 16945,
+    "variant": 6505
+   },
+   "AUDUSD": {
+    "base": 18294,
+    "variant": 2141
+   }
+  },
+  "pairs_improved": 1,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_trend\": 100, \"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラにf_trend=100は件数半減し両期間で損益悪化。トレンド絞りは不採用で打ち止め。次は通貨ペア別(AUDJPY)の弱点診断。"
  }
 ]
