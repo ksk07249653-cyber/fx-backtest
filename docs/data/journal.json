@@ -76,5 +76,11 @@
   "title": "NRブレイクアウト（試験中）",
   "body": "Crabel流NR4/NR7: 直前足の値幅が過去n本で最小のとき、次の足の終値が高値上抜け→買い/安値下抜け→売り。1時間足OHLCのみで検証可。出典: theforexgeek.com/nr7-trading-strategy 等。trialで追加、次回以降walkforward.pyで本採用を検証。",
   "adopted": false
+ },
+ {
+  "time": 1797309490,
+  "title": "NRブレイクアウトの本採用を見送り",
+  "body": "ウォークフォワード52週: 入れた場合 +38,986円(26/52週・最大落ち込み58,218円) / 入れない場合 +95,385円(30/52週・40,674円)で悪化。試験中のまま。次はf_dir=short・f_vol=highなど絞り込みを実験で改良してから再検証。",
+  "adopted": false
  }
 ]
