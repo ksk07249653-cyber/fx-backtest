@@ -12755,5 +12755,253 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "ボリンジャー高ボラにf_trend=100は件数半減し両期間で損益悪化。トレンド絞りは不採用で打ち止め。次は通貨ペア別(AUDJPY)の弱点診断。"
+ },
+ {
+  "id": 104,
+  "time": 1797337496,
+  "title": "デュアルスラスト(n2,k0.5)に高ボラ限定",
+  "hypothesis": "AUDJPY採用のDT。ブレイクアウト系は高ボラで偽ブレイクが減るか",
+  "base": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 2,
+    "k": 0.5
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 2,
+    "k": 0.5,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "デュアル・スラスト（n=2 k=0.5／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "デュアル・スラスト（n=2 k=0.5 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2349,
+     "net": -25035,
+     "win_rate": 39.3,
+     "pf": 0.99,
+     "avg_win": 2661,
+     "avg_loss": -1737,
+     "expectancy": -11,
+     "ret_pct_per_pair": -1.79
+    },
+    "test": {
+     "n": 1005,
+     "net": -5233,
+     "win_rate": 39.2,
+     "pf": 0.99,
+     "avg_win": 2614,
+     "avg_loss": -1694,
+     "expectancy": -5,
+     "ret_pct_per_pair": -0.37
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1374,
+     "net": -64867,
+     "win_rate": 38.8,
+     "pf": 0.95,
+     "avg_win": 2564,
+     "avg_loss": -1702,
+     "expectancy": -47,
+     "ret_pct_per_pair": -4.63
+    },
+    "test": {
+     "n": 546,
+     "net": -40296,
+     "win_rate": 38.3,
+     "pf": 0.93,
+     "avg_win": 2573,
+     "avg_loss": -1715,
+     "expectancy": -74,
+     "ret_pct_per_pair": -2.88
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -21163,
+    "variant": -21596
+   },
+   "EURJPY": {
+    "base": -6010,
+    "variant": 9181
+   },
+   "GBPJPY": {
+    "base": -26835,
+    "variant": -22730
+   },
+   "AUDJPY": {
+    "base": 89982,
+    "variant": 41628
+   },
+   "EURUSD": {
+    "base": -11551,
+    "variant": 6570
+   },
+   "GBPUSD": {
+    "base": -3033,
+    "variant": -32868
+   },
+   "AUDUSD": {
+    "base": -26623,
+    "variant": -20481
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"k\": 0.5, \"n\": 2}, \"strat\": \"dual_thrust\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 0.5, \"n\": 2}, \"strat\": \"dual_thrust\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "DTの高ボラ限定は件数4割減で両期間悪化(検証-5k→-40k)。DTは件数が必要で絞り込み不向き。次は時間帯でなくAUDJPY以外での弱点診断か決済(sl/tp)の別組み合わせを試す。"
+ },
+ {
+  "id": 105,
+  "time": 1797337497,
+  "title": "デュアルスラスト(n2,k0.5)にトレール1.5",
+  "hypothesis": "ブレイクアウト系は伸びる時に伸びるのでトレールで利益を伸ばせるか",
+  "base": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 2,
+    "k": 0.5
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 2,
+    "k": 0.5
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "デュアル・スラスト（n=2 k=0.5／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "デュアル・スラスト（n=2 k=0.5／損切りATR×2.0・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2349,
+     "net": -25035,
+     "win_rate": 39.3,
+     "pf": 0.99,
+     "avg_win": 2661,
+     "avg_loss": -1737,
+     "expectancy": -11,
+     "ret_pct_per_pair": -1.79
+    },
+    "test": {
+     "n": 1005,
+     "net": -5233,
+     "win_rate": 39.2,
+     "pf": 0.99,
+     "avg_win": 2614,
+     "avg_loss": -1694,
+     "expectancy": -5,
+     "ret_pct_per_pair": -0.37
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2667,
+     "net": -153131,
+     "win_rate": 36.3,
+     "pf": 0.91,
+     "avg_win": 1639,
+     "avg_loss": -1024,
+     "expectancy": -57,
+     "ret_pct_per_pair": -10.94
+    },
+    "test": {
+     "n": 1144,
+     "net": -51065,
+     "win_rate": 35.6,
+     "pf": 0.93,
+     "avg_win": 1745,
+     "avg_loss": -1033,
+     "expectancy": -45,
+     "ret_pct_per_pair": -3.65
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -21163,
+    "variant": -26497
+   },
+   "EURJPY": {
+    "base": -6010,
+    "variant": -13928
+   },
+   "GBPJPY": {
+    "base": -26835,
+    "variant": -16451
+   },
+   "AUDJPY": {
+    "base": 89982,
+    "variant": 33538
+   },
+   "EURUSD": {
+    "base": -11551,
+    "variant": -13573
+   },
+   "GBPUSD": {
+    "base": -3033,
+    "variant": -5938
+   },
+   "AUDUSD": {
+    "base": -26623,
+    "variant": -8216
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"k\": 0.5, \"n\": 2}, \"strat\": \"dual_thrust\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"k\": 0.5, \"n\": 2}, \"strat\": \"dual_thrust\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "DTにtrail1.5は両期間で悪化(学習-25k→-153k)。ブレイクアウト系でもトレールは不採用。DTの決済調整は打ち止め。次は新しい種類(別手法のf_dir/時間帯)を試す。"
  }
 ]
