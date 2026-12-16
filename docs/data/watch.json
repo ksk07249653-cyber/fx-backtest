@@ -99,6 +99,28 @@
    ],
    "level": "high",
    "reason": "日銀 金融政策決定会合 12/18 結果発表（昼前後JST、報道: FXStreet 12/14・ザイFX）。利上げ観測と介入警戒が重なる"
+  },
+  {
+   "id": 10,
+   "made": 1797409552,
+   "from": 1797505200,
+   "until": 1797516000,
+   "cur": [
+    "GBP"
+   ],
+   "level": "high",
+   "reason": "BoE 政策金利発表 12:00 UTC（Super Thursday、各社カレンダー）。英CPI軟調でも利上げ観測"
+  },
+  {
+   "id": 11,
+   "made": 1797409552,
+   "from": 1797509700,
+   "until": 1797520500,
+   "cur": [
+    "EUR"
+   ],
+   "level": "high",
+   "reason": "ECB 政策金利発表 13:15 UTC・会見 13:45 UTC（各社カレンダー）"
   }
  ],
  "enforce": false,

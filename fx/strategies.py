@@ -221,6 +221,24 @@ def nr_breakout(bars, n):
     return sig
 
 
+def inside_bar_breakout(bars, n):
+    """インサイドバー・ブレイクアウト: 直前の足が、その前の足の高値安値の内側に収まる（値幅が縮小）状態で、
+    かつ直前の足が過去n本の平均値幅より小さいとき、今の足の終値が直前の足の高値を上抜けで買い、安値を下抜けで売り。"""
+    sig = [0] * len(bars)
+    for i in range(n + 2, len(bars)):
+        pb, ppb = bars[i - 1], bars[i - 2]
+        if not (pb["h"] <= ppb["h"] and pb["l"] >= ppb["l"]):
+            continue
+        avg = sum(bars[j]["h"] - bars[j]["l"] for j in range(i - 1 - n, i - 1)) / n
+        if pb["h"] - pb["l"] > avg:
+            continue
+        if bars[i]["c"] > pb["h"]:
+            sig[i] = 1
+        elif bars[i]["c"] < pb["l"]:
+            sig[i] = -1
+    return sig
+
+
 def _grid(**axes):
     keys = list(axes)
     out = [{}]
@@ -286,6 +304,12 @@ STRATEGIES = {
         "func": nr_breakout,
         "trial": True,  # 2026-12 追加。ウォークフォワード検証で勝ったら本採用
         "grid": [dict(n=n, **d) for n in [4, 7] for d in ({}, {"f_dir": "short"}, {"f_vol": "high"}, {"f_trend": 100})],
+    },
+    "inside_bar": {
+        "label": "インサイドバー・ブレイクアウト",
+        "func": inside_bar_breakout,
+        "trial": True,  # 2026-12-16 追加。ウォークフォワード検証で勝ったら本採用
+        "grid": [dict(n=n, **d) for n in [5, 10] for d in ({}, {"f_dir": "short"}, {"f_vol": "high"}, {"f_trend": 100})],
     },
 }
 

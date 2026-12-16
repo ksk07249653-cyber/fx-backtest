@@ -14013,5 +14013,260 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "MAクロス(10,30)のf_trend=200は学習の赤字が縮むが検証-27k→-45kで判定保留。MAクロスは赤字傾向でトレンド絞りでも救えない。次はMA以外の手法を優先。"
+ },
+ {
+  "id": 114,
+  "time": 1797409521,
+  "title": "RSI逆張り高ボラにトレンド200順張り",
+  "hypothesis": "トレンド方向のエントリーはPF2.06、逆行はPF0.89。RSI逆張り高ボラにf_trend=200を足すと逆行の負けが減ると考える",
+  "base": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high",
+    "f_trend": 200
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high f_trend=200／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 989,
+     "net": 54727,
+     "win_rate": 44.2,
+     "pf": 1.05,
+     "avg_win": 2484,
+     "avg_loss": -1867,
+     "expectancy": 55,
+     "ret_pct_per_pair": 3.91
+    },
+    "test": {
+     "n": 374,
+     "net": 54335,
+     "win_rate": 45.5,
+     "pf": 1.15,
+     "avg_win": 2508,
+     "avg_loss": -1824,
+     "expectancy": 145,
+     "ret_pct_per_pair": 3.88
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 226,
+     "net": 266,
+     "win_rate": 42.5,
+     "pf": 1.0,
+     "avg_win": 2420,
+     "avg_loss": -1785,
+     "expectancy": 1,
+     "ret_pct_per_pair": 0.02
+    },
+    "test": {
+     "n": 89,
+     "net": 26154,
+     "win_rate": 49.4,
+     "pf": 1.32,
+     "avg_win": 2438,
+     "avg_loss": -1802,
+     "expectancy": 294,
+     "ret_pct_per_pair": 1.87
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 8399,
+    "variant": 1647
+   },
+   "EURJPY": {
+    "base": -5926,
+    "variant": 2231
+   },
+   "GBPJPY": {
+    "base": -27080,
+    "variant": 1910
+   },
+   "AUDJPY": {
+    "base": -2900,
+    "variant": -7787
+   },
+   "EURUSD": {
+    "base": 54219,
+    "variant": 25567
+   },
+   "GBPUSD": {
+    "base": 2281,
+    "variant": -170
+   },
+   "AUDUSD": {
+    "base": 25342,
+    "variant": 2756
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_trend\": 200, \"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "RSI逆張り高ボラにf_trend=200は件数が1/4になり学習+54k→+0.3k・検証+54k→+26kで悪化。トレンド順張り絞りはRSI逆張りでも不採用。次はdual_thrustやbreakoutの別軸を試す"
+ },
+ {
+  "id": 115,
+  "time": 1797409527,
+  "title": "ブレイクアウト(60)に高ボラ+売り限定",
+  "hypothesis": "実トレードでブレイクアウトはPF0.75。gridにf_dir=short+f_vol=highはあるが60本版のexit違いで売り優位が効くか確認。sl2/tp3の決済で損切り多発を減らす",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 60,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 60,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=60 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ブレイクアウト（lookback=60 f_dir=short f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 862,
+     "net": -105110,
+     "win_rate": 40.4,
+     "pf": 0.89,
+     "avg_win": 2395,
+     "avg_loss": -1826,
+     "expectancy": -122,
+     "ret_pct_per_pair": -7.51
+    },
+    "test": {
+     "n": 409,
+     "net": 27982,
+     "win_rate": 44.7,
+     "pf": 1.07,
+     "avg_win": 2397,
+     "avg_loss": -1818,
+     "expectancy": 68,
+     "ret_pct_per_pair": 2.0
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 705,
+     "net": -170340,
+     "win_rate": 35.0,
+     "pf": 0.78,
+     "avg_win": 2467,
+     "avg_loss": -1702,
+     "expectancy": -242,
+     "ret_pct_per_pair": -12.17
+    },
+    "test": {
+     "n": 334,
+     "net": 35137,
+     "win_rate": 42.2,
+     "pf": 1.1,
+     "avg_win": 2679,
+     "avg_loss": -1775,
+     "expectancy": 105,
+     "ret_pct_per_pair": 2.51
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -7692,
+    "variant": -9352
+   },
+   "EURJPY": {
+    "base": 20551,
+    "variant": 2481
+   },
+   "GBPJPY": {
+    "base": 16953,
+    "variant": -211
+   },
+   "AUDJPY": {
+    "base": 5734,
+    "variant": 17416
+   },
+   "EURUSD": {
+    "base": -4144,
+    "variant": 13434
+   },
+   "GBPUSD": {
+    "base": 5963,
+    "variant": 13524
+   },
+   "AUDUSD": {
+    "base": -9383,
+    "variant": -2155
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 60}, \"strat\": \"breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 60}, \"strat\": \"breakout\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "ブレイクアウト(60,売り,高ボラ)のsl2/tp3は学習-105k→-170kで悪化、検証のみ微改善で判定保留。ブレイクアウトは学習期間で赤字が続くため決済調整は不要。次はブレイクアウト以外の手法を優先"
  }
 ]
