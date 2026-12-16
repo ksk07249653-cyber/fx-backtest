@@ -14643,5 +14643,130 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "RSI2押し目の低ボラ限定は学習のみ改善(-63k→+7k)、検証-139k→-235kで悪化寄り・判定保留。ボラ絞りはRSI2では不採用。RSI2は別軸(exit側・時間帯)かそれ以外の手法を優先。"
+ },
+ {
+  "id": 119,
+  "time": 1797452707,
+  "title": "インサイドバー売り高ボラにsl2/tp3",
+  "hypothesis": "インサイドバー売り限定+高ボラは赤字が縮んだが依然マイナス(#116)。決済を広げて利を伸ばす",
+  "base": {
+   "strat": "inside_bar",
+   "params": {
+    "n": 10,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "inside_bar",
+   "params": {
+    "n": 10,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "インサイドバー・ブレイクアウト（n=10 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "インサイドバー・ブレイクアウト（n=10 f_dir=short f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1244,
+     "net": -231407,
+     "win_rate": 38.6,
+     "pf": 0.82,
+     "avg_win": 2170,
+     "avg_loss": -1666,
+     "expectancy": -186,
+     "ret_pct_per_pair": -16.53
+    },
+    "test": {
+     "n": 509,
+     "net": -54731,
+     "win_rate": 39.9,
+     "pf": 0.9,
+     "avg_win": 2408,
+     "avg_loss": -1776,
+     "expectancy": -108,
+     "ret_pct_per_pair": -3.91
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1133,
+     "net": -221311,
+     "win_rate": 35.7,
+     "pf": 0.81,
+     "avg_win": 2364,
+     "avg_loss": -1614,
+     "expectancy": -195,
+     "ret_pct_per_pair": -15.81
+    },
+    "test": {
+     "n": 456,
+     "net": -43483,
+     "win_rate": 37.3,
+     "pf": 0.91,
+     "avg_win": 2632,
+     "avg_loss": -1717,
+     "expectancy": -95,
+     "ret_pct_per_pair": -3.11
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -31204,
+    "variant": -25635
+   },
+   "EURJPY": {
+    "base": -21203,
+    "variant": -24383
+   },
+   "GBPJPY": {
+    "base": -1470,
+    "variant": -11447
+   },
+   "AUDJPY": {
+    "base": 5163,
+    "variant": 986
+   },
+   "EURUSD": {
+    "base": -20908,
+    "variant": -930
+   },
+   "GBPUSD": {
+    "base": -31627,
+    "variant": -28769
+   },
+   "AUDUSD": {
+    "base": 46518,
+    "variant": 46695
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"n\": 10}, \"strat\": \"inside_bar\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"n\": 10}, \"strat\": \"inside_bar\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "合計では改善したが、改善したのは7ペア中4ペアだけ（5ペア以上が必要）。一部のペアの結果に頼った改善の可能性",
+  "adopted": false,
+  "lesson": "インサイドバー売り+高ボラのsl2/tp3は両期間で赤字が縮むが4/7ペアのみで判定保留、依然マイナス(PF0.91)。インサイドバーは決済調整では稼げない。次はRSI逆張り高ボラのsl1.0/tp1.5など逆方向、または別手法を優先。"
  }
 ]
