@@ -309,7 +309,7 @@ STRATEGIES = {
         "label": "インサイドバー・ブレイクアウト",
         "func": inside_bar_breakout,
         "trial": True,  # 2026-12-16 追加。ウォークフォワード検証で勝ったら本採用
-        "grid": [dict(n=n, **d) for n in [5, 10] for d in ({}, {"f_dir": "short"}, {"f_vol": "high"}, {"f_trend": 100})],
+        "grid": [dict(n=n, **d) for n in [5, 10] for d in ({}, {"f_dir": "short"}, {"f_vol": "high"}, {"f_trend": 100}, {"f_dir": "short", "f_vol": "high"})],
     },
 }
 

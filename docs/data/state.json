@@ -5,13 +5,13 @@
  "balance": 218524,
  "positions": {},
  "last_t": {
-  "USDJPY": 1797404400,
-  "EURJPY": 1797404400,
-  "GBPJPY": 1797404400,
-  "AUDJPY": 1797404400,
-  "EURUSD": 1797404400,
-  "GBPUSD": 1797404400,
-  "AUDUSD": 1797404400
+  "USDJPY": 1797418800,
+  "EURJPY": 1797418800,
+  "GBPJPY": 1797418800,
+  "AUDJPY": 1797418800,
+  "EURUSD": 1797418800,
+  "GBPUSD": 1797418800,
+  "AUDUSD": 1797418800
  },
  "active": [
   {
@@ -29,9 +29,9 @@
    },
    "key": "EURUSD|bollinger_reversion|f_vol=high,k=2.0,period=20|sl_atr=2.0/tp_atr=3.0",
    "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
-   "score": 27.77,
-   "dsr": 0.335,
-   "pbo": 0.139,
+   "score": 28.53,
+   "dsr": 0.363,
+   "pbo": 0.143,
    "long": {
     "trades": 491,
     "net": 93130,
@@ -58,8 +58,8 @@
    "key": "GBPJPY|ma_cross|fast=10,slow=30|sl_atr=1.5/tp_atr=3.0/trail_atr=1.5",
    "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
    "score": 26.37,
-   "dsr": 0.352,
-   "pbo": 0.163,
+   "dsr": 0.36,
+   "pbo": 0.171,
    "long": {
     "trades": 586,
     "net": -60896,
@@ -85,16 +85,16 @@
    },
    "key": "AUDUSD|rsi2_pullback|high=80,low=20,trend=200|sl_atr=1.5/tp_atr=2.0",
    "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0）",
-   "score": 25.47,
-   "dsr": 0.142,
-   "pbo": 0.46,
+   "score": 23.61,
+   "dsr": 0.128,
+   "pbo": 0.448,
    "long": {
-    "trades": 972,
-    "net": 69820,
-    "ret_pct": 34.91,
+    "trades": 976,
+    "net": 69444,
+    "ret_pct": 34.72,
     "win_rate": 44.5,
     "pf": 1.07,
-    "max_dd_pct": 35.16,
+    "max_dd_pct": 35.71,
     "days": 1021
    }
   },
@@ -114,7 +114,7 @@
    "key": "USDJPY|bollinger_reversion|f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
    "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
    "score": 18.57,
-   "dsr": 0.311,
+   "dsr": 0.318,
    "pbo": 0.329,
    "long": {
     "trades": 252,
@@ -128,6 +128,6 @@
   }
  ],
  "next_trade_id": 57,
- "run_count": 116,
- "updated": 1797409487
+ "run_count": 117,
+ "updated": 1797423889
 }
