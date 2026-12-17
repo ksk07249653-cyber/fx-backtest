@@ -15402,5 +15402,133 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "MA(10,30)売り限定+東京除外も学習のみ改善、検証+57k→+14kで判定保留。時間帯絞りはMAでも不採用。次はRSI2押し目の組み合わせ(売り+東京除外)を試す。"
+ },
+ {
+  "id": 125,
+  "time": 1797510297,
+  "title": "RSI2押し目に売り限定+東京除外",
+  "hypothesis": "RSI2押し目は東京除外で改善済み(#122)。全体で売りがPF2.19・買いPF0.73と非対称なため、売り限定を重ねると買い側の負けが消えるはず",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_session": "no_tokyo",
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 3845,
+     "net": -31529,
+     "win_rate": 43.1,
+     "pf": 0.99,
+     "avg_win": 2576,
+     "avg_loss": -1966,
+     "expectancy": -8,
+     "ret_pct_per_pair": -2.25
+    },
+    "test": {
+     "n": 1596,
+     "net": -145396,
+     "win_rate": 40.5,
+     "pf": 0.91,
+     "avg_win": 2266,
+     "avg_loss": -1694,
+     "expectancy": -91,
+     "ret_pct_per_pair": -10.39
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1683,
+     "net": -121879,
+     "win_rate": 41.7,
+     "pf": 0.93,
+     "avg_win": 2440,
+     "avg_loss": -1870,
+     "expectancy": -72,
+     "ret_pct_per_pair": -8.71
+    },
+    "test": {
+     "n": 753,
+     "net": -24014,
+     "win_rate": 41.8,
+     "pf": 0.97,
+     "avg_win": 2425,
+     "avg_loss": -1799,
+     "expectancy": -32,
+     "ret_pct_per_pair": -1.72
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -17910,
+    "variant": -35561
+   },
+   "EURJPY": {
+    "base": -57886,
+    "variant": -34383
+   },
+   "GBPJPY": {
+    "base": -39023,
+    "variant": -15068
+   },
+   "AUDJPY": {
+    "base": -37108,
+    "variant": -1557
+   },
+   "EURUSD": {
+    "base": -35027,
+    "variant": -14338
+   },
+   "GBPUSD": {
+    "base": 11062,
+    "variant": 20753
+   },
+   "AUDUSD": {
+    "base": 30496,
+    "variant": 56140
+   }
+  },
+  "pairs_improved": 6,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_session\": \"no_tokyo\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"f_session\": \"no_tokyo\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "RSI2押し目の売り限定+東京除外は検証期間のみ改善(-145k→-24k)、学習-31k→-122k悪化で判定保留。RSI2は売り買いの絞りでも稼げず不採用。RSI2の絞り込みは打ち止め、次はボリンジャーの時間帯(no_london)や別手法を試す。"
  }
 ]

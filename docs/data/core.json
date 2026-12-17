@@ -1,5 +1,5 @@
 {
- "updated": 1797495885,
+ "updated": 1797510279,
  "started": 1796747070,
  "initial_balance": 200000,
  "balance": 199779,
@@ -61,7 +61,7 @@
   }
  ],
  "compare": {
-  "days": 8.7,
+  "days": 8.8,
   "core": {
    "n": 10,
    "net": -221,
@@ -69,10 +69,10 @@
    "ret_pct": -0.11
   },
   "main": {
-   "n": 14,
-   "net": 3431,
-   "pf": 1.25,
-   "ret_pct": 1.72
+   "n": 15,
+   "net": 6543,
+   "pf": 1.47,
+   "ret_pct": 3.27
   }
  },
  "promoted": null,

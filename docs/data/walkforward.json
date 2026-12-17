@@ -73,5 +73,30 @@
   },
   "verdict": "悪化",
   "reason": "損益が減った"
+ },
+ {
+  "id": 4,
+  "time": 1797510296,
+  "mode": "candidate",
+  "strategy": "inside_bar",
+  "label": "インサイドバー・ブレイクアウト",
+  "weeks": 52,
+  "window_days": 180,
+  "with": {
+   "pnl": 87172,
+   "trades": 696,
+   "weeks_pos": 30,
+   "weeks": 52,
+   "max_dd": 45236
+  },
+  "without": {
+   "pnl": 118664,
+   "trades": 675,
+   "weeks_pos": 30,
+   "weeks": 52,
+   "max_dd": 32248
+  },
+  "verdict": "悪化",
+  "reason": "損益が減った"
  }
 ]
