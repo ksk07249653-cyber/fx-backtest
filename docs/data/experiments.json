@@ -15146,5 +15146,261 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中5ペアで改善",
   "adopted": true,
   "lesson": "RSI2押し目の東京除外は学習・検証とも改善(検証-149k→-136k, 5/7ペア)。ただし依然赤字(PF0.91)で質は低い。gridに候補追加し次回総当たりで競争させる。RSI2は別軸(決済・他時間帯)より他手法の改良を優先。"
+ },
+ {
+  "id": 123,
+  "time": 1797495915,
+  "title": "MA(10,30)売り限定に高ボラ",
+  "hypothesis": "売り限定が改善済み。実トレードで低ボラはPF0.7なので高ボラ併用でさらに質が上がるか",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=10 slow=30 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1399,
+     "net": -124614,
+     "win_rate": 32.7,
+     "pf": 0.9,
+     "avg_win": 2396,
+     "avg_loss": -1295,
+     "expectancy": -89,
+     "ret_pct_per_pair": -8.9
+    },
+    "test": {
+     "n": 578,
+     "net": 57723,
+     "win_rate": 36.0,
+     "pf": 1.12,
+     "avg_win": 2603,
+     "avg_loss": -1307,
+     "expectancy": 100,
+     "ret_pct_per_pair": 4.12
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 656,
+     "net": -63582,
+     "win_rate": 33.5,
+     "pf": 0.89,
+     "avg_win": 2300,
+     "avg_loss": -1306,
+     "expectancy": -97,
+     "ret_pct_per_pair": -4.54
+    },
+    "test": {
+     "n": 230,
+     "net": 25247,
+     "win_rate": 35.7,
+     "pf": 1.13,
+     "avg_win": 2713,
+     "avg_loss": -1333,
+     "expectancy": 110,
+     "ret_pct_per_pair": 1.8
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -20216,
+    "variant": -6149
+   },
+   "EURJPY": {
+    "base": 7548,
+    "variant": 1325
+   },
+   "GBPJPY": {
+    "base": 55905,
+    "variant": 11324
+   },
+   "AUDJPY": {
+    "base": 6042,
+    "variant": -190
+   },
+   "EURUSD": {
+    "base": 17436,
+    "variant": 5598
+   },
+   "GBPUSD": {
+    "base": -1358,
+    "variant": 282
+   },
+   "AUDUSD": {
+    "base": -7634,
+    "variant": 13057
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "MA(10,30)売り限定+高ボラは学習赤字が縮むが検証+57k→+25kに減り判定保留。不採用。MAの絞り込みは打ち止め、次はRSI2押し目の売り限定+東京除外や別手法の診断。"
+ },
+ {
+  "id": 124,
+  "time": 1797495916,
+  "title": "MA(10,30)売り限定に東京除外",
+  "hypothesis": "RSI2で東京除外が効いた。売り限定MAでも時間帯を絞ると改善するか",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_dir": "short",
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=10 slow=30 f_dir=short f_session=no_tokyo／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1399,
+     "net": -124614,
+     "win_rate": 32.7,
+     "pf": 0.9,
+     "avg_win": 2396,
+     "avg_loss": -1295,
+     "expectancy": -89,
+     "ret_pct_per_pair": -8.9
+    },
+    "test": {
+     "n": 578,
+     "net": 57723,
+     "win_rate": 36.0,
+     "pf": 1.12,
+     "avg_win": 2603,
+     "avg_loss": -1307,
+     "expectancy": 100,
+     "ret_pct_per_pair": 4.12
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1095,
+     "net": -69990,
+     "win_rate": 33.3,
+     "pf": 0.93,
+     "avg_win": 2533,
+     "avg_loss": -1363,
+     "expectancy": -64,
+     "ret_pct_per_pair": -5.0
+    },
+    "test": {
+     "n": 439,
+     "net": 14625,
+     "win_rate": 35.8,
+     "pf": 1.04,
+     "avg_win": 2514,
+     "avg_loss": -1348,
+     "expectancy": 33,
+     "ret_pct_per_pair": 1.04
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -20216,
+    "variant": -11823
+   },
+   "EURJPY": {
+    "base": 7548,
+    "variant": -2479
+   },
+   "GBPJPY": {
+    "base": 55905,
+    "variant": 26458
+   },
+   "AUDJPY": {
+    "base": 6042,
+    "variant": 2049
+   },
+   "EURUSD": {
+    "base": 17436,
+    "variant": 5797
+   },
+   "GBPUSD": {
+    "base": -1358,
+    "variant": 3292
+   },
+   "AUDUSD": {
+    "base": -7634,
+    "variant": -8669
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_session\": \"no_tokyo\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "MA(10,30)売り限定+東京除外も学習のみ改善、検証+57k→+14kで判定保留。時間帯絞りはMAでも不採用。次はRSI2押し目の組み合わせ(売り+東京除外)を試す。"
  }
 ]
