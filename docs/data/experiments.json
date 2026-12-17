@@ -14768,5 +14768,257 @@
   "verdict_reason": "合計では改善したが、改善したのは7ペア中4ペアだけ（5ペア以上が必要）。一部のペアの結果に頼った改善の可能性",
   "adopted": false,
   "lesson": "インサイドバー売り+高ボラのsl2/tp3は両期間で赤字が縮むが4/7ペアのみで判定保留、依然マイナス(PF0.91)。インサイドバーは決済調整では稼げない。次はRSI逆張り高ボラのsl1.0/tp1.5など逆方向、または別手法を優先。"
+ },
+ {
+  "id": 120,
+  "time": 1797467128,
+  "title": "ボリンジャー高ボラにf_sma200",
+  "hypothesis": "ボリンジャー高ボラの負けトレードは逆行が多い可能性。SMA200の方向にだけ入ると質が上がるか（f_smaはボリンジャーで未検証）",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high",
+    "f_sma": 200
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high f_sma=200／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2294,
+     "net": 152303,
+     "win_rate": 44.0,
+     "pf": 1.06,
+     "avg_win": 2516,
+     "avg_loss": -1857,
+     "expectancy": 66,
+     "ret_pct_per_pair": 10.88
+    },
+    "test": {
+     "n": 912,
+     "net": 142561,
+     "win_rate": 45.9,
+     "pf": 1.15,
+     "avg_win": 2569,
+     "avg_loss": -1894,
+     "expectancy": 156,
+     "ret_pct_per_pair": 10.18
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 688,
+     "net": 22733,
+     "win_rate": 40.7,
+     "pf": 1.03,
+     "avg_win": 2800,
+     "avg_loss": -1866,
+     "expectancy": 33,
+     "ret_pct_per_pair": 1.62
+    },
+    "test": {
+     "n": 277,
+     "net": -7461,
+     "win_rate": 40.1,
+     "pf": 0.98,
+     "avg_win": 2632,
+     "avg_loss": -1805,
+     "expectancy": -27,
+     "ret_pct_per_pair": -0.53
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 10292,
+    "variant": -4874
+   },
+   "EURJPY": {
+    "base": 6103,
+    "variant": -8274
+   },
+   "GBPJPY": {
+    "base": 33399,
+    "variant": -2863
+   },
+   "AUDJPY": {
+    "base": -32099,
+    "variant": -13268
+   },
+   "EURUSD": {
+    "base": 92633,
+    "variant": 9672
+   },
+   "GBPUSD": {
+    "base": 10948,
+    "variant": 2936
+   },
+   "AUDUSD": {
+    "base": 21285,
+    "variant": 9210
+   }
+  },
+  "pairs_improved": 1,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_sma\": 200, \"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラにf_sma200は件数1/3で両期間悪化(検証+142k→-7k)。逆張りに長期トレンド順方向の縛りは不向き。ボリンジャーのトレンド系絞りは打ち止め。次はRSI2押し目やNR系の別軸を試す"
+ },
+ {
+  "id": 121,
+  "time": 1797467129,
+  "title": "MAクロス(10,30)に高ボラ限定",
+  "hypothesis": "GBPJPY採用のMAクロス(10,30)は長期赤字。高ボラ限定で質が上がるか（f_volはMAクロス(5,30)でのみ検証済み）",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=10 slow=30 f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2892,
+     "net": -264005,
+     "win_rate": 31.7,
+     "pf": 0.88,
+     "avg_win": 2133,
+     "avg_loss": -1124,
+     "expectancy": -91,
+     "ret_pct_per_pair": -18.86
+    },
+    "test": {
+     "n": 1184,
+     "net": -7973,
+     "win_rate": 34.4,
+     "pf": 0.99,
+     "avg_win": 2397,
+     "avg_loss": -1266,
+     "expectancy": -7,
+     "ret_pct_per_pair": -0.57
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1299,
+     "net": -105142,
+     "win_rate": 33.3,
+     "pf": 0.9,
+     "avg_win": 2178,
+     "avg_loss": -1211,
+     "expectancy": -81,
+     "ret_pct_per_pair": -7.51
+    },
+    "test": {
+     "n": 494,
+     "net": -49009,
+     "win_rate": 32.6,
+     "pf": 0.89,
+     "avg_win": 2451,
+     "avg_loss": -1332,
+     "expectancy": -99,
+     "ret_pct_per_pair": -3.5
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 10021,
+    "variant": -15076
+   },
+   "EURJPY": {
+    "base": -13018,
+    "variant": 1624
+   },
+   "GBPJPY": {
+    "base": 51533,
+    "variant": 26773
+   },
+   "AUDJPY": {
+    "base": -10502,
+    "variant": -5245
+   },
+   "EURUSD": {
+    "base": -9797,
+    "variant": -14564
+   },
+   "GBPUSD": {
+    "base": -27775,
+    "variant": -35299
+   },
+   "AUDUSD": {
+    "base": -8435,
+    "variant": -7222
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_vol\": \"high\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "MAクロス(10,30)の高ボラ限定は学習赤字が縮むが検証-8k→-49k悪化で判定保留。MAクロスは全体に赤字傾向で絞りでは救えない。MA系の絞り込みは打ち止め、他手法を優先"
  }
 ]
