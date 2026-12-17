@@ -1983,5 +1983,41 @@
   "balance_after": 218524,
   "run_id": 112,
   "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "rsi2_pullback",
+  "params": {
+   "trend": 200,
+   "low": 20,
+   "high": 80
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 10000,
+  "entry_t": 1797465600,
+  "entry_px": 0.6393,
+  "sl": 0.64054,
+  "tp": 0.63765,
+  "entry_atr": 0.000826167208807809,
+  "bars_held": 1,
+  "ctx": {
+   "hour": 9,
+   "session": "東京",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 57,
+  "exit_t": 1797465600,
+  "exit_px": 0.64054,
+  "reason": "損切り",
+  "pnl": -2010,
+  "pips": -12.4,
+  "balance_after": 216514,
+  "run_id": 121,
+  "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0）"
  }
 ]
