@@ -15530,5 +15530,133 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "RSI2押し目の売り限定+東京除外は検証期間のみ改善(-145k→-24k)、学習-31k→-122k悪化で判定保留。RSI2は売り買いの絞りでも稼げず不採用。RSI2の絞り込みは打ち止め、次はボリンジャーの時間帯(no_london)や別手法を試す。"
+ },
+ {
+  "id": 126,
+  "time": 1797524730,
+  "title": "RSI2押し目にトレール",
+  "hypothesis": "RSI2押し目は絞り込みで改善せず。決済側でtp3.0+trail1.5を試す",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 3845,
+     "net": -39125,
+     "win_rate": 43.1,
+     "pf": 0.99,
+     "avg_win": 2573,
+     "avg_loss": -1967,
+     "expectancy": -10,
+     "ret_pct_per_pair": -2.79
+    },
+    "test": {
+     "n": 1597,
+     "net": -142358,
+     "win_rate": 40.6,
+     "pf": 0.91,
+     "avg_win": 2274,
+     "avg_loss": -1703,
+     "expectancy": -89,
+     "ret_pct_per_pair": -10.17
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 4183,
+     "net": -119179,
+     "win_rate": 35.5,
+     "pf": 0.97,
+     "avg_win": 2578,
+     "avg_loss": -1465,
+     "expectancy": -28,
+     "ret_pct_per_pair": -8.51
+    },
+    "test": {
+     "n": 1800,
+     "net": -102021,
+     "win_rate": 32.9,
+     "pf": 0.93,
+     "avg_win": 2357,
+     "avg_loss": -1240,
+     "expectancy": -57,
+     "ret_pct_per_pair": -7.29
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -17910,
+    "variant": -28184
+   },
+   "EURJPY": {
+    "base": -57886,
+    "variant": -64418
+   },
+   "GBPJPY": {
+    "base": -35237,
+    "variant": -62374
+   },
+   "AUDJPY": {
+    "base": -32750,
+    "variant": -3574
+   },
+   "EURUSD": {
+    "base": -35027,
+    "variant": -13491
+   },
+   "GBPUSD": {
+    "base": 11062,
+    "variant": 14526
+   },
+   "AUDUSD": {
+    "base": 25390,
+    "variant": 55494
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_session\": \"no_tokyo\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_session\": \"no_tokyo\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "RSI2押し目にtp3.0+trail1.5は検証のみ改善(-142k→-102k)、学習-39k→-119k悪化で判定保留。勝率も8pt低下。RSI2は決済でも稼げず不採用。ボリンジャー系の絞り込み・決済はほぼ全て試済み。次はbb_squeezeやrsi_reversionの別軸(f_trend/f_dir)、または高ボラ以外のボラ指標を検討。"
  }
 ]

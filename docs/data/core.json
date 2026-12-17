@@ -1,11 +1,76 @@
 {
- "updated": 1797510279,
+ "updated": 1797524691,
  "started": 1796747070,
  "initial_balance": 200000,
  "balance": 199779,
- "unrealized": 0,
- "equity": 199779,
- "open_positions": [],
+ "unrealized": 1164,
+ "equity": 200943,
+ "open_positions": [
+  {
+   "pair": "USDJPY",
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.5,
+    "f_vol": "high",
+    "f_sma": 200
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "side": 1,
+   "units": 6000,
+   "entry_t": 1797519600,
+   "entry_px": 161.467,
+   "sl": 161.17472,
+   "tp": 161.85672,
+   "entry_atr": 0.1948580060686384,
+   "bars_held": 1,
+   "ctx": {
+    "hour": 0,
+    "session": "NY",
+    "trend": "レンジ",
+    "vol": "高"
+   },
+   "key": "USDJPY|bollinger_reversion|f_sma=200,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
+   "unrealized": 582,
+   "last_px": 161.564,
+   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=200／損切りATR×1.5・利確ATR×2.0）"
+  },
+  {
+   "pair": "USDJPY",
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.5,
+    "f_vol": "high",
+    "f_sma": 400
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "side": 1,
+   "units": 6000,
+   "entry_t": 1797519600,
+   "entry_px": 161.467,
+   "sl": 161.17472,
+   "tp": 161.85672,
+   "entry_atr": 0.1948580060686384,
+   "bars_held": 1,
+   "ctx": {
+    "hour": 0,
+    "session": "NY",
+    "trend": "レンジ",
+    "vol": "高"
+   },
+   "key": "USDJPY|bollinger_reversion|f_sma=400,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
+   "unrealized": 582,
+   "last_px": 161.564,
+   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
+  }
+ ],
  "total": {
   "trades": 10,
   "net": -221,
@@ -61,7 +126,7 @@
   }
  ],
  "compare": {
-  "days": 8.8,
+  "days": 9.0,
   "core": {
    "n": 10,
    "net": -221,
@@ -69,10 +134,10 @@
    "ret_pct": -0.11
   },
   "main": {
-   "n": 15,
-   "net": 6543,
-   "pf": 1.47,
-   "ret_pct": 3.27
+   "n": 16,
+   "net": 4481,
+   "pf": 1.28,
+   "ret_pct": 2.24
   }
  },
  "promoted": null,
