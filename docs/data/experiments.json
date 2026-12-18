@@ -16159,5 +16159,130 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "NR7売り限定のtp3.0+trail1.5は学習のみ改善、検証-43k→-67k・勝率10pt低下で判定保留。NR系は決済でも救えず不採用。ボリンジャー/RSI/NRの絞り込み・決済はほぼ試済み。次は未試行の別手法(ブレイクアウトのn変更やma_crossの別fast/slow)を試す。"
+ },
+ {
+  "id": 131,
+  "time": 1797582322,
+  "title": "MA(10,30)にトレール1.0",
+  "hypothesis": "実験12の次の候補。トレールを締めると反対シグナル負けをさらに補えるか",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.0
+   }
+  },
+  "base_desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2905,
+     "net": -282578,
+     "win_rate": 31.9,
+     "pf": 0.87,
+     "avg_win": 2088,
+     "avg_loss": -1120,
+     "expectancy": -97,
+     "ret_pct_per_pair": -20.18
+    },
+    "test": {
+     "n": 1182,
+     "net": -32581,
+     "win_rate": 33.8,
+     "pf": 0.97,
+     "avg_win": 2370,
+     "avg_loss": -1249,
+     "expectancy": -28,
+     "ret_pct_per_pair": -2.33
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2906,
+     "net": -187255,
+     "win_rate": 35.3,
+     "pf": 0.9,
+     "avg_win": 1603,
+     "avg_loss": -973,
+     "expectancy": -64,
+     "ret_pct_per_pair": -13.38
+    },
+    "test": {
+     "n": 1182,
+     "net": -136946,
+     "win_rate": 33.8,
+     "pf": 0.83,
+     "avg_win": 1659,
+     "avg_loss": -1020,
+     "expectancy": -116,
+     "ret_pct_per_pair": -9.78
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 12386,
+    "variant": -25240
+   },
+   "EURJPY": {
+    "base": -13867,
+    "variant": -19121
+   },
+   "GBPJPY": {
+    "base": 41653,
+    "variant": -8886
+   },
+   "AUDJPY": {
+    "base": -13824,
+    "variant": -38734
+   },
+   "EURUSD": {
+    "base": -12181,
+    "variant": -5020
+   },
+   "GBPUSD": {
+    "base": -37512,
+    "variant": -11000
+   },
+   "AUDUSD": {
+    "base": -9236,
+    "variant": -28945
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.0}, \"params\": {\"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "MA(10,30)のtrail1.0は学習のみ改善、検証-33k→-137k(7ペア中6で悪化)で判定保留。トレールを締めても救えず不採用、trail1.5維持。MAの決済は打ち止め。次は未試行の別手法の診断か、breakoutのn変更を試す。"
  }
 ]
