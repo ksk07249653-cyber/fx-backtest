@@ -16784,5 +16784,130 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "ボリンジャー高ボラのperiod40は両期間で悪化(学習+149k→-121k)。period20維持。ボリンジャーの期間変更は不採用。"
+ },
+ {
+  "id": 136,
+  "time": 1797625508,
+  "title": "ボリンジャー高ボラにk1.5",
+  "hypothesis": "高ボラ限定でバンドを狭めて件数を増やせば、損小利大の平均回帰で総利益が増えると考えた(k2.5は件数半減で悪化済み)",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 1.5,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=1.5 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2285,
+     "net": 159404,
+     "win_rate": 44.1,
+     "pf": 1.07,
+     "avg_win": 2527,
+     "avg_loss": -1870,
+     "expectancy": 70,
+     "ret_pct_per_pair": 11.39
+    },
+    "test": {
+     "n": 923,
+     "net": 133858,
+     "win_rate": 45.7,
+     "pf": 1.14,
+     "avg_win": 2557,
+     "avg_loss": -1887,
+     "expectancy": 145,
+     "ret_pct_per_pair": 9.56
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 3012,
+     "net": -108303,
+     "win_rate": 45.1,
+     "pf": 0.96,
+     "avg_win": 1928,
+     "avg_loss": -1648,
+     "expectancy": -36,
+     "ret_pct_per_pair": -7.74
+    },
+    "test": {
+     "n": 1217,
+     "net": 144041,
+     "win_rate": 48.0,
+     "pf": 1.12,
+     "avg_win": 2269,
+     "avg_loss": -1866,
+     "expectancy": 118,
+     "ret_pct_per_pair": 10.29
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 10868,
+    "variant": -5732
+   },
+   "EURJPY": {
+    "base": 7576,
+    "variant": 59410
+   },
+   "GBPJPY": {
+    "base": 28026,
+    "variant": 6603
+   },
+   "AUDJPY": {
+    "base": -33607,
+    "variant": -12388
+   },
+   "EURUSD": {
+    "base": 92578,
+    "variant": 53700
+   },
+   "GBPUSD": {
+    "base": 14044,
+    "variant": 19008
+   },
+   "AUDUSD": {
+    "base": 14373,
+    "variant": 23440
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1020,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 1.5, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラのk1.5は学習+159k→-108kで悪化、検証のみ改善で判定保留。過去(#58)と同じ傾向でk2.0維持。ボリンジャーのk・period・決済・時間帯・方向は試し尽くした。次は別手法(breakout lookback、nr_breakoutの診断)を試す。"
  }
 ]
