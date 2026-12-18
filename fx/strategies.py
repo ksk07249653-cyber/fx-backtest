@@ -266,7 +266,12 @@ STRATEGIES = {
     "breakout": {
         "label": "ブレイクアウト",
         "func": breakout,
-        "grid": [dict(lookback=lb, **d) for lb in [20, 40, 60, 120] for d in ({}, {"f_dir": "short"}, {"f_dir": "short", "f_vol": "high"})],
+        "grid": [dict(lookback=lb, **d) for lb in [20, 60] for d in ({}, {"f_dir": "short"}, {"f_dir": "short", "f_vol": "high"})],
+        "exits": [
+            {"sl_atr": 1.5, "tp_atr": 2.0},
+            {"sl_atr": 2.0, "tp_atr": 3.0},
+            {"sl_atr": 1.5, "tp_atr": 3.0, "trail_atr": 1.5},
+        ],
     },
     "rsi2_pullback": {
         "label": "RSI(2)押し目",
