@@ -1,10 +1,10 @@
 {
- "updated": 1797539080,
+ "updated": 1797553484,
  "started": 1796747070,
  "initial_balance": 200000,
  "balance": 199779,
- "unrealized": -192,
- "equity": 199587,
+ "unrealized": 336,
+ "equity": 200115,
  "open_positions": [
   {
    "pair": "USDJPY",
@@ -26,7 +26,7 @@
    "sl": 161.17472,
    "tp": 161.85672,
    "entry_atr": 0.1948580060686384,
-   "bars_held": 5,
+   "bars_held": 9,
    "ctx": {
     "hour": 0,
     "session": "NY",
@@ -34,8 +34,8 @@
     "vol": "高"
    },
    "key": "USDJPY|bollinger_reversion|f_sma=200,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
-   "unrealized": -96,
-   "last_px": 161.451,
+   "unrealized": 168,
+   "last_px": 161.495,
    "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=200／損切りATR×1.5・利確ATR×2.0）"
   },
   {
@@ -58,7 +58,7 @@
    "sl": 161.17472,
    "tp": 161.85672,
    "entry_atr": 0.1948580060686384,
-   "bars_held": 5,
+   "bars_held": 9,
    "ctx": {
     "hour": 0,
     "session": "NY",
@@ -66,8 +66,8 @@
     "vol": "高"
    },
    "key": "USDJPY|bollinger_reversion|f_sma=400,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
-   "unrealized": -96,
-   "last_px": 161.451,
+   "unrealized": 168,
+   "last_px": 161.495,
    "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
   }
  ],
@@ -126,7 +126,7 @@
   }
  ],
  "compare": {
-  "days": 9.2,
+  "days": 9.3,
   "core": {
    "n": 10,
    "net": -221,
