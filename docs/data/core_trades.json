@@ -382,5 +382,79 @@
   "balance_after": 199779,
   "run_id": 104,
   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.5,
+   "f_vol": "high",
+   "f_sma": 200
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 6000,
+  "entry_t": 1797519600,
+  "entry_px": 161.467,
+  "sl": 161.17472,
+  "tp": 161.85672,
+  "entry_atr": 0.1948580060686384,
+  "bars_held": 12,
+  "ctx": {
+   "hour": 0,
+   "session": "NY",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 11,
+  "exit_t": 1797559200,
+  "exit_px": 161.17472,
+  "reason": "損切り",
+  "pnl": -1754,
+  "pips": -29.2,
+  "balance_after": 198025,
+  "run_id": 127,
+  "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=200／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.5,
+   "f_vol": "high",
+   "f_sma": 400
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 6000,
+  "entry_t": 1797519600,
+  "entry_px": 161.467,
+  "sl": 161.17472,
+  "tp": 161.85672,
+  "entry_atr": 0.1948580060686384,
+  "bars_held": 12,
+  "ctx": {
+   "hour": 0,
+   "session": "NY",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 12,
+  "exit_t": 1797559200,
+  "exit_px": 161.17472,
+  "reason": "損切り",
+  "pnl": -1754,
+  "pips": -29.2,
+  "balance_after": 196271,
+  "run_id": 127,
+  "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
  }
 ]

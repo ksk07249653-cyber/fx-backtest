@@ -16035,5 +16035,129 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "RSI2押し目の高ボラ限定は検証-140k→-21kと大幅改善(7ペア中全て改善)だが学習-47k→-63kで悪化、判定保留。RSI2は依然赤字で不採用。次はボリンジャー系のk1.5やnr_breakoutの決済調整、RSI2のsl拡大を試す"
+ },
+ {
+  "id": 130,
+  "time": 1797567909,
+  "title": "NR7売り限定にトレール",
+  "hypothesis": "nr_breakoutの決済調整が未試行。トレール追加で利を伸ばせるか",
+  "base": {
+   "strat": "nr_breakout",
+   "params": {
+    "n": 7,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "nr_breakout",
+   "params": {
+    "n": 7,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "NRブレイクアウト（n=7 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "NRブレイクアウト（n=7 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2746,
+     "net": -461304,
+     "win_rate": 38.7,
+     "pf": 0.83,
+     "avg_win": 2069,
+     "avg_loss": -1583,
+     "expectancy": -168,
+     "ret_pct_per_pair": -32.95
+    },
+    "test": {
+     "n": 1265,
+     "net": -43304,
+     "win_rate": 41.9,
+     "pf": 0.97,
+     "avg_win": 2338,
+     "avg_loss": -1745,
+     "expectancy": -34,
+     "ret_pct_per_pair": -3.09
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2823,
+     "net": -443066,
+     "win_rate": 31.6,
+     "pf": 0.8,
+     "avg_win": 2019,
+     "avg_loss": -1160,
+     "expectancy": -157,
+     "ret_pct_per_pair": -31.65
+    },
+    "test": {
+     "n": 1320,
+     "net": -66727,
+     "win_rate": 32.7,
+     "pf": 0.94,
+     "avg_win": 2431,
+     "avg_loss": -1258,
+     "expectancy": -51,
+     "ret_pct_per_pair": -4.77
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -58708,
+    "variant": -44853
+   },
+   "EURJPY": {
+    "base": -26056,
+    "variant": -28194
+   },
+   "GBPJPY": {
+    "base": -5807,
+    "variant": -4126
+   },
+   "AUDJPY": {
+    "base": -26760,
+    "variant": -25659
+   },
+   "EURUSD": {
+    "base": 36663,
+    "variant": 47804
+   },
+   "GBPUSD": {
+    "base": -8427,
+    "variant": -21492
+   },
+   "AUDUSD": {
+    "base": 45791,
+    "variant": 9793
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"n\": 7}, \"strat\": \"nr_breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"n\": 7}, \"strat\": \"nr_breakout\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "NR7売り限定のtp3.0+trail1.5は学習のみ改善、検証-43k→-67k・勝率10pt低下で判定保留。NR系は決済でも救えず不採用。ボリンジャー/RSI/NRの絞り込み・決済はほぼ試済み。次は未試行の別手法(ブレイクアウトのn変更やma_crossの別fast/slow)を試す。"
  }
 ]
