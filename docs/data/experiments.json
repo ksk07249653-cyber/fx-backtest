@@ -16909,5 +16909,257 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "ボリンジャー高ボラのk1.5は学習+159k→-108kで悪化、検証のみ改善で判定保留。過去(#58)と同じ傾向でk2.0維持。ボリンジャーのk・period・決済・時間帯・方向は試し尽くした。次は別手法(breakout lookback、nr_breakoutの診断)を試す。"
+ },
+ {
+  "id": 137,
+  "time": 1797812705,
+  "title": "ブレイクアウト売りトレールに高ボラ",
+  "hypothesis": "低ボラの負けが多い(analyze)。高ボラ限定が平均回帰系で有効だったので、ブレイクアウトにも試す",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=20 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "ブレイクアウト（lookback=20 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2182,
+     "net": -211096,
+     "win_rate": 32.7,
+     "pf": 0.89,
+     "avg_win": 2487,
+     "avg_loss": -1351,
+     "expectancy": -97,
+     "ret_pct_per_pair": -15.08
+    },
+    "test": {
+     "n": 974,
+     "net": 31383,
+     "win_rate": 35.9,
+     "pf": 1.04,
+     "avg_win": 2507,
+     "avg_loss": -1356,
+     "expectancy": 32,
+     "ret_pct_per_pair": 2.24
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1232,
+     "net": -120757,
+     "win_rate": 33.4,
+     "pf": 0.89,
+     "avg_win": 2464,
+     "avg_loss": -1385,
+     "expectancy": -98,
+     "ret_pct_per_pair": -8.63
+    },
+    "test": {
+     "n": 534,
+     "net": 73856,
+     "win_rate": 38.4,
+     "pf": 1.16,
+     "avg_win": 2620,
+     "avg_loss": -1408,
+     "expectancy": 138,
+     "ret_pct_per_pair": 5.28
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -36319,
+    "variant": -18572
+   },
+   "EURJPY": {
+    "base": 33337,
+    "variant": 34645
+   },
+   "GBPJPY": {
+    "base": 4659,
+    "variant": 13703
+   },
+   "AUDJPY": {
+    "base": 19358,
+    "variant": 31041
+   },
+   "EURUSD": {
+    "base": -5070,
+    "variant": 8544
+   },
+   "GBPUSD": {
+    "base": 28132,
+    "variant": 2138
+   },
+   "AUDUSD": {
+    "base": -12714,
+    "variant": 2357
+   }
+  },
+  "pairs_improved": 6,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"lookback\": 20}, \"strat\": \"breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 20}, \"strat\": \"breakout\"}, \"window\": 0}",
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中6ペアで改善",
+  "adopted": true,
+  "lesson": "ブレイクアウト売りトレールの高ボラ限定は学習・検証とも改善(検証+31k→+74k、7ペア中6で改善)。この組み合わせ(lb20/売り/高ボラ×トレール出口)は既にgrid×exitsに含まれているため追加変更なし。次はlookback違い(30/40)の高ボラ版を試す。"
+ },
+ {
+  "id": 138,
+  "time": 1797812706,
+  "title": "ブレイクアウト売りトレールに東京除外",
+  "hypothesis": "ブレイクアウトは東京時間のレンジで騙しが多いと考え、東京除外を試す",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short",
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=20 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "ブレイクアウト（lookback=20 f_dir=short f_session=no_tokyo／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2182,
+     "net": -211096,
+     "win_rate": 32.7,
+     "pf": 0.89,
+     "avg_win": 2487,
+     "avg_loss": -1351,
+     "expectancy": -97,
+     "ret_pct_per_pair": -15.08
+    },
+    "test": {
+     "n": 974,
+     "net": 31383,
+     "win_rate": 35.9,
+     "pf": 1.04,
+     "avg_win": 2507,
+     "avg_loss": -1356,
+     "expectancy": 32,
+     "ret_pct_per_pair": 2.24
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1831,
+     "net": -296931,
+     "win_rate": 31.5,
+     "pf": 0.82,
+     "avg_win": 2344,
+     "avg_loss": -1315,
+     "expectancy": -162,
+     "ret_pct_per_pair": -21.21
+    },
+    "test": {
+     "n": 823,
+     "net": 63980,
+     "win_rate": 37.3,
+     "pf": 1.09,
+     "avg_win": 2518,
+     "avg_loss": -1374,
+     "expectancy": 78,
+     "ret_pct_per_pair": 4.57
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -36319,
+    "variant": -19454
+   },
+   "EURJPY": {
+    "base": 33337,
+    "variant": 31220
+   },
+   "GBPJPY": {
+    "base": 4659,
+    "variant": 1
+   },
+   "AUDJPY": {
+    "base": 19358,
+    "variant": 13874
+   },
+   "EURUSD": {
+    "base": -5070,
+    "variant": -2843
+   },
+   "GBPUSD": {
+    "base": 28132,
+    "variant": 24695
+   },
+   "AUDUSD": {
+    "base": -12714,
+    "variant": 16487
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"lookback\": 20}, \"strat\": \"breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_session\": \"no_tokyo\", \"lookback\": 20}, \"strat\": \"breakout\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "ブレイクアウト売りトレールの東京除外は検証のみ改善(+31k→+64k)、学習-211k→-297k悪化で判定保留。時間帯絞りは不採用。ブレイクアウトは高ボラ限定(#137)が有効。"
  }
 ]
