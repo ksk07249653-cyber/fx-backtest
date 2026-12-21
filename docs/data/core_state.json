@@ -5,16 +5,16 @@
  "balance": 196271,
  "positions": {},
  "last_t": {
-  "USDJPY": 1797865200,
-  "EURJPY": 1797865200,
-  "GBPJPY": 1797865200,
-  "AUDJPY": 1797865200,
-  "EURUSD": 1797865200,
-  "GBPUSD": 1797865200,
-  "AUDUSD": 1797865200
+  "USDJPY": 1797879600,
+  "EURJPY": 1797879600,
+  "GBPJPY": 1797879600,
+  "AUDJPY": 1797879600,
+  "EURUSD": 1797879600,
+  "GBPUSD": 1797879600,
+  "AUDUSD": 1797879600
  },
  "next_trade_id": 13,
  "promoted": null,
  "events": [],
- "updated": 1797870288
+ "updated": 1797884684
 }

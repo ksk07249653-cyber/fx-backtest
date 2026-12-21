@@ -18057,5 +18057,259 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "ブレイクアウト売り高ボラのロンドン除外は学習のみ改善、検証+70k→+26kで判定保留。時間帯絞りは不採用。ブレイクアウトの時間帯・決済は試し尽くした。次はnr_breakoutやMAクロスの別軸を試す。"
+ },
+ {
+  "id": 146,
+  "time": 1797884706,
+  "title": "デュアルスラスト売り高ボラにトレール",
+  "hypothesis": "ブレイクアウト系の売り高ボラはトレール決済で改善(#134,#137)。同じ順張り系のデュアルスラストの売り高ボラにも効くか",
+  "base": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.5,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.5,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "デュアル・スラスト（n=4 k=0.5 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "デュアル・スラスト（n=4 k=0.5 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 535,
+     "net": -64081,
+     "win_rate": 40.2,
+     "pf": 0.89,
+     "avg_win": 2381,
+     "avg_loss": -1800,
+     "expectancy": -120,
+     "ret_pct_per_pair": -4.58
+    },
+    "test": {
+     "n": 232,
+     "net": -3381,
+     "win_rate": 43.1,
+     "pf": 0.99,
+     "avg_win": 2417,
+     "avg_loss": -1857,
+     "expectancy": -15,
+     "ret_pct_per_pair": -0.24
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 550,
+     "net": -70659,
+     "win_rate": 32.9,
+     "pf": 0.86,
+     "avg_win": 2317,
+     "avg_loss": -1328,
+     "expectancy": -128,
+     "ret_pct_per_pair": -5.05
+    },
+    "test": {
+     "n": 237,
+     "net": 52419,
+     "win_rate": 37.6,
+     "pf": 1.25,
+     "avg_win": 2901,
+     "avg_loss": -1390,
+     "expectancy": 221,
+     "ret_pct_per_pair": 3.74
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 9744,
+    "variant": 18875
+   },
+   "EURJPY": {
+    "base": 12651,
+    "variant": 28120
+   },
+   "GBPJPY": {
+    "base": -7378,
+    "variant": -2104
+   },
+   "AUDJPY": {
+    "base": 2057,
+    "variant": 12901
+   },
+   "EURUSD": {
+    "base": -4682,
+    "variant": 4584
+   },
+   "GBPUSD": {
+    "base": -2219,
+    "variant": -1237
+   },
+   "AUDUSD": {
+    "base": -13554,
+    "variant": -8720
+   }
+  },
+  "pairs_improved": 7,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"k\": 0.5, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"k\": 0.5, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "デュアルスラスト売り高ボラのトレールは検証のみ改善(-3k→+52k)、学習-64k→-71k悪化で判定保留。そもそも学習期間が赤字の手法で不採用。次は学習期間でも黒字の手法で別軸を試す。"
+ },
+ {
+  "id": 147,
+  "time": 1797884708,
+  "title": "BBスクイーズ売り限定にトレール",
+  "hypothesis": "スクイーズ売り限定(sl2/tp3)は改善済み。トレールで伸ばせるか未検証",
+  "base": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "ボリンジャー・スクイーズ（period=20 look=120 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー・スクイーズ（period=20 look=120 f_dir=short／損切りATR×2.0・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 382,
+     "net": 44731,
+     "win_rate": 42.1,
+     "pf": 1.11,
+     "avg_win": 2771,
+     "avg_loss": -1816,
+     "expectancy": 117,
+     "ret_pct_per_pair": 3.2
+    },
+    "test": {
+     "n": 158,
+     "net": 46009,
+     "win_rate": 45.6,
+     "pf": 1.28,
+     "avg_win": 2885,
+     "avg_loss": -1880,
+     "expectancy": 291,
+     "ret_pct_per_pair": 3.29
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 391,
+     "net": -9824,
+     "win_rate": 37.6,
+     "pf": 0.96,
+     "avg_win": 1774,
+     "avg_loss": -1109,
+     "expectancy": -25,
+     "ret_pct_per_pair": -0.7
+    },
+    "test": {
+     "n": 166,
+     "net": 3788,
+     "win_rate": 38.6,
+     "pf": 1.03,
+     "avg_win": 1855,
+     "avg_loss": -1127,
+     "expectancy": 23,
+     "ret_pct_per_pair": 0.27
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 1507,
+    "variant": 373
+   },
+   "EURJPY": {
+    "base": -7241,
+    "variant": -430
+   },
+   "GBPJPY": {
+    "base": -1154,
+    "variant": 2935
+   },
+   "AUDJPY": {
+    "base": 12506,
+    "variant": 6126
+   },
+   "EURUSD": {
+    "base": 24860,
+    "variant": 4923
+   },
+   "GBPUSD": {
+    "base": 5095,
+    "variant": -635
+   },
+   "AUDUSD": {
+    "base": 10436,
+    "variant": -9504
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "BBスクイーズ売り限定のトレールは両期間で悪化。反転待ちの手法はトレールで利が削られる。スクイーズの決済は sl2/tp3 維持。"
  }
 ]
