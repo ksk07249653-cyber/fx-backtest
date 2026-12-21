@@ -17929,5 +17929,133 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "RSI逆張り高ボラのsl1.0は学習+69k→-39kで悪化、検証のみ改善で判定保留。損切りを締めても質は上がらず不採用。RSI逆張りの決済・時間帯は試し尽くしたので次は別手法へ。"
+ },
+ {
+  "id": 145,
+  "time": 1797870308,
+  "title": "ブレイクアウト売り高ボラにロンドン除外",
+  "hypothesis": "実トレードでロンドン時間が PF0.49 と最悪。ブレイクアウト売り高ボラ(#137採用)でロンドン時間を除くと質が上がるか確認",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short",
+    "f_vol": "high",
+    "f_session": "no_london"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=20 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "ブレイクアウト（lookback=20 f_dir=short f_vol=high f_session=no_london／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1229,
+     "net": -118833,
+     "win_rate": 33.4,
+     "pf": 0.89,
+     "avg_win": 2457,
+     "avg_loss": -1380,
+     "expectancy": -97,
+     "ret_pct_per_pair": -8.49
+    },
+    "test": {
+     "n": 534,
+     "net": 70452,
+     "win_rate": 38.4,
+     "pf": 1.15,
+     "avg_win": 2619,
+     "avg_loss": -1418,
+     "expectancy": 132,
+     "ret_pct_per_pair": 5.03
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 820,
+     "net": -102050,
+     "win_rate": 34.5,
+     "pf": 0.86,
+     "avg_win": 2219,
+     "avg_loss": -1360,
+     "expectancy": -124,
+     "ret_pct_per_pair": -7.29
+    },
+    "test": {
+     "n": 343,
+     "net": 26279,
+     "win_rate": 37.6,
+     "pf": 1.09,
+     "avg_win": 2414,
+     "avg_loss": -1332,
+     "expectancy": 77,
+     "ret_pct_per_pair": 1.88
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -18454,
+    "variant": -19028
+   },
+   "EURJPY": {
+    "base": 34645,
+    "variant": 5724
+   },
+   "GBPJPY": {
+    "base": 13705,
+    "variant": 6195
+   },
+   "AUDJPY": {
+    "base": 31041,
+    "variant": 14932
+   },
+   "EURUSD": {
+    "base": 6917,
+    "variant": 12141
+   },
+   "GBPUSD": {
+    "base": 241,
+    "variant": 1441
+   },
+   "AUDUSD": {
+    "base": 2357,
+    "variant": 4874
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 20}, \"strat\": \"breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_session\": \"no_london\", \"f_vol\": \"high\", \"lookback\": 20}, \"strat\": \"breakout\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "ブレイクアウト売り高ボラのロンドン除外は学習のみ改善、検証+70k→+26kで判定保留。時間帯絞りは不採用。ブレイクアウトの時間帯・決済は試し尽くした。次はnr_breakoutやMAクロスの別軸を試す。"
  }
 ]

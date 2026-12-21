@@ -2311,5 +2311,78 @@
   "balance_after": 207135,
   "run_id": 132,
   "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "GBPJPY",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 3.0,
+   "trail_atr": 1.5
+  },
+  "side": -1,
+  "units": 6000,
+  "entry_t": 1797847200,
+  "entry_px": 206.422,
+  "sl": 206.75425,
+  "tp": 205.7575,
+  "entry_atr": 0.22149876185825892,
+  "bars_held": 4,
+  "ctx": {
+   "hour": 19,
+   "session": "ロンドン",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 66,
+  "exit_t": 1797858000,
+  "exit_px": 206.75425,
+  "reason": "損切り",
+  "pnl": -1994,
+  "pips": -33.2,
+  "balance_after": 205141,
+  "run_id": 136,
+  "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
+ },
+ {
+  "pair": "GBPJPY",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 3.0,
+   "trail_atr": 1.5
+  },
+  "side": 1,
+  "units": 5000,
+  "entry_t": 1797861600,
+  "entry_px": 206.84299,
+  "sl": 206.60868,
+  "tp": 207.53963,
+  "entry_atr": 0.23221370152064733,
+  "bars_held": 2,
+  "ctx": {
+   "hour": 23,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "trailed": true,
+  "id": 67,
+  "exit_t": 1797865200,
+  "exit_px": 206.60868,
+  "reason": "トレール決済",
+  "pnl": -1172,
+  "pips": -23.4,
+  "balance_after": 203969,
+  "run_id": 136,
+  "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
  }
 ]
