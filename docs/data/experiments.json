@@ -17416,5 +17416,259 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "breakout売り高ボラにトレンド100順張りは両期間で悪化(検証+70k→+16k)。件数が減るだけで質は上がらず不採用。次はbreakoutの利確/損切り幅やRSI2押し目の売り限定を試す。"
+ },
+ {
+  "id": 141,
+  "time": 1797841507,
+  "title": "ブレイクアウト売り高ボラの損切り拡大",
+  "hypothesis": "#137で高ボラ限定が有効。損切りが浅くノイズで刈られている可能性があり、sl_atrを2.0に広げる",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=20 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "ブレイクアウト（lookback=20 f_dir=short f_vol=high／損切りATR×2.0・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1229,
+     "net": -118833,
+     "win_rate": 33.4,
+     "pf": 0.89,
+     "avg_win": 2457,
+     "avg_loss": -1380,
+     "expectancy": -97,
+     "ret_pct_per_pair": -8.49
+    },
+    "test": {
+     "n": 534,
+     "net": 70452,
+     "win_rate": 38.4,
+     "pf": 1.15,
+     "avg_win": 2619,
+     "avg_loss": -1418,
+     "expectancy": 132,
+     "ret_pct_per_pair": 5.03
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1207,
+     "net": -95996,
+     "win_rate": 35.0,
+     "pf": 0.89,
+     "avg_win": 1785,
+     "avg_loss": -1086,
+     "expectancy": -80,
+     "ret_pct_per_pair": -6.86
+    },
+    "test": {
+     "n": 524,
+     "net": 43851,
+     "win_rate": 39.7,
+     "pf": 1.12,
+     "avg_win": 1916,
+     "avg_loss": -1122,
+     "expectancy": 84,
+     "ret_pct_per_pair": 3.13
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -18454,
+    "variant": -18164
+   },
+   "EURJPY": {
+    "base": 34645,
+    "variant": 22609
+   },
+   "GBPJPY": {
+    "base": 13705,
+    "variant": 4189
+   },
+   "AUDJPY": {
+    "base": 31041,
+    "variant": 24463
+   },
+   "EURUSD": {
+    "base": 6917,
+    "variant": 6099
+   },
+   "GBPUSD": {
+    "base": 241,
+    "variant": 1982
+   },
+   "AUDUSD": {
+    "base": 2357,
+    "variant": 2673
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 20}, \"strat\": \"breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 20}, \"strat\": \"breakout\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "breakout売り高ボラのsl2.0は学習のみ改善、検証+70k→+44kで判定保留。sl1.5維持。次はRSI2やMAクロスの別手法の組み合わせ、時間帯(早朝除外)を試す。"
+ },
+ {
+  "id": 142,
+  "time": 1797841513,
+  "title": "ブレイクアウト売り高ボラの利確拡大",
+  "hypothesis": "トレール付きなので利確を4.0に広げてトレンドを伸ばせるか",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 20,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 4.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=20 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "ブレイクアウト（lookback=20 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×4.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1229,
+     "net": -118833,
+     "win_rate": 33.4,
+     "pf": 0.89,
+     "avg_win": 2457,
+     "avg_loss": -1380,
+     "expectancy": -97,
+     "ret_pct_per_pair": -8.49
+    },
+    "test": {
+     "n": 534,
+     "net": 70452,
+     "win_rate": 38.4,
+     "pf": 1.15,
+     "avg_win": 2619,
+     "avg_loss": -1418,
+     "expectancy": 132,
+     "ret_pct_per_pair": 5.03
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1157,
+     "net": -139480,
+     "win_rate": 33.2,
+     "pf": 0.87,
+     "avg_win": 2401,
+     "avg_loss": -1373,
+     "expectancy": -121,
+     "ret_pct_per_pair": -9.96
+    },
+    "test": {
+     "n": 496,
+     "net": 67835,
+     "win_rate": 38.1,
+     "pf": 1.15,
+     "avg_win": 2686,
+     "avg_loss": -1433,
+     "expectancy": 137,
+     "ret_pct_per_pair": 4.85
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -18454,
+    "variant": -20660
+   },
+   "EURJPY": {
+    "base": 34645,
+    "variant": 34646
+   },
+   "GBPJPY": {
+    "base": 13705,
+    "variant": 15651
+   },
+   "AUDJPY": {
+    "base": 31041,
+    "variant": 25640
+   },
+   "EURUSD": {
+    "base": 6917,
+    "variant": 1486
+   },
+   "GBPUSD": {
+    "base": 241,
+    "variant": -1110
+   },
+   "AUDUSD": {
+    "base": 2357,
+    "variant": 12182
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 20}, \"strat\": \"breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 4.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 20}, \"strat\": \"breakout\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "breakout売り高ボラのtp4.0は両期間で悪化。tp3.0維持。breakoutの決済幅(sl/tp)は打ち止め。"
  }
 ]
