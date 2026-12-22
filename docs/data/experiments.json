@@ -19066,5 +19066,263 @@
   "verdict_reason": "合計では改善したが、改善したのは7ペア中1ペアだけ（5ペア以上が必要）。一部のペアの結果に頼った改善の可能性",
   "adopted": false,
   "lesson": "デュアルスラスト売り限定のSMA50はほぼ全件が既にSMA下向きで変化なし(件数634→632)。判定保留。学習期間が赤字の手法なので改良より優先度を下げる。次はnr_breakout/inside_barの試験中手法の絞り込みを試す。"
+ },
+ {
+  "id": 154,
+  "time": 1797956703,
+  "title": "RSI2押し目に高ボラ限定",
+  "hypothesis": "analyzeで低ボラが負け(PF0.6)、RSI2押し目が実トレードで赤字。平均回帰系は高ボラで有効だったため",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 3151,
+     "net": 3932,
+     "win_rate": 40.0,
+     "pf": 1.0,
+     "avg_win": 2916,
+     "avg_loss": -1938,
+     "expectancy": 1,
+     "ret_pct_per_pair": 0.28
+    },
+    "test": {
+     "n": 1363,
+     "net": -88021,
+     "win_rate": 38.4,
+     "pf": 0.94,
+     "avg_win": 2519,
+     "avg_loss": -1673,
+     "expectancy": -65,
+     "ret_pct_per_pair": -6.29
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1860,
+     "net": -85995,
+     "win_rate": 38.9,
+     "pf": 0.96,
+     "avg_win": 2676,
+     "avg_loss": -1781,
+     "expectancy": -46,
+     "ret_pct_per_pair": -6.14
+    },
+    "test": {
+     "n": 780,
+     "net": -64930,
+     "win_rate": 38.1,
+     "pf": 0.92,
+     "avg_win": 2513,
+     "avg_loss": -1680,
+     "expectancy": -83,
+     "ret_pct_per_pair": -4.64
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -24843,
+    "variant": -36831
+   },
+   "EURJPY": {
+    "base": -2527,
+    "variant": -16429
+   },
+   "GBPJPY": {
+    "base": -51691,
+    "variant": -15433
+   },
+   "AUDJPY": {
+    "base": -12749,
+    "variant": -24252
+   },
+   "EURUSD": {
+    "base": -34043,
+    "variant": -30763
+   },
+   "GBPUSD": {
+    "base": 4894,
+    "variant": 21083
+   },
+   "AUDUSD": {
+    "base": 32938,
+    "variant": 37695
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "RSI2押し目の高ボラ限定は学習+3.9k→-86kで悪化、検証のみ改善で判定保留。RSI2押し目は入口を絞っても赤字のまま。不採用。ボリンジャー高ボラ売り限定は#77で既に悪化済み。"
+ },
+ {
+  "id": 155,
+  "time": 1797956709,
+  "title": "RSI逆張り高ボラにロンドン除外",
+  "hypothesis": "実トレードでロンドン時間帯がPF0.49と最悪。RSI逆張り高ボラで除外すると改善するか",
+  "base": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high",
+    "f_session": "no_london"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high f_session=no_london／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 986,
+     "net": -7528,
+     "win_rate": 36.2,
+     "pf": 0.99,
+     "avg_win": 2249,
+     "avg_loss": -1289,
+     "expectancy": -8,
+     "ret_pct_per_pair": -0.54
+    },
+    "test": {
+     "n": 377,
+     "net": 37307,
+     "win_rate": 40.1,
+     "pf": 1.13,
+     "avg_win": 2139,
+     "avg_loss": -1264,
+     "expectancy": 99,
+     "ret_pct_per_pair": 2.66
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 674,
+     "net": 39757,
+     "win_rate": 37.8,
+     "pf": 1.08,
+     "avg_win": 2207,
+     "avg_loss": -1248,
+     "expectancy": 59,
+     "ret_pct_per_pair": 2.84
+    },
+    "test": {
+     "n": 260,
+     "net": 42581,
+     "win_rate": 40.0,
+     "pf": 1.22,
+     "avg_win": 2265,
+     "avg_loss": -1237,
+     "expectancy": 164,
+     "ret_pct_per_pair": 3.04
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 13036,
+    "variant": 19926
+   },
+   "EURJPY": {
+    "base": 4512,
+    "variant": -1229
+   },
+   "GBPJPY": {
+    "base": -18309,
+    "variant": -16367
+   },
+   "AUDJPY": {
+    "base": -13036,
+    "variant": -10156
+   },
+   "EURUSD": {
+    "base": 47972,
+    "variant": 35110
+   },
+   "GBPUSD": {
+    "base": -9833,
+    "variant": -5507
+   },
+   "AUDUSD": {
+    "base": 12965,
+    "variant": 20804
+   }
+  },
+  "pairs_improved": 5,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_session\": \"no_london\", \"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"window\": 0}",
+  "verdict": "改善",
+  "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中5ペアで改善",
+  "adopted": true,
+  "lesson": "RSI逆張り高ボラ+ロンドン除外は学習-7.5k→+39.8k、検証+37.3k→+42.6k、7ペア中5で改善。gridにf_sessionつき候補とtrail exitを追加。次はno_londonを他の平均回帰系(RSI2)で再確認"
  }
 ]

@@ -261,7 +261,14 @@ STRATEGIES = {
     "rsi_reversion": {
         "label": "RSI逆張り",
         "func": rsi_reversion,
-        "grid": _grid(period=[14], low=[25, 30], high=[70, 75], trend=[0, 200]),
+        "grid": _grid(period=[14], low=[25, 30], high=[70, 75], trend=[0])
+        + _grid(period=[14], low=[25], high=[70, 75], trend=[200])
+        + [{"period": 14, "low": 25, "high": 70, "trend": 0, "f_vol": "high", "f_session": "no_london"}],
+        "exits": [
+            {"sl_atr": 1.5, "tp_atr": 2.0},
+            {"sl_atr": 2.0, "tp_atr": 3.0},
+            {"sl_atr": 1.5, "tp_atr": 3.0, "trail_atr": 1.5},
+        ],
     },
     "breakout": {
         "label": "ブレイクアウト",
