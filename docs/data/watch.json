@@ -165,6 +165,17 @@
    ],
    "level": "mid",
    "reason": "米Q3 GDP改定値・11月コアPCE 13:30 UTC（FXStreet等の週間予定）"
+  },
+  {
+   "id": 16,
+   "made": 1797971117,
+   "from": 1797971280,
+   "until": 1798050300,
+   "cur": [
+    "JPY"
+   ],
+   "level": "mid",
+   "reason": "USDJPYが162円台の高値圏から160円台へ、為替介入警戒と年末薄商い、米PCE・植田総裁講演(12/24)前（OANDA週間まとめ・みんかぶ報道）"
   }
  ],
  "enforce": false,
