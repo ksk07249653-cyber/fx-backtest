@@ -18437,5 +18437,131 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "RSI2押し目のmax_bars24は両期間で悪化。時間切りは不要。RSI2押し目自体が学習・検証とも赤字(PF0.93-0.99)なので、決済より入口条件(別のRSI期間など)を見直すか、採用候補としての優先度を下げる。"
+ },
+ {
+  "id": 149,
+  "time": 1797913495,
+  "title": "MAクロスにSMA200フィルタ",
+  "hypothesis": "実トレードでトレンド逆行が負け(PF0.84)。f_smaで200SMAの上下に合わせた方向だけ取れば改善する",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_sma": 200
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=10 slow=30 f_sma=200／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2904,
+     "net": -278349,
+     "win_rate": 31.7,
+     "pf": 0.87,
+     "avg_win": 2093,
+     "avg_loss": -1112,
+     "expectancy": -96,
+     "ret_pct_per_pair": -19.88
+    },
+    "test": {
+     "n": 1184,
+     "net": -25264,
+     "win_rate": 33.8,
+     "pf": 0.97,
+     "avg_win": 2396,
+     "avg_loss": -1255,
+     "expectancy": -21,
+     "ret_pct_per_pair": -1.8
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1438,
+     "net": -53050,
+     "win_rate": 34.6,
+     "pf": 0.96,
+     "avg_win": 2464,
+     "avg_loss": -1358,
+     "expectancy": -37,
+     "ret_pct_per_pair": -3.79
+    },
+    "test": {
+     "n": 619,
+     "net": -41038,
+     "win_rate": 33.4,
+     "pf": 0.93,
+     "avg_win": 2507,
+     "avg_loss": -1359,
+     "expectancy": -66,
+     "ret_pct_per_pair": -2.93
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 12282,
+    "variant": -5965
+   },
+   "EURJPY": {
+    "base": -14281,
+    "variant": -15847
+   },
+   "GBPJPY": {
+    "base": 36359,
+    "variant": -15375
+   },
+   "AUDJPY": {
+    "base": -14911,
+    "variant": -9541
+   },
+   "EURUSD": {
+    "base": -6619,
+    "variant": 801
+   },
+   "GBPUSD": {
+    "base": -35630,
+    "variant": -2905
+   },
+   "AUDUSD": {
+    "base": -2464,
+    "variant": 7794
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_sma\": 200, \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "MAクロス(10/30)へのSMA200フィルタは学習-278k→-53kと赤字が縮むが検証は-25k→-41kで悪化、判定保留で不採用。MAクロスは全体で赤字(PF0.87-0.97)なので、入口よりも手法自体の優先度が低い。次は別手法(bb_squeeze/dual_thrust)の組み合わせを試す。"
  }
 ]
