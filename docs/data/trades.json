@@ -2420,5 +2420,43 @@
   "balance_after": 206546,
   "run_id": 140,
   "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "GBPJPY",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30,
+   "f_dir": "short"
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 3.0,
+   "trail_atr": 1.5
+  },
+  "side": -1,
+  "units": 5000,
+  "entry_t": 1797879600,
+  "entry_px": 206.52901,
+  "sl": 206.35671,
+  "tp": 205.72758,
+  "entry_atr": 0.2671410696847098,
+  "bars_held": 14,
+  "ctx": {
+   "hour": 4,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "trailed": true,
+  "id": 69,
+  "exit_t": 1797926400,
+  "exit_px": 206.35671,
+  "reason": "トレール決済",
+  "pnl": 862,
+  "pips": 17.2,
+  "balance_after": 207408,
+  "run_id": 141,
+  "desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
  }
 ]

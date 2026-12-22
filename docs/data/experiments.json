@@ -18814,5 +18814,257 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "f_sma=50は件数が1/10に激減し両期間で損益悪化。SMA方向絞りはボリンジャー高ボラに不向き。次はRSI逆張り以外の別手法(nr_breakout等)の絞り込みを試す。"
+ },
+ {
+  "id": 152,
+  "time": 1797942317,
+  "title": "BBスクイーズ売り限定に高ボラ",
+  "hypothesis": "スクイーズ売り限定に高ボラ条件を足すと偽ブレイクが減るか",
+  "base": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー・スクイーズ（period=20 look=120 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー・スクイーズ（period=20 look=120 f_dir=short f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 381,
+     "net": 46721,
+     "win_rate": 42.3,
+     "pf": 1.12,
+     "avg_win": 2773,
+     "avg_loss": -1817,
+     "expectancy": 123,
+     "ret_pct_per_pair": 3.34
+    },
+    "test": {
+     "n": 158,
+     "net": 46009,
+     "win_rate": 45.6,
+     "pf": 1.28,
+     "avg_win": 2885,
+     "avg_loss": -1880,
+     "expectancy": 291,
+     "ret_pct_per_pair": 3.29
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 67,
+     "net": -19927,
+     "win_rate": 34.3,
+     "pf": 0.75,
+     "avg_win": 2581,
+     "avg_loss": -1802,
+     "expectancy": -297,
+     "ret_pct_per_pair": -1.42
+    },
+    "test": {
+     "n": 19,
+     "net": 32913,
+     "win_rate": 78.9,
+     "pf": 5.44,
+     "avg_win": 2688,
+     "avg_loss": -1851,
+     "expectancy": 1732,
+     "ret_pct_per_pair": 2.35
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 1507,
+    "variant": 3428
+   },
+   "EURJPY": {
+    "base": -7241,
+    "variant": 641
+   },
+   "GBPJPY": {
+    "base": -1154,
+    "variant": 7410
+   },
+   "AUDJPY": {
+    "base": 12506,
+    "variant": 730
+   },
+   "EURUSD": {
+    "base": 24860,
+    "variant": 8439
+   },
+   "GBPUSD": {
+    "base": 5095,
+    "variant": 3840
+   },
+   "AUDUSD": {
+    "base": 10436,
+    "variant": 8425
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "BBスクイーズ売り限定+高ボラは件数が1/6以下に激減し学習期間が赤字化(PF1.12→0.75)で悪化。高ボラ絞りはスクイーズに不向き。スクイーズは絞り込み打ち止め。"
+ },
+ {
+  "id": 153,
+  "time": 1797942318,
+  "title": "デュアルスラスト売り限定にSMA50",
+  "hypothesis": "売り限定をSMA下向きの時だけに絞ると逆行負けが減るか",
+  "base": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.5,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.5,
+    "f_dir": "short",
+    "f_sma": 50
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "デュアル・スラスト（n=4 k=0.5 f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "デュアル・スラスト（n=4 k=0.5 f_dir=short f_sma=50／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 634,
+     "net": -80031,
+     "win_rate": 37.2,
+     "pf": 0.88,
+     "avg_win": 2557,
+     "avg_loss": -1717,
+     "expectancy": -126,
+     "ret_pct_per_pair": -5.72
+    },
+    "test": {
+     "n": 273,
+     "net": 73095,
+     "win_rate": 46.2,
+     "pf": 1.27,
+     "avg_win": 2710,
+     "avg_loss": -1825,
+     "expectancy": 268,
+     "ret_pct_per_pair": 5.22
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 632,
+     "net": -77081,
+     "win_rate": 37.3,
+     "pf": 0.89,
+     "avg_win": 2557,
+     "avg_loss": -1718,
+     "expectancy": -122,
+     "ret_pct_per_pair": -5.51
+    },
+    "test": {
+     "n": 272,
+     "net": 75475,
+     "win_rate": 46.3,
+     "pf": 1.28,
+     "avg_win": 2717,
+     "avg_loss": -1828,
+     "expectancy": 277,
+     "ret_pct_per_pair": 5.39
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 5998,
+    "variant": 5998
+   },
+   "EURJPY": {
+    "base": 16058,
+    "variant": 16058
+   },
+   "GBPJPY": {
+    "base": -758,
+    "variant": -758
+   },
+   "AUDJPY": {
+    "base": 9624,
+    "variant": 9624
+   },
+   "EURUSD": {
+    "base": 6650,
+    "variant": 9030
+   },
+   "GBPUSD": {
+    "base": 18427,
+    "variant": 18427
+   },
+   "AUDUSD": {
+    "base": 17096,
+    "variant": 17096
+   }
+  },
+  "pairs_improved": 1,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"k\": 0.5, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"f_sma\": 50, \"k\": 0.5, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "合計では改善したが、改善したのは7ペア中1ペアだけ（5ペア以上が必要）。一部のペアの結果に頼った改善の可能性",
+  "adopted": false,
+  "lesson": "デュアルスラスト売り限定のSMA50はほぼ全件が既にSMA下向きで変化なし(件数634→632)。判定保留。学習期間が赤字の手法なので改良より優先度を下げる。次はnr_breakout/inside_barの試験中手法の絞り込みを試す。"
  }
 ]
