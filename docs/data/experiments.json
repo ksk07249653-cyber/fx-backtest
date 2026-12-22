@@ -18311,5 +18311,131 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "BBスクイーズ売り限定のトレールは両期間で悪化。反転待ちの手法はトレールで利が削られる。スクイーズの決済は sl2/tp3 維持。"
+ },
+ {
+  "id": 148,
+  "time": 1797899100,
+  "title": "RSI2押し目に保有24本上限",
+  "hypothesis": "analyzeで48時間超の保有がPF0.83と弱く、RSI2押し目は短期回帰手法のため長く持つと戻りが失敗している可能性。max_bars24で時間切りを試す",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0,
+    "max_bars": 24
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×1.5・利確ATR×2.0・最長24本）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 4548,
+     "net": -54442,
+     "win_rate": 42.8,
+     "pf": 0.99,
+     "avg_win": 2683,
+     "avg_loss": -2031,
+     "expectancy": -12,
+     "ret_pct_per_pair": -3.89
+    },
+    "test": {
+     "n": 1873,
+     "net": -127562,
+     "win_rate": 41.1,
+     "pf": 0.93,
+     "avg_win": 2338,
+     "avg_loss": -1748,
+     "expectancy": -68,
+     "ret_pct_per_pair": -9.11
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 4720,
+     "net": -78663,
+     "win_rate": 43.3,
+     "pf": 0.99,
+     "avg_win": 2574,
+     "avg_loss": -1994,
+     "expectancy": -17,
+     "ret_pct_per_pair": -5.62
+    },
+    "test": {
+     "n": 1991,
+     "net": -129538,
+     "win_rate": 42.1,
+     "pf": 0.93,
+     "avg_win": 2180,
+     "avg_loss": -1700,
+     "expectancy": -65,
+     "ret_pct_per_pair": -9.25
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -33878,
+    "variant": -33702
+   },
+   "EURJPY": {
+    "base": -52621,
+    "variant": -51212
+   },
+   "GBPJPY": {
+    "base": -20574,
+    "variant": -10233
+   },
+   "AUDJPY": {
+    "base": -36226,
+    "variant": -42390
+   },
+   "EURUSD": {
+    "base": -51278,
+    "variant": -54078
+   },
+   "GBPUSD": {
+    "base": 4217,
+    "variant": 2576
+   },
+   "AUDUSD": {
+    "base": 62798,
+    "variant": 59501
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"max_bars\": 24, \"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "RSI2押し目のmax_bars24は両期間で悪化。時間切りは不要。RSI2押し目自体が学習・検証とも赤字(PF0.93-0.99)なので、決済より入口条件(別のRSI期間など)を見直すか、採用候補としての優先度を下げる。"
  }
 ]
