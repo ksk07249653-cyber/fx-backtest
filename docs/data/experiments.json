@@ -18563,5 +18563,256 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "MAクロス(10/30)へのSMA200フィルタは学習-278k→-53kと赤字が縮むが検証は-25k→-41kで悪化、判定保留で不採用。MAクロスは全体で赤字(PF0.87-0.97)なので、入口よりも手法自体の優先度が低い。次は別手法(bb_squeeze/dual_thrust)の組み合わせを試す。"
+ },
+ {
+  "id": 150,
+  "time": 1797927897,
+  "title": "ボリンジャー高ボラ tp4.0",
+  "hypothesis": "高ボラの逆張りは利確を広げれば伸びる可能性。tp3.0は検証のみ改善だった(#8)ので再検証",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 4.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×4.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2284,
+     "net": 157429,
+     "win_rate": 44.1,
+     "pf": 1.07,
+     "avg_win": 2522,
+     "avg_loss": -1869,
+     "expectancy": 69,
+     "ret_pct_per_pair": 11.24
+    },
+    "test": {
+     "n": 917,
+     "net": 144166,
+     "win_rate": 45.9,
+     "pf": 1.15,
+     "avg_win": 2571,
+     "avg_loss": -1891,
+     "expectancy": 157,
+     "ret_pct_per_pair": 10.3
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2234,
+     "net": 126680,
+     "win_rate": 40.3,
+     "pf": 1.05,
+     "avg_win": 2894,
+     "avg_loss": -1861,
+     "expectancy": 57,
+     "ret_pct_per_pair": 9.05
+    },
+    "test": {
+     "n": 899,
+     "net": 170726,
+     "win_rate": 42.5,
+     "pf": 1.17,
+     "avg_win": 3052,
+     "avg_loss": -1925,
+     "expectancy": 190,
+     "ret_pct_per_pair": 12.19
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 13777,
+    "variant": 18593
+   },
+   "EURJPY": {
+    "base": 7008,
+    "variant": 8322
+   },
+   "GBPJPY": {
+    "base": 30090,
+    "variant": 42412
+   },
+   "AUDJPY": {
+    "base": -30990,
+    "variant": -33145
+   },
+   "EURUSD": {
+    "base": 101656,
+    "variant": 103816
+   },
+   "GBPUSD": {
+    "base": 15090,
+    "variant": 30332
+   },
+   "AUDUSD": {
+    "base": 7535,
+    "variant": 396
+   }
+  },
+  "pairs_improved": 5,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 4.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラtp4.0は検証のみ改善(+144k→+171k)、学習+157k→+127kで判定保留。期間で割れるため不採用。tp3.0維持。決済幅は打ち止め。"
+ },
+ {
+  "id": 151,
+  "time": 1797927901,
+  "title": "ボリンジャー高ボラにf_sma20",
+  "hypothesis": "実トレードで買いが負け越し(PF0.59)。SMA方向絞りで逆行側を除外できるか（f_sma=50は未試行）",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high",
+    "f_sma": 50
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high f_sma=50／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2284,
+     "net": 157429,
+     "win_rate": 44.1,
+     "pf": 1.07,
+     "avg_win": 2522,
+     "avg_loss": -1869,
+     "expectancy": 69,
+     "ret_pct_per_pair": 11.24
+    },
+    "test": {
+     "n": 917,
+     "net": 144166,
+     "win_rate": 45.9,
+     "pf": 1.15,
+     "avg_win": 2571,
+     "avg_loss": -1891,
+     "expectancy": 157,
+     "ret_pct_per_pair": 10.3
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 227,
+     "net": 49262,
+     "win_rate": 44.1,
+     "pf": 1.22,
+     "avg_win": 2735,
+     "avg_loss": -1766,
+     "expectancy": 217,
+     "ret_pct_per_pair": 3.52
+    },
+    "test": {
+     "n": 93,
+     "net": 39052,
+     "win_rate": 49.5,
+     "pf": 1.47,
+     "avg_win": 2662,
+     "avg_loss": -1774,
+     "expectancy": 420,
+     "ret_pct_per_pair": 2.79
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 13777,
+    "variant": -4205
+   },
+   "EURJPY": {
+    "base": 7008,
+    "variant": 1789
+   },
+   "GBPJPY": {
+    "base": 30090,
+    "variant": 12488
+   },
+   "AUDJPY": {
+    "base": -30990,
+    "variant": 9052
+   },
+   "EURUSD": {
+    "base": 101656,
+    "variant": 21853
+   },
+   "GBPUSD": {
+    "base": 15090,
+    "variant": -11097
+   },
+   "AUDUSD": {
+    "base": 7535,
+    "variant": 9172
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_sma\": 50, \"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "f_sma=50は件数が1/10に激減し両期間で損益悪化。SMA方向絞りはボリンジャー高ボラに不向き。次はRSI逆張り以外の別手法(nr_breakout等)の絞り込みを試す。"
  }
 ]

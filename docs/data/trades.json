@@ -2384,5 +2384,41 @@
   "balance_after": 203969,
   "run_id": 136,
   "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
+ },
+ {
+  "pair": "EURUSD",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.0,
+   "f_vol": "high"
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": -1,
+  "units": 5000,
+  "entry_t": 1797868800,
+  "entry_px": 1.07124,
+  "sl": 1.07336,
+  "tp": 1.06805,
+  "entry_atr": 0.0010625805173601424,
+  "bars_held": 15,
+  "ctx": {
+   "hour": 1,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 68,
+  "exit_t": 1797919200,
+  "exit_px": 1.06805,
+  "reason": "利確",
+  "pnl": 2577,
+  "pips": 31.9,
+  "balance_after": 206546,
+  "run_id": 140,
+  "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）"
  }
 ]
