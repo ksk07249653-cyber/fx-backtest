@@ -2535,5 +2535,41 @@
   "balance_after": 204034,
   "run_id": 147,
   "desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "rsi2_pullback",
+  "params": {
+   "trend": 200,
+   "low": 20,
+   "high": 80
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 9000,
+  "entry_t": 1797962400,
+  "entry_px": 0.6502,
+  "sl": 0.64883,
+  "tp": 0.65227,
+  "entry_atr": 0.0006879014628274101,
+  "bars_held": 20,
+  "ctx": {
+   "hour": 3,
+   "session": "NY",
+   "trend": "上昇",
+   "vol": "低"
+  },
+  "id": 72,
+  "exit_t": 1798030800,
+  "exit_px": 0.64883,
+  "reason": "損切り",
+  "pnl": -1996,
+  "pips": -13.7,
+  "balance_after": 202038,
+  "run_id": 148,
+  "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×2.0・利確ATR×3.0）"
  }
 ]
