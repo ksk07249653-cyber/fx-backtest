@@ -19816,5 +19816,139 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "inside_barの売り限定は検証-207k→-28kと縮むが学習は-237k→-251kで悪化、判定保留。期間で割れるため不採用。次はlondon_breakoutの再検証(12/24以降)か別の新手法。"
+ },
+ {
+  "id": 160,
+  "time": 1797999902,
+  "title": "RSI逆張り高ボラ・ロンドン除外に売り限定",
+  "hypothesis": "analyzeで売りがPF1.64・買いPF0.56。直近採用のRSI逆張り(高ボラ・ロンドン除外)に売り限定を足すと買い負けを避けられるはず",
+  "base": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high",
+    "f_session": "no_london"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high",
+    "f_session": "no_london",
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high f_session=no_london／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high f_session=no_london f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 673,
+     "net": 36936,
+     "win_rate": 37.7,
+     "pf": 1.07,
+     "avg_win": 2199,
+     "avg_loss": -1245,
+     "expectancy": 55,
+     "ret_pct_per_pair": 2.64
+    },
+    "test": {
+     "n": 258,
+     "net": 44175,
+     "win_rate": 40.3,
+     "pf": 1.23,
+     "avg_win": 2265,
+     "avg_loss": -1243,
+     "expectancy": 171,
+     "ret_pct_per_pair": 3.16
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 421,
+     "net": 12673,
+     "win_rate": 35.9,
+     "pf": 1.04,
+     "avg_win": 2231,
+     "avg_loss": -1201,
+     "expectancy": 30,
+     "ret_pct_per_pair": 0.91
+    },
+    "test": {
+     "n": 125,
+     "net": 23429,
+     "win_rate": 39.2,
+     "pf": 1.25,
+     "avg_win": 2372,
+     "avg_loss": -1221,
+     "expectancy": 187,
+     "ret_pct_per_pair": 1.67
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 19926,
+    "variant": 20811
+   },
+   "EURJPY": {
+    "base": -1229,
+    "variant": -863
+   },
+   "GBPJPY": {
+    "base": -16367,
+    "variant": -16833
+   },
+   "AUDJPY": {
+    "base": -10156,
+    "variant": -843
+   },
+   "EURUSD": {
+    "base": 35946,
+    "variant": 16799
+   },
+   "GBPUSD": {
+    "base": -4749,
+    "variant": -1379
+   },
+   "AUDUSD": {
+    "base": 20804,
+    "variant": 5737
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_session\": \"no_london\", \"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_session\": \"no_london\", \"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "RSI逆張り高ボラ・ロンドン除外への売り限定は件数が半減し両期間で損益悪化。買いも稼いでおり方向限定は不要。次はtp/slの組み合わせか別手法の時間帯絞りを試す。"
  }
 ]

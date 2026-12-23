@@ -2458,5 +2458,41 @@
   "balance_after": 207408,
   "run_id": 141,
   "desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
+ },
+ {
+  "pair": "GBPJPY",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 3.0,
+   "trail_atr": 1.5
+  },
+  "side": 1,
+  "units": 5000,
+  "entry_t": 1797948000,
+  "entry_px": 206.876,
+  "sl": 206.52424,
+  "tp": 207.5795,
+  "entry_atr": 0.23450251988002233,
+  "bars_held": 9,
+  "ctx": {
+   "hour": 23,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "低"
+  },
+  "id": 70,
+  "exit_t": 1797976800,
+  "exit_px": 206.52424,
+  "reason": "損切り",
+  "pnl": -1759,
+  "pips": -35.2,
+  "balance_after": 205649,
+  "run_id": 145,
+  "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
  }
 ]
