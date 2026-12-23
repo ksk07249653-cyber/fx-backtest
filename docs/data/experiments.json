@@ -20582,5 +20582,257 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "RSI2押し目のtp2.0は学習で改善・検証で悪化し判定保留。勝率は上がるが検証PF0.89。決済見直しでは救えず、RSI2は入口か別の使い方を検討。"
+ },
+ {
+  "id": 166,
+  "time": 1798057504,
+  "title": "ボリンジャー高ボラ損切り狭め",
+  "hypothesis": "逆張りは損切りを狭めると損小利大になり得る。sl1.0でRR改善を狙う",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.0,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.0・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2490,
+     "net": 240479,
+     "win_rate": 45.4,
+     "pf": 1.09,
+     "avg_win": 2630,
+     "avg_loss": -2009,
+     "expectancy": 97,
+     "ret_pct_per_pair": 17.18
+    },
+    "test": {
+     "n": 1009,
+     "net": 163200,
+     "win_rate": 46.6,
+     "pf": 1.16,
+     "avg_win": 2556,
+     "avg_loss": -1926,
+     "expectancy": 162,
+     "ret_pct_per_pair": 11.66
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2602,
+     "net": 214711,
+     "win_rate": 35.0,
+     "pf": 1.06,
+     "avg_win": 4065,
+     "avg_loss": -2063,
+     "expectancy": 83,
+     "ret_pct_per_pair": 15.34
+    },
+    "test": {
+     "n": 1054,
+     "net": 127850,
+     "win_rate": 35.6,
+     "pf": 1.1,
+     "avg_win": 3810,
+     "avg_loss": -1916,
+     "expectancy": 121,
+     "ret_pct_per_pair": 9.13
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 33786,
+    "variant": 48848
+   },
+   "EURJPY": {
+    "base": 17641,
+    "variant": 8776
+   },
+   "GBPJPY": {
+    "base": -1179,
+    "variant": -28760
+   },
+   "AUDJPY": {
+    "base": -30353,
+    "variant": -36960
+   },
+   "EURUSD": {
+    "base": 74647,
+    "variant": 127180
+   },
+   "GBPUSD": {
+    "base": 31082,
+    "variant": 5559
+   },
+   "AUDUSD": {
+    "base": 37576,
+    "variant": 3207
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.0, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "sl1.0は勝率が46→35%に落ち両期間で悪化。平均回帰は損切りを狭めると刈られる。損切りは現状1.5維持。次は別手法の入口条件を試す。"
+ },
+ {
+  "id": 167,
+  "time": 1798057505,
+  "title": "RSI2押し目 損切り広げ",
+  "hypothesis": "RSI2押し目は損切りで刈られる可能性。sl3.0で耐える",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 3.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×3.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2819,
+     "net": 103911,
+     "win_rate": 40.7,
+     "pf": 1.03,
+     "avg_win": 3032,
+     "avg_loss": -2018,
+     "expectancy": 37,
+     "ret_pct_per_pair": 7.42
+    },
+    "test": {
+     "n": 1223,
+     "net": -85902,
+     "win_rate": 38.2,
+     "pf": 0.93,
+     "avg_win": 2542,
+     "avg_loss": -1684,
+     "expectancy": -70,
+     "ret_pct_per_pair": -6.14
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2328,
+     "net": 37136,
+     "win_rate": 49.1,
+     "pf": 1.02,
+     "avg_win": 1796,
+     "avg_loss": -1704,
+     "expectancy": 16,
+     "ret_pct_per_pair": 2.65
+    },
+    "test": {
+     "n": 992,
+     "net": -78113,
+     "win_rate": 46.4,
+     "pf": 0.9,
+     "avg_win": 1600,
+     "avg_loss": -1530,
+     "expectancy": -79,
+     "ret_pct_per_pair": -5.58
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -18360,
+    "variant": -17457
+   },
+   "EURJPY": {
+    "base": -5461,
+    "variant": -7136
+   },
+   "GBPJPY": {
+    "base": -50593,
+    "variant": -26440
+   },
+   "AUDJPY": {
+    "base": -19822,
+    "variant": -10217
+   },
+   "EURUSD": {
+    "base": -20949,
+    "variant": -11338
+   },
+   "GBPUSD": {
+    "base": -1638,
+    "variant": -21875
+   },
+   "AUDUSD": {
+    "base": 30921,
+    "variant": 16350
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_session\": \"no_tokyo\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 3.0, \"tp_atr\": 3.0}, \"params\": {\"f_session\": \"no_tokyo\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "RSI2押し目のsl3.0は学習の損益が半減し検証は小幅改善で判定保留。損切りを広げても検証PF1未満のまま。RSI2は決済ではなく入口(通貨ペア別)の問題。次はAUDUSD以外で弱い点の原因をdiagnoseで調べる。"
  }
 ]
