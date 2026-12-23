@@ -112,5 +112,11 @@
   "title": "新手法調査: 今回も追加見送り",
   "body": "試験中3手法(london_breakout/nr_breakout/inside_bar)は14日以内に検証済みで本採用検証は不可（london_breakoutは12/24以降に再検証可）。既存手法の絞り込み・決済はほぼ試し尽くしたため、次回は london_breakout の再検証か、新しい試験中手法を追加する。",
   "adopted": false
+ },
+ {
+  "time": 1798014317,
+  "title": "新手法調査: 見送り（検証待ち）",
+  "body": "試験中3手法は14日以内に検証済み。london_breakoutは12/24以降に再検証可。本日の絞り込み実験(#160,#161)も改善なしで、新手法の追加は見送り。次回はlondon_breakoutの本採用検証。",
+  "adopted": false
  }
 ]
