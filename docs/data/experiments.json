@@ -20078,5 +20078,258 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "MAクロス売り限定のno_londonは学習の赤字が縮むが検証の損益が減り判定保留。ロンドン除外はMAクロスには不要。次はMAクロスの決済側(trail1.0)か、nr_breakout/inside_barの決済見直し。"
+ },
+ {
+  "id": 162,
+  "time": 1798028693,
+  "title": "MAクロス売り限定にtrail1.0",
+  "hypothesis": "#161の学びで次はtrail1.0。トレール幅を狭めて利益を早く確保できるか",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.0
+   }
+  },
+  "base_desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1403,
+     "net": -122715,
+     "win_rate": 32.9,
+     "pf": 0.9,
+     "avg_win": 2381,
+     "avg_loss": -1296,
+     "expectancy": -87,
+     "ret_pct_per_pair": -8.77
+    },
+    "test": {
+     "n": 584,
+     "net": 47124,
+     "win_rate": 35.8,
+     "pf": 1.1,
+     "avg_win": 2575,
+     "avg_loss": -1309,
+     "expectancy": 81,
+     "ret_pct_per_pair": 3.37
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1420,
+     "net": -74006,
+     "win_rate": 37.1,
+     "pf": 0.93,
+     "avg_win": 1733,
+     "avg_loss": -1105,
+     "expectancy": -52,
+     "ret_pct_per_pair": -5.29
+    },
+    "test": {
+     "n": 587,
+     "net": 3177,
+     "win_rate": 38.0,
+     "pf": 1.01,
+     "avg_win": 1830,
+     "avg_loss": -1112,
+     "expectancy": 5,
+     "ret_pct_per_pair": 0.23
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -17668,
+    "variant": -25424
+   },
+   "EURJPY": {
+    "base": 6107,
+    "variant": 7172
+   },
+   "GBPJPY": {
+    "base": 48317,
+    "variant": 15792
+   },
+   "AUDJPY": {
+    "base": 5162,
+    "variant": -533
+   },
+   "EURUSD": {
+    "base": 15001,
+    "variant": 10283
+   },
+   "GBPUSD": {
+    "base": -3916,
+    "variant": 4069
+   },
+   "AUDUSD": {
+    "base": -5879,
+    "variant": -8182
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.0}, \"params\": {\"f_dir\": \"short\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "trail1.0は学習-123k→-74kと縮むが検証+47k→+3kに悪化し判定保留。狭すぎるトレールは検証で利を削る。MAクロスの決済は現状維持。次はボリンジャー高ボラの時間帯(f_session)かEURUSD/GBPJPY別の絞りを試す。"
+ },
+ {
+  "id": 163,
+  "time": 1798028702,
+  "title": "ボリンジャー高ボラにロンドン除外",
+  "hypothesis": "実トレードでロンドン時間帯がPF0.49と悪い。RSI逆張りでno_londonが有効だったので平均回帰系のボリンジャーにも適用",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high",
+    "f_session": "no_london"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high f_session=no_london／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2480,
+     "net": 238858,
+     "win_rate": 45.4,
+     "pf": 1.09,
+     "avg_win": 2629,
+     "avg_loss": -2007,
+     "expectancy": 96,
+     "ret_pct_per_pair": 17.06
+    },
+    "test": {
+     "n": 1016,
+     "net": 157072,
+     "win_rate": 46.5,
+     "pf": 1.15,
+     "avg_win": 2547,
+     "avg_loss": -1921,
+     "expectancy": 155,
+     "ret_pct_per_pair": 11.22
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1706,
+     "net": 228353,
+     "win_rate": 45.9,
+     "pf": 1.13,
+     "avg_win": 2581,
+     "avg_loss": -1942,
+     "expectancy": 134,
+     "ret_pct_per_pair": 16.31
+    },
+    "test": {
+     "n": 687,
+     "net": 96873,
+     "win_rate": 46.1,
+     "pf": 1.14,
+     "avg_win": 2546,
+     "avg_loss": -1920,
+     "expectancy": 141,
+     "ret_pct_per_pair": 6.92
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 33766,
+    "variant": 12735
+   },
+   "EURJPY": {
+    "base": 15657,
+    "variant": 3946
+   },
+   "GBPJPY": {
+    "base": -1147,
+    "variant": 8866
+   },
+   "AUDJPY": {
+    "base": -32203,
+    "variant": -26674
+   },
+   "EURUSD": {
+    "base": 74647,
+    "variant": 44493
+   },
+   "GBPUSD": {
+    "base": 28777,
+    "variant": 44881
+   },
+   "AUDUSD": {
+    "base": 37575,
+    "variant": 8626
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_session\": \"no_london\", \"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラのno_londonは両期間で損益悪化(件数3割減)。ロンドンを外すと稼ぎも失う。ボリンジャーに時間帯絞りは不要。次はボリンジャーのsl/tp別組み合わせか、RSI2の決済見直し。"
  }
 ]
