@@ -20962,5 +20962,131 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "RSI2押し目の高ボラ限定は学習-132k悪化・検証+90k改善で期間が割れ判定保留。入口の絞りでは安定しない。次はRSI2の通貨ペア別の弱点か、12/24以降のlondon_breakout再検証。"
+ },
+ {
+  "id": 169,
+  "time": 1798086291,
+  "title": "ボリンジャー高ボラに売り限定",
+  "hypothesis": "実トレードで売りPF1.56・買いPF0.6。高ボラのボリンジャーも売り限定で質が上がるか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high",
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2497,
+     "net": 233140,
+     "win_rate": 45.4,
+     "pf": 1.09,
+     "avg_win": 2615,
+     "avg_loss": -2004,
+     "expectancy": 93,
+     "ret_pct_per_pair": 16.65
+    },
+    "test": {
+     "n": 1000,
+     "net": 155565,
+     "win_rate": 46.3,
+     "pf": 1.15,
+     "avg_win": 2543,
+     "avg_loss": -1903,
+     "expectancy": 156,
+     "ret_pct_per_pair": 11.11
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1162,
+     "net": 36669,
+     "win_rate": 43.5,
+     "pf": 1.03,
+     "avg_win": 2524,
+     "avg_loss": -1891,
+     "expectancy": 32,
+     "ret_pct_per_pair": 2.62
+    },
+    "test": {
+     "n": 403,
+     "net": 101568,
+     "win_rate": 48.1,
+     "pf": 1.26,
+     "avg_win": 2546,
+     "avg_loss": -1877,
+     "expectancy": 252,
+     "ret_pct_per_pair": 7.25
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 33031,
+    "variant": 10358
+   },
+   "EURJPY": {
+    "base": 14616,
+    "variant": 21333
+   },
+   "GBPJPY": {
+    "base": -1603,
+    "variant": 8533
+   },
+   "AUDJPY": {
+    "base": -32230,
+    "variant": -12221
+   },
+   "EURUSD": {
+    "base": 79178,
+    "variant": 32329
+   },
+   "GBPUSD": {
+    "base": 30085,
+    "variant": 36989
+   },
+   "AUDUSD": {
+    "base": 32488,
+    "variant": 4247
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラの売り限定は件数が半減し両期間で損益悪化。買いも稼いでおり方向限定は不要。次は12/24以降のlondon_breakout再検証か、nr_breakoutの決済見直し。"
  }
 ]
