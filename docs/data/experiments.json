@@ -21835,5 +21835,257 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "RSI2押し目の売り限定は検証期間のみ改善(+13k)、学習期間は悪化で判定保留。期間で割れるため不採用。次はf_trend併用や別ペア別の方向偏りを試す。"
+ },
+ {
+  "id": 176,
+  "time": 1798143897,
+  "title": "デュアルスラストの利確拡大",
+  "hypothesis": "突破系は伸びる時に大きく取れるので利確を広げトレールを足す",
+  "base": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.3
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.3
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 4.0,
+    "trail_atr": 2.0
+   }
+  },
+  "base_desc": "デュアル・スラスト（n=4 k=0.3／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "デュアル・スラスト（n=4 k=0.3／損切りATR×2.0・利確ATR×4.0・トレールATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2564,
+     "net": -150775,
+     "win_rate": 37.9,
+     "pf": 0.94,
+     "avg_win": 2457,
+     "avg_loss": -1595,
+     "expectancy": -59,
+     "ret_pct_per_pair": -10.77
+    },
+    "test": {
+     "n": 1044,
+     "net": 55074,
+     "win_rate": 40.6,
+     "pf": 1.05,
+     "avg_win": 2693,
+     "avg_loss": -1753,
+     "expectancy": 53,
+     "ret_pct_per_pair": 3.93
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2649,
+     "net": -158075,
+     "win_rate": 34.5,
+     "pf": 0.92,
+     "avg_win": 2064,
+     "avg_loss": -1178,
+     "expectancy": -60,
+     "ret_pct_per_pair": -11.29
+    },
+    "test": {
+     "n": 1086,
+     "net": 6356,
+     "win_rate": 37.2,
+     "pf": 1.01,
+     "avg_win": 2139,
+     "avg_loss": -1258,
+     "expectancy": 6,
+     "ret_pct_per_pair": 0.45
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -28718,
+    "variant": -25008
+   },
+   "EURJPY": {
+    "base": -29836,
+    "variant": -14823
+   },
+   "GBPJPY": {
+    "base": 2050,
+    "variant": -11382
+   },
+   "AUDJPY": {
+    "base": 53726,
+    "variant": 29274
+   },
+   "EURUSD": {
+    "base": -15040,
+    "variant": -7497
+   },
+   "GBPUSD": {
+    "base": 57754,
+    "variant": 32229
+   },
+   "AUDUSD": {
+    "base": 15138,
+    "variant": 3563
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"k\": 0.3, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 4.0, \"trail_atr\": 2.0}, \"params\": {\"k\": 0.3, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "デュアルスラストの tp4+trail2 は両期間で悪化(検証PF1.05→1.01)。突破系は決済を広げても伸びない。次は時間帯(f_session)か通貨ペア別の弱点を試す。"
+ },
+ {
+  "id": 177,
+  "time": 1798143900,
+  "title": "RSI2押し目にトレール",
+  "hypothesis": "RSI2押し目は損切り拡大・方向限定でも検証PF1未満。利確後の伸びを拾えるかトレールで確認",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 4.0,
+    "trail_atr": 2.0
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×2.0・利確ATR×4.0・トレールATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2818,
+     "net": 87445,
+     "win_rate": 40.6,
+     "pf": 1.03,
+     "avg_win": 3007,
+     "avg_loss": -2003,
+     "expectancy": 31,
+     "ret_pct_per_pair": 6.25
+    },
+    "test": {
+     "n": 1218,
+     "net": -94934,
+     "win_rate": 38.0,
+     "pf": 0.93,
+     "avg_win": 2534,
+     "avg_loss": -1680,
+     "expectancy": -78,
+     "ret_pct_per_pair": -6.78
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 3330,
+     "net": 11424,
+     "win_rate": 36.0,
+     "pf": 1.0,
+     "avg_win": 2406,
+     "avg_loss": -1350,
+     "expectancy": 3,
+     "ret_pct_per_pair": 0.82
+    },
+    "test": {
+     "n": 1455,
+     "net": -77185,
+     "win_rate": 34.2,
+     "pf": 0.93,
+     "avg_win": 2186,
+     "avg_loss": -1218,
+     "expectancy": -53,
+     "ret_pct_per_pair": -5.51
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -23298,
+    "variant": -44391
+   },
+   "EURJPY": {
+    "base": -6473,
+    "variant": -23950
+   },
+   "GBPJPY": {
+    "base": -50326,
+    "variant": -37700
+   },
+   "AUDJPY": {
+    "base": -20401,
+    "variant": 5637
+   },
+   "EURUSD": {
+    "base": -25112,
+    "variant": -7671
+   },
+   "GBPUSD": {
+    "base": -6900,
+    "variant": -15332
+   },
+   "AUDUSD": {
+    "base": 37576,
+    "variant": 46222
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_session\": \"no_tokyo\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 4.0, \"trail_atr\": 2.0}, \"params\": {\"f_session\": \"no_tokyo\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "RSI2押し目の tp4+trail2 は検証のみ小幅改善・学習は悪化で判定保留。決済側では赤字を脱せず不採用。次はペア別の方向偏りか f_sma 併用を試す。"
  }
 ]
