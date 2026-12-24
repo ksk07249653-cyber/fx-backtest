@@ -298,7 +298,6 @@ STRATEGIES = {
     "london_breakout": {
         "label": "ロンドン・ブレイクアウト",
         "func": london_breakout,
-        "trial": True,  # 2026-12 のウォークフォワード検証で、入れると成績が下がったため試験中
         "grid": _grid(range_hours=[1, 3, 6], window=[4, 8]),
         "exits": [
             {"sl_atr": 1.5, "tp_atr": 2.0},

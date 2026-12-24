@@ -98,5 +98,30 @@
   },
   "verdict": "悪化",
   "reason": "損益が減った"
+ },
+ {
+  "id": 5,
+  "time": 1798115094,
+  "mode": "candidate",
+  "strategy": "london_breakout",
+  "label": "ロンドン・ブレイクアウト",
+  "weeks": 52,
+  "window_days": 180,
+  "with": {
+   "pnl": 118162,
+   "trades": 677,
+   "weeks_pos": 30,
+   "weeks": 52,
+   "max_dd": 20120
+  },
+  "without": {
+   "pnl": 114836,
+   "trades": 679,
+   "weeks_pos": 31,
+   "weeks": 52,
+   "max_dd": 19549
+  },
+  "verdict": "改善",
+  "reason": "損益が増え、最大の落ち込みも1割以上は悪化していない"
  }
 ]
