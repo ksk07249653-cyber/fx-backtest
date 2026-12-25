@@ -35,15 +35,15 @@
  },
  "last_t": {
   "USDJPY": 1798186782,
-  "EURJPY": 1798196400,
+  "EURJPY": 1798210800,
   "GBPJPY": 1798187141,
   "AUDJPY": 1798188611,
   "EURUSD": 1798184950,
   "GBPUSD": 1798192268,
-  "AUDUSD": 1798196400
+  "AUDUSD": 1798210800
  },
  "next_trade_id": 13,
  "promoted": null,
  "events": [],
- "updated": 1798201477
+ "updated": 1798215880
 }

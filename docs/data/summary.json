@@ -1,5 +1,5 @@
 {
- "updated": 1798201477,
+ "updated": 1798215880,
  "initial_balance": 200000,
  "leverage": 10,
  "balance": 205916,
@@ -26,7 +26,7 @@
    "sl": 0.65055,
    "tp": 0.65371,
    "entry_atr": 0.0006320604256221227,
-   "bars_held": 15,
+   "bars_held": 19,
    "ctx": {
     "hour": 6,
     "session": "早朝",
@@ -90,15 +90,15 @@
    "key": "EURUSD|bollinger_reversion|f_vol=high,k=2.0,period=20|sl_atr=2.0/tp_atr=3.0",
    "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
    "score": 32.77,
-   "dsr": 0.393,
-   "pbo": 0.254,
+   "dsr": 0.405,
+   "pbo": 0.218,
    "long": {
-    "trades": 488,
-    "net": 78359,
-    "ret_pct": 39.18,
-    "win_rate": 45.9,
-    "pf": 1.15,
-    "max_dd_pct": 19.37,
+    "trades": 490,
+    "net": 71237,
+    "ret_pct": 35.62,
+    "win_rate": 45.5,
+    "pf": 1.14,
+    "max_dd_pct": 21.67,
     "days": 1019
    }
   },
@@ -118,9 +118,9 @@
    },
    "key": "AUDUSD|rsi2_pullback|f_session=no_tokyo,high=80,low=20,trend=200|sl_atr=2.0/tp_atr=3.0",
    "desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×2.0・利確ATR×3.0）",
-   "score": 29.23,
-   "dsr": 0.155,
-   "pbo": 0.397,
+   "score": 29.03,
+   "dsr": 0.16,
+   "pbo": 0.405,
    "long": {
     "trades": 627,
     "net": 67755,
@@ -128,7 +128,7 @@
     "win_rate": 42.4,
     "pf": 1.09,
     "max_dd_pct": 24.68,
-    "days": 1019
+    "days": 1020
    }
   },
   {
@@ -146,7 +146,7 @@
    "key": "GBPUSD|dual_thrust|k=0.3,n=4|sl_atr=2.0/tp_atr=3.0",
    "desc": "デュアル・スラスト（n=4 k=0.3／損切りATR×2.0・利確ATR×3.0）",
    "score": 24.16,
-   "dsr": 0.25,
+   "dsr": 0.259,
    "pbo": 0.448,
    "long": {
     "trades": 533,
@@ -175,7 +175,7 @@
    "key": "GBPJPY|ma_cross|f_dir=short,fast=10,slow=30|sl_atr=1.5/tp_atr=3.0/trail_atr=1.5",
    "desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
    "score": 23.94,
-   "dsr": 0.37,
+   "dsr": 0.383,
    "pbo": 0.218,
    "long": {
     "trades": 285,
@@ -188,7 +188,7 @@
    }
   }
  ],
- "run_count": 159,
+ "run_count": 160,
  "started": 1795082569,
  "total": {
   "trades": 75,
@@ -200,16 +200,16 @@
  },
  "research": {
   "trials": 987,
-  "sr_var": 0.006482,
-  "sr_expected_max": 0.2618,
+  "sr_var": 0.006367,
+  "sr_expected_max": 0.2594,
   "pbo": {
    "USDJPY": 0.044,
-   "EURJPY": 0.524,
+   "EURJPY": 0.516,
    "GBPJPY": 0.218,
-   "AUDJPY": 0.548,
-   "EURUSD": 0.254,
+   "AUDJPY": 0.54,
+   "EURUSD": 0.218,
    "GBPUSD": 0.448,
-   "AUDUSD": 0.397
+   "AUDUSD": 0.405
   },
   "pbo_max": 0.5,
   "long_min_pf": 1.0,
