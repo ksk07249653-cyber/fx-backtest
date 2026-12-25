@@ -226,10 +226,10 @@
  "decided": null,
  "stats": {
   "flagged": {
-   "n": 10,
-   "net": 5756,
-   "pf": 1.87,
-   "win_rate": 50.0
+   "n": 11,
+   "net": 4100,
+   "pf": 1.49,
+   "win_rate": 45.5
   },
   "plain": {
    "n": 33,

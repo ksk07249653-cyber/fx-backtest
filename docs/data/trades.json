@@ -2648,5 +2648,44 @@
   "balance_after": 207572,
   "run_id": 154,
   "desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "GBPJPY",
+  "strat": "ma_cross",
+  "params": {
+   "fast": 10,
+   "slow": 30
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 3.0,
+   "trail_atr": 1.5
+  },
+  "side": -1,
+  "units": 3000,
+  "entry_t": 1798185600,
+  "entry_px": 206.619,
+  "sl": 207.23047,
+  "tp": 205.39607,
+  "entry_atr": 0.40764290945870535,
+  "bars_held": 1,
+  "ctx": {
+   "hour": 17,
+   "session": "ロンドン",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "watch": [
+   20
+  ],
+  "id": 75,
+  "exit_t": 1798187141,
+  "exit_px": 207.171,
+  "reason": "反対シグナル",
+  "pnl": -1656,
+  "pips": -55.2,
+  "balance_after": 205916,
+  "run_id": 159,
+  "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
  }
 ]
