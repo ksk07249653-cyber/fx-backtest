@@ -24,7 +24,7 @@
    "sl": 0.65055,
    "tp": 0.65371,
    "entry_atr": 0.0006320604256221227,
-   "bars_held": 7,
+   "bars_held": 11,
    "ctx": {
     "hour": 6,
     "session": "早朝",
@@ -34,13 +34,13 @@
   }
  },
  "last_t": {
-  "USDJPY": 1798167600,
-  "EURJPY": 1798167600,
-  "GBPJPY": 1798167600,
-  "AUDJPY": 1798167600,
-  "EURUSD": 1798167600,
-  "GBPUSD": 1798167600,
-  "AUDUSD": 1798167600
+  "USDJPY": 1798182000,
+  "EURJPY": 1798182000,
+  "GBPJPY": 1798182000,
+  "AUDJPY": 1798182000,
+  "EURUSD": 1798182000,
+  "GBPUSD": 1798182000,
+  "AUDUSD": 1798182000
  },
  "active": [
   {
@@ -59,11 +59,11 @@
    "key": "EURUSD|bollinger_reversion|f_vol=high,k=2.0,period=20|sl_atr=2.0/tp_atr=3.0",
    "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
    "score": 32.77,
-   "dsr": 0.393,
-   "pbo": 0.254,
+   "dsr": 0.389,
+   "pbo": 0.262,
    "long": {
     "trades": 488,
-    "net": 78364,
+    "net": 78359,
     "ret_pct": 39.18,
     "win_rate": 45.9,
     "pf": 1.15,
@@ -87,13 +87,13 @@
    },
    "key": "AUDUSD|rsi2_pullback|f_session=no_tokyo,high=80,low=20,trend=200|sl_atr=2.0/tp_atr=3.0",
    "desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×2.0・利確ATR×3.0）",
-   "score": 26.99,
-   "dsr": 0.145,
-   "pbo": 0.456,
+   "score": 27.64,
+   "dsr": 0.132,
+   "pbo": 0.444,
    "long": {
     "trades": 627,
-    "net": 66412,
-    "ret_pct": 33.21,
+    "net": 67665,
+    "ret_pct": 33.83,
     "win_rate": 42.4,
     "pf": 1.09,
     "max_dd_pct": 24.68,
@@ -115,16 +115,16 @@
    },
    "key": "GBPJPY|ma_cross|fast=10,slow=30|sl_atr=1.5/tp_atr=3.0/trail_atr=1.5",
    "desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
-   "score": 24.27,
-   "dsr": 0.205,
-   "pbo": 0.187,
+   "score": 24.23,
+   "dsr": 0.202,
+   "pbo": 0.151,
    "long": {
-    "trades": 587,
-    "net": -61558,
-    "ret_pct": -30.78,
-    "win_rate": 32.0,
+    "trades": 589,
+    "net": -63157,
+    "ret_pct": -31.58,
+    "win_rate": 31.9,
     "pf": 0.83,
-    "max_dd_pct": 50.46,
+    "max_dd_pct": 51.26,
     "days": 1019
    }
   },
@@ -143,20 +143,20 @@
    "key": "GBPUSD|dual_thrust|k=0.3,n=4|sl_atr=2.0/tp_atr=3.0",
    "desc": "デュアル・スラスト（n=4 k=0.3／損切りATR×2.0・利確ATR×3.0）",
    "score": 24.16,
-   "dsr": 0.25,
-   "pbo": 0.452,
+   "dsr": 0.244,
+   "pbo": 0.433,
    "long": {
-    "trades": 533,
-    "net": -11927,
-    "ret_pct": -5.96,
-    "win_rate": 39.8,
+    "trades": 535,
+    "net": -11806,
+    "ret_pct": -5.9,
+    "win_rate": 39.6,
     "pf": 0.97,
-    "max_dd_pct": 38.75,
+    "max_dd_pct": 36.9,
     "days": 1019
    }
   }
  ],
  "next_trade_id": 75,
- "run_count": 157,
- "updated": 1798172689
+ "run_count": 158,
+ "updated": 1798187083
 }

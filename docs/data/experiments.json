@@ -22469,5 +22469,131 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "ボリンジャー高ボラのf_sma100は件数が1/5になり両期間で悪化。平均回帰にSMA側絞りは不要。不採用。次は別手法の入口か、ペア別の除外を試す。"
+ },
+ {
+  "id": 181,
+  "time": 1798187099,
+  "title": "ボリンジャー高ボラ売り限定",
+  "hypothesis": "実トレードで買いが負け越し(PF0.68)、売り限定で改善するか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high",
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high f_dir=short／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2289,
+     "net": 193215,
+     "win_rate": 44.4,
+     "pf": 1.08,
+     "avg_win": 2546,
+     "avg_loss": -1880,
+     "expectancy": 84,
+     "ret_pct_per_pair": 13.8
+    },
+    "test": {
+     "n": 899,
+     "net": 129057,
+     "win_rate": 45.6,
+     "pf": 1.14,
+     "avg_win": 2553,
+     "avg_loss": -1877,
+     "expectancy": 144,
+     "ret_pct_per_pair": 9.22
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1068,
+     "net": -83112,
+     "win_rate": 38.4,
+     "pf": 0.93,
+     "avg_win": 2533,
+     "avg_loss": -1705,
+     "expectancy": -78,
+     "ret_pct_per_pair": -5.94
+    },
+    "test": {
+     "n": 364,
+     "net": 48794,
+     "win_rate": 43.1,
+     "pf": 1.13,
+     "avg_win": 2693,
+     "avg_loss": -1806,
+     "expectancy": 134,
+     "ret_pct_per_pair": 3.49
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 14275,
+    "variant": -6364
+   },
+   "EURJPY": {
+    "base": 8847,
+    "variant": 152
+   },
+   "GBPJPY": {
+    "base": 15153,
+    "variant": 10764
+   },
+   "AUDJPY": {
+    "base": -37784,
+    "variant": -12884
+   },
+   "EURUSD": {
+    "base": 96738,
+    "variant": 39232
+   },
+   "GBPUSD": {
+    "base": 25392,
+    "variant": 16436
+   },
+   "AUDUSD": {
+    "base": 6436,
+    "variant": 1458
+   }
+  },
+  "pairs_improved": 1,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラの売り限定は両期間で悪化(学習+193k→-83k)。買いの負けは実トレード偶然で、方向限定は不要。次は別手法の入口改良かペア別(AUDJPY赤字)の除外を試す。"
  }
 ]
