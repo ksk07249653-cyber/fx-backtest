@@ -22215,5 +22215,259 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "RSI2押し目のf_sma100併用は検証のみ小幅改善・学習は悪化で判定保留。不採用。次はRSI2のペア別(AUDUSD以外は赤字)対応か別手法の改良。"
+ },
+ {
+  "id": 179,
+  "time": 1798172717,
+  "title": "RSI2押し目に保有上限48本",
+  "hypothesis": "保有48時間超が負け(PF0.83)で、長引くと逆張りが外れやすいと考えた",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80,
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0,
+    "max_bars": 48
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=20 high=80 f_session=no_tokyo／損切りATR×2.0・利確ATR×3.0・最長48本）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2818,
+     "net": 111788,
+     "win_rate": 40.7,
+     "pf": 1.03,
+     "avg_win": 3050,
+     "avg_loss": -2030,
+     "expectancy": 40,
+     "ret_pct_per_pair": 7.98
+    },
+    "test": {
+     "n": 1218,
+     "net": -103878,
+     "win_rate": 37.8,
+     "pf": 0.92,
+     "avg_win": 2526,
+     "avg_loss": -1670,
+     "expectancy": -85,
+     "ret_pct_per_pair": -7.42
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2929,
+     "net": 119077,
+     "win_rate": 41.8,
+     "pf": 1.03,
+     "avg_win": 2894,
+     "avg_loss": -2005,
+     "expectancy": 41,
+     "ret_pct_per_pair": 8.51
+    },
+    "test": {
+     "n": 1296,
+     "net": -138347,
+     "win_rate": 38.1,
+     "pf": 0.89,
+     "avg_win": 2350,
+     "avg_loss": -1620,
+     "expectancy": -107,
+     "ret_pct_per_pair": -9.88
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -23695,
+    "variant": -24338
+   },
+   "EURJPY": {
+    "base": -9433,
+    "variant": -18219
+   },
+   "GBPJPY": {
+    "base": -51606,
+    "variant": -53829
+   },
+   "AUDJPY": {
+    "base": -21270,
+    "variant": -21853
+   },
+   "EURUSD": {
+    "base": -25112,
+    "variant": -28820
+   },
+   "GBPUSD": {
+    "base": -7391,
+    "variant": -20018
+   },
+   "AUDUSD": {
+    "base": 34629,
+    "variant": 28730
+   }
+  },
+  "pairs_improved": 0,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_session\": \"no_tokyo\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"max_bars\": 48, \"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_session\": \"no_tokyo\", \"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "RSI2押し目の最長48本は検証で悪化(-104k→-138k)、学習のみ微増で判定保留。保有上限は不要。次はペア別(AUDUSD以外赤字)の絞り込みか、別手法の入口改良。"
+ },
+ {
+  "id": 180,
+  "time": 1798172722,
+  "title": "ボリンジャー高ボラにf_sma100",
+  "hypothesis": "平均回帰でもSMA100の片側に限ると逆行が減ると考えた",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high",
+    "f_sma": 100
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high f_sma=100／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2290,
+     "net": 174268,
+     "win_rate": 44.2,
+     "pf": 1.07,
+     "avg_win": 2527,
+     "avg_loss": -1868,
+     "expectancy": 76,
+     "ret_pct_per_pair": 12.45
+    },
+    "test": {
+     "n": 900,
+     "net": 127480,
+     "win_rate": 45.6,
+     "pf": 1.14,
+     "avg_win": 2550,
+     "avg_loss": -1874,
+     "expectancy": 142,
+     "ret_pct_per_pair": 9.11
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 491,
+     "net": 12760,
+     "win_rate": 40.5,
+     "pf": 1.02,
+     "avg_win": 2736,
+     "avg_loss": -1821,
+     "expectancy": 26,
+     "ret_pct_per_pair": 0.91
+    },
+    "test": {
+     "n": 194,
+     "net": -3450,
+     "win_rate": 39.2,
+     "pf": 0.98,
+     "avg_win": 2680,
+     "avg_loss": -1755,
+     "expectancy": -18,
+     "ret_pct_per_pair": -0.25
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 11017,
+    "variant": -16763
+   },
+   "EURJPY": {
+    "base": 8847,
+    "variant": -1145
+   },
+   "GBPJPY": {
+    "base": 17190,
+    "variant": -2234
+   },
+   "AUDJPY": {
+    "base": -38804,
+    "variant": -2174
+   },
+   "EURUSD": {
+    "base": 96738,
+    "variant": 29004
+   },
+   "GBPUSD": {
+    "base": 25189,
+    "variant": -3644
+   },
+   "AUDUSD": {
+    "base": 7303,
+    "variant": -6494
+   }
+  },
+  "pairs_improved": 1,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_sma\": 100, \"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラのf_sma100は件数が1/5になり両期間で悪化。平均回帰にSMA側絞りは不要。不採用。次は別手法の入口か、ペア別の除外を試す。"
  }
 ]

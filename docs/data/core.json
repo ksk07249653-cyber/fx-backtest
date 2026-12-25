@@ -1,10 +1,10 @@
 {
- "updated": 1798158290,
+ "updated": 1798172689,
  "started": 1796747070,
  "initial_balance": 200000,
  "balance": 196271,
- "unrealized": -306,
- "equity": 195965,
+ "unrealized": 1235,
+ "equity": 197506,
  "open_positions": [
   {
    "pair": "GBPUSD",
@@ -26,7 +26,7 @@
    "sl": 1.28135,
    "tp": 1.27679,
    "entry_atr": 0.0013009820665631975,
-   "bars_held": 4,
+   "bars_held": 11,
    "ctx": {
     "hour": 1,
     "session": "NY",
@@ -34,8 +34,8 @@
     "vol": "高"
    },
    "key": "GBPUSD|bollinger_reversion|f_sma=400,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
-   "unrealized": -306,
-   "last_px": 1.27971,
+   "unrealized": 1235,
+   "last_px": 1.27812,
    "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
   }
  ],
@@ -94,7 +94,7 @@
   }
  ],
  "compare": {
-  "days": 16.3,
+  "days": 16.5,
   "core": {
    "n": 12,
    "net": -3729,

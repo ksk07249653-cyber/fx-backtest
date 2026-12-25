@@ -209,6 +209,17 @@
    ],
    "level": "mid",
    "reason": "東京都区部CPI 12/25 8:30 JST(23:30 UTC)。ドル円162円手前で介入警戒（外為どっとコム/OANDA報道）"
+  },
+  {
+   "id": 20,
+   "made": 1798172746,
+   "from": 1798174800,
+   "until": 1798257600,
+   "cur": [
+    "JPY"
+   ],
+   "level": "mid",
+   "reason": "USDJPY 161.85の高値圏で介入警戒継続。クリスマス休暇の薄商い（FXStreet/investinglive等の報道ベース）"
   }
  ],
  "enforce": false,
