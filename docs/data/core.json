@@ -1,17 +1,82 @@
 {
- "updated": 1798431885,
+ "updated": 1798446275,
  "started": 1796747070,
  "initial_balance": 200000,
- "balance": 198802,
- "unrealized": 0,
- "equity": 198802,
- "open_positions": [],
+ "balance": 197904,
+ "unrealized": 1692,
+ "equity": 199596,
+ "open_positions": [
+  {
+   "pair": "AUDJPY",
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.5,
+    "f_vol": "high",
+    "f_sma": 200
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "side": 1,
+   "units": 6000,
+   "entry_t": 1798430400,
+   "entry_px": 105.345,
+   "sl": 105.05764,
+   "tp": 105.72814,
+   "entry_atr": 0.1915724618094308,
+   "bars_held": 4,
+   "ctx": {
+    "hour": 13,
+    "session": "東京",
+    "trend": "上昇",
+    "vol": "高"
+   },
+   "key": "AUDJPY|bollinger_reversion|f_sma=200,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
+   "unrealized": 846,
+   "last_px": 105.486,
+   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=200／損切りATR×1.5・利確ATR×2.0）"
+  },
+  {
+   "pair": "AUDJPY",
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.5,
+    "f_vol": "high",
+    "f_sma": 400
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   },
+   "side": 1,
+   "units": 6000,
+   "entry_t": 1798430400,
+   "entry_px": 105.345,
+   "sl": 105.05764,
+   "tp": 105.72814,
+   "entry_atr": 0.1915724618094308,
+   "bars_held": 4,
+   "ctx": {
+    "hour": 13,
+    "session": "東京",
+    "trend": "上昇",
+    "vol": "高"
+   },
+   "key": "AUDJPY|bollinger_reversion|f_sma=400,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
+   "unrealized": 846,
+   "last_px": 105.486,
+   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
+  }
+ ],
  "total": {
-  "trades": 13,
-  "net": -1198,
-  "ret_pct": -0.6,
-  "win_rate": 38.5,
-  "pf": 0.91,
+  "trades": 14,
+  "net": -2096,
+  "ret_pct": -1.05,
+  "win_rate": 35.7,
+  "pf": 0.85,
   "max_dd_pct": 3.49
  },
  "specs": [
@@ -61,18 +126,18 @@
   }
  ],
  "compare": {
-  "days": 19.5,
+  "days": 19.7,
   "core": {
-   "n": 13,
-   "net": -1198,
-   "pf": 0.91,
-   "ret_pct": -0.6
+   "n": 14,
+   "net": -2096,
+   "pf": 0.85,
+   "ret_pct": -1.05
   },
   "main": {
-   "n": 33,
-   "net": -9211,
-   "pf": 0.76,
-   "ret_pct": -4.61
+   "n": 34,
+   "net": -9640,
+   "pf": 0.75,
+   "ret_pct": -4.82
   }
  },
  "promoted": null,
