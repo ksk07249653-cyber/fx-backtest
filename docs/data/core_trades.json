@@ -606,5 +606,44 @@
   "balance_after": 202502,
   "run_id": 165,
   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "rsi_reversion",
+  "params": {
+   "period": 14,
+   "low": 30,
+   "high": 70,
+   "trend": 200,
+   "f_vol": "high"
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0,
+   "max_bars": 12
+  },
+  "side": 1,
+  "units": 10000,
+  "entry_t": 1798448400,
+  "entry_px": 0.64927,
+  "sl": 0.64803,
+  "tp": 0.65093,
+  "entry_atr": 0.0008269122668675014,
+  "bars_held": 7,
+  "ctx": {
+   "hour": 18,
+   "session": "ロンドン",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 17,
+  "exit_t": 1798470000,
+  "exit_px": 0.65093,
+  "reason": "利確",
+  "pnl": 2698,
+  "pips": 16.6,
+  "balance_after": 205200,
+  "run_id": 166,
+  "desc": "RSI逆張り（period=14 low=30 high=70 trend=200 f_vol=high／損切りATR×1.5・利確ATR×2.0・最長12本）"
  }
 ]

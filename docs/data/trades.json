@@ -2760,5 +2760,112 @@
   "balance_after": 203443,
   "run_id": 164,
   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "GBPUSD",
+  "strat": "dual_thrust",
+  "params": {
+   "n": 4,
+   "k": 0.3
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": -1,
+  "units": 4000,
+  "entry_t": 1798430400,
+  "entry_px": 1.27606,
+  "sl": 1.27874,
+  "tp": 1.27205,
+  "entry_atr": 0.0013363701956612723,
+  "bars_held": 10,
+  "ctx": {
+   "hour": 13,
+   "session": "東京",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 78,
+  "exit_t": 1798462800,
+  "exit_px": 1.27874,
+  "reason": "損切り",
+  "pnl": -1744,
+  "pips": -26.8,
+  "balance_after": 201699,
+  "run_id": 166,
+  "desc": "デュアル・スラスト（n=4 k=0.3／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "AUDUSD",
+  "strat": "rsi2_pullback",
+  "params": {
+   "trend": 200,
+   "low": 20,
+   "high": 80
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 3000,
+  "entry_t": 1798444800,
+  "entry_px": 0.64864,
+  "sl": 0.64718,
+  "tp": 0.65084,
+  "entry_atr": 0.0007336352552686419,
+  "bars_held": 8,
+  "ctx": {
+   "hour": 17,
+   "session": "ロンドン",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 79,
+  "exit_t": 1798470000,
+  "exit_px": 0.65084,
+  "reason": "利確",
+  "pnl": 1073,
+  "pips": 22.0,
+  "balance_after": 202772,
+  "run_id": 166,
+  "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "EURUSD",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.0,
+   "f_vol": "high"
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 1000,
+  "entry_t": 1798434000,
+  "entry_px": 1.06898,
+  "sl": 1.06711,
+  "tp": 1.07177,
+  "entry_atr": 0.0009325487273080009,
+  "bars_held": 10,
+  "ctx": {
+   "hour": 14,
+   "session": "東京",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 80,
+  "exit_t": 1798466400,
+  "exit_px": 1.06711,
+  "reason": "損切り",
+  "pnl": -304,
+  "pips": -18.7,
+  "balance_after": 202468,
+  "run_id": 166,
+  "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）"
  }
 ]
