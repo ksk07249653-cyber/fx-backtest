@@ -1,82 +1,52 @@
 {
- "updated": 1798446275,
+ "updated": 1798460676,
  "started": 1796747070,
  "initial_balance": 200000,
- "balance": 197904,
- "unrealized": 1692,
- "equity": 199596,
+ "balance": 202502,
+ "unrealized": 955,
+ "equity": 203457,
  "open_positions": [
   {
-   "pair": "AUDJPY",
-   "strat": "bollinger_reversion",
+   "pair": "AUDUSD",
+   "strat": "rsi_reversion",
    "params": {
-    "period": 20,
-    "k": 2.5,
-    "f_vol": "high",
-    "f_sma": 200
+    "period": 14,
+    "low": 30,
+    "high": 70,
+    "trend": 200,
+    "f_vol": "high"
    },
    "exit": {
     "sl_atr": 1.5,
-    "tp_atr": 2.0
+    "tp_atr": 2.0,
+    "max_bars": 12
    },
    "side": 1,
-   "units": 6000,
-   "entry_t": 1798430400,
-   "entry_px": 105.345,
-   "sl": 105.05764,
-   "tp": 105.72814,
-   "entry_atr": 0.1915724618094308,
-   "bars_held": 4,
+   "units": 10000,
+   "entry_t": 1798448400,
+   "entry_px": 0.64927,
+   "sl": 0.64803,
+   "tp": 0.65093,
+   "entry_atr": 0.0008269122668675014,
+   "bars_held": 3,
    "ctx": {
-    "hour": 13,
-    "session": "東京",
-    "trend": "上昇",
+    "hour": 18,
+    "session": "ロンドン",
+    "trend": "レンジ",
     "vol": "高"
    },
-   "key": "AUDJPY|bollinger_reversion|f_sma=200,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
-   "unrealized": 846,
-   "last_px": 105.486,
-   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=200／損切りATR×1.5・利確ATR×2.0）"
-  },
-  {
-   "pair": "AUDJPY",
-   "strat": "bollinger_reversion",
-   "params": {
-    "period": 20,
-    "k": 2.5,
-    "f_vol": "high",
-    "f_sma": 400
-   },
-   "exit": {
-    "sl_atr": 1.5,
-    "tp_atr": 2.0
-   },
-   "side": 1,
-   "units": 6000,
-   "entry_t": 1798430400,
-   "entry_px": 105.345,
-   "sl": 105.05764,
-   "tp": 105.72814,
-   "entry_atr": 0.1915724618094308,
-   "bars_held": 4,
-   "ctx": {
-    "hour": 13,
-    "session": "東京",
-    "trend": "上昇",
-    "vol": "高"
-   },
-   "key": "AUDJPY|bollinger_reversion|f_sma=400,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
-   "unrealized": 846,
-   "last_px": 105.486,
-   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
+   "key": "AUDUSD|rsi_reversion|f_vol=high,high=70,low=30,period=14,trend=200|max_bars=12/sl_atr=1.5/tp_atr=2.0",
+   "unrealized": 955,
+   "last_px": 0.64986,
+   "desc": "RSI逆張り（period=14 low=30 high=70 trend=200 f_vol=high／損切りATR×1.5・利確ATR×2.0・最長12本）"
   }
  ],
  "total": {
-  "trades": 14,
-  "net": -2096,
-  "ret_pct": -1.05,
-  "win_rate": 35.7,
-  "pf": 0.85,
+  "trades": 16,
+  "net": 2502,
+  "ret_pct": 1.25,
+  "win_rate": 43.8,
+  "pf": 1.17,
   "max_dd_pct": 3.49
  },
  "specs": [
@@ -126,12 +96,12 @@
   }
  ],
  "compare": {
-  "days": 19.7,
+  "days": 19.8,
   "core": {
-   "n": 14,
-   "net": -2096,
-   "pf": 0.85,
-   "ret_pct": -1.05
+   "n": 16,
+   "net": 2502,
+   "pf": 1.17,
+   "ret_pct": 1.25
   },
   "main": {
    "n": 34,

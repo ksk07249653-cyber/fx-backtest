@@ -231,6 +231,17 @@
    ],
    "level": "mid",
    "reason": "USDJPY 162.2円台の高値圏で介入警戒継続、年末の薄商い（OANDA/ミズホ等の報道ベース）"
+  },
+  {
+   "id": 22,
+   "made": 1798460741,
+   "from": 1798462800,
+   "until": 1798545600,
+   "cur": [
+    "JPY"
+   ],
+   "level": "mid",
+   "reason": "USDJPY 162.7円台で2026年7月の介入水準に接近、財務省の口先警戒継続・年末薄商い（FXStreet/AlJazeera 12/16報道ベース）"
   }
  ],
  "enforce": false,
@@ -243,10 +254,10 @@
    "win_rate": 45.5
   },
   "plain": {
-   "n": 37,
-   "net": -15836,
-   "pf": 0.65,
-   "win_rate": 29.7
+   "n": 39,
+   "net": -11238,
+   "pf": 0.75,
+   "win_rate": 33.3
   }
  },
  "skipped": []

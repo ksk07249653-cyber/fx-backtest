@@ -2,76 +2,50 @@
  "created": 1796747070,
  "initial_balance": 200000,
  "leverage": 10,
- "balance": 197904,
+ "balance": 202502,
  "positions": {
-  "AUDJPY|bollinger_reversion|f_sma=200,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0": {
-   "pair": "AUDJPY",
-   "strat": "bollinger_reversion",
+  "AUDUSD|rsi_reversion|f_vol=high,high=70,low=30,period=14,trend=200|max_bars=12/sl_atr=1.5/tp_atr=2.0": {
+   "pair": "AUDUSD",
+   "strat": "rsi_reversion",
    "params": {
-    "period": 20,
-    "k": 2.5,
-    "f_vol": "high",
-    "f_sma": 200
+    "period": 14,
+    "low": 30,
+    "high": 70,
+    "trend": 200,
+    "f_vol": "high"
    },
    "exit": {
     "sl_atr": 1.5,
-    "tp_atr": 2.0
+    "tp_atr": 2.0,
+    "max_bars": 12
    },
    "side": 1,
-   "units": 6000,
-   "entry_t": 1798430400,
-   "entry_px": 105.345,
-   "sl": 105.05764,
-   "tp": 105.72814,
-   "entry_atr": 0.1915724618094308,
-   "bars_held": 4,
+   "units": 10000,
+   "entry_t": 1798448400,
+   "entry_px": 0.64927,
+   "sl": 0.64803,
+   "tp": 0.65093,
+   "entry_atr": 0.0008269122668675014,
+   "bars_held": 3,
    "ctx": {
-    "hour": 13,
-    "session": "東京",
-    "trend": "上昇",
-    "vol": "高"
-   }
-  },
-  "AUDJPY|bollinger_reversion|f_sma=400,f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0": {
-   "pair": "AUDJPY",
-   "strat": "bollinger_reversion",
-   "params": {
-    "period": 20,
-    "k": 2.5,
-    "f_vol": "high",
-    "f_sma": 400
-   },
-   "exit": {
-    "sl_atr": 1.5,
-    "tp_atr": 2.0
-   },
-   "side": 1,
-   "units": 6000,
-   "entry_t": 1798430400,
-   "entry_px": 105.345,
-   "sl": 105.05764,
-   "tp": 105.72814,
-   "entry_atr": 0.1915724618094308,
-   "bars_held": 4,
-   "ctx": {
-    "hour": 13,
-    "session": "東京",
-    "trend": "上昇",
+    "hour": 18,
+    "session": "ロンドン",
+    "trend": "レンジ",
     "vol": "高"
    }
   }
  },
  "last_t": {
-  "USDJPY": 1798441200,
-  "EURJPY": 1798441200,
-  "GBPJPY": 1798441200,
-  "AUDJPY": 1798441200,
-  "EURUSD": 1798441200,
-  "GBPUSD": 1798441200,
-  "AUDUSD": 1798441200
+  "USDJPY": 1798455600,
+  "EURJPY": 1798455600,
+  "GBPJPY": 1798455600,
+  "AUDJPY": 1798455600,
+  "EURUSD": 1798455600,
+  "GBPUSD": 1798455600,
+  "AUDUSD": 1798455600
  },
- "next_trade_id": 15,
+ "next_trade_id": 17,
  "promoted": null,
  "events": [],
- "updated": 1798446275
+ "updated": 1798460676
 }

@@ -532,5 +532,79 @@
   "balance_after": 197904,
   "run_id": 164,
   "desc": "RSI逆張り（period=14 low=30 high=70 trend=200 f_vol=high／損切りATR×1.5・利確ATR×2.0・最長12本）"
+ },
+ {
+  "pair": "AUDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.5,
+   "f_vol": "high",
+   "f_sma": 200
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 6000,
+  "entry_t": 1798430400,
+  "entry_px": 105.345,
+  "sl": 105.05764,
+  "tp": 105.72814,
+  "entry_atr": 0.1915724618094308,
+  "bars_held": 5,
+  "ctx": {
+   "hour": 13,
+   "session": "東京",
+   "trend": "上昇",
+   "vol": "高"
+  },
+  "id": 15,
+  "exit_t": 1798444800,
+  "exit_px": 105.72814,
+  "reason": "利確",
+  "pnl": 2299,
+  "pips": 38.3,
+  "balance_after": 200203,
+  "run_id": 165,
+  "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=200／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.5,
+   "f_vol": "high",
+   "f_sma": 400
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 6000,
+  "entry_t": 1798430400,
+  "entry_px": 105.345,
+  "sl": 105.05764,
+  "tp": 105.72814,
+  "entry_atr": 0.1915724618094308,
+  "bars_held": 5,
+  "ctx": {
+   "hour": 13,
+   "session": "東京",
+   "trend": "上昇",
+   "vol": "高"
+  },
+  "id": 16,
+  "exit_t": 1798444800,
+  "exit_px": 105.72814,
+  "reason": "利確",
+  "pnl": 2299,
+  "pips": 38.3,
+  "balance_after": 202502,
+  "run_id": 165,
+  "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
  }
 ]
