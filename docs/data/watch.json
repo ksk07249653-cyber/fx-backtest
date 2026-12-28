@@ -220,6 +220,17 @@
    ],
    "level": "mid",
    "reason": "USDJPY 161.85の高値圏で介入警戒継続。クリスマス休暇の薄商い（FXStreet/investinglive等の報道ベース）"
+  },
+  {
+   "id": 21,
+   "made": 1798431933,
+   "from": 1798434000,
+   "until": 1798516800,
+   "cur": [
+    "JPY"
+   ],
+   "level": "mid",
+   "reason": "USDJPY 162.2円台の高値圏で介入警戒継続、年末の薄商い（OANDA/ミズホ等の報道ベース）"
   }
  ],
  "enforce": false,
@@ -232,10 +243,10 @@
    "win_rate": 45.5
   },
   "plain": {
-   "n": 33,
-   "net": -14996,
-   "pf": 0.64,
-   "win_rate": 30.3
+   "n": 35,
+   "net": -14509,
+   "pf": 0.67,
+   "win_rate": 31.4
   }
  },
  "skipped": []

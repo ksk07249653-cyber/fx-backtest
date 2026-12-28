@@ -23472,5 +23472,129 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "breakout売り限定のlookback40は学習のみ改善、検証は+36k→-9kに悪化で判定保留。lookback20維持。breakout系は赤字傾向で不採用。次はnr_breakout診断(12/29以降に本採用再検証)。"
+ },
+ {
+  "id": 189,
+  "time": 1798431914,
+  "title": "デュアルスラストに東京除外",
+  "hypothesis": "突破系は薄い東京時間にダマシが多いと考え、東京時間を除外する",
+  "base": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.3
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 4,
+    "k": 0.3,
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "デュアル・スラスト（n=4 k=0.3／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "デュアル・スラスト（n=4 k=0.3 f_session=no_tokyo／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2554,
+     "net": -150959,
+     "win_rate": 37.9,
+     "pf": 0.94,
+     "avg_win": 2439,
+     "avg_loss": -1584,
+     "expectancy": -59,
+     "ret_pct_per_pair": -10.78
+    },
+    "test": {
+     "n": 1040,
+     "net": 39020,
+     "win_rate": 40.3,
+     "pf": 1.04,
+     "avg_win": 2690,
+     "avg_loss": -1752,
+     "expectancy": 38,
+     "ret_pct_per_pair": 2.79
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2202,
+     "net": -119399,
+     "win_rate": 37.9,
+     "pf": 0.95,
+     "avg_win": 2494,
+     "avg_loss": -1610,
+     "expectancy": -54,
+     "ret_pct_per_pair": -8.53
+    },
+    "test": {
+     "n": 920,
+     "net": 14559,
+     "win_rate": 39.8,
+     "pf": 1.01,
+     "avg_win": 2710,
+     "avg_loss": -1764,
+     "expectancy": 16,
+     "ret_pct_per_pair": 1.04
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -30251,
+    "variant": -26108
+   },
+   "EURJPY": {
+    "base": -31871,
+    "variant": -37434
+   },
+   "GBPJPY": {
+    "base": -2830,
+    "variant": -20773
+   },
+   "AUDJPY": {
+    "base": 48435,
+    "variant": 25821
+   },
+   "EURUSD": {
+    "base": -17896,
+    "variant": -20925
+   },
+   "GBPUSD": {
+    "base": 60980,
+    "variant": 76847
+   },
+   "AUDUSD": {
+    "base": 12453,
+    "variant": 17131
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"k\": 0.3, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_session\": \"no_tokyo\", \"k\": 0.3, \"n\": 4}, \"strat\": \"dual_thrust\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "デュアルスラストの東京除外は学習のみ改善、検証は+39k→+15kに悪化で判定保留。不採用。突破系の時間帯絞りは効かない。次はボリンジャー高ボラの早朝除外(f_session別)か別手法の決済を試す。"
  }
 ]
