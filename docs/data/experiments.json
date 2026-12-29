@@ -24742,5 +24742,261 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "RSI逆張り高ボラのlow20は両期間で悪化。買い閾値を深くしても質は上がらない。low25維持。RSI逆張りの入口調整は打ち止め。次はペア別除外かnr_breakout再検証。"
+ },
+ {
+  "id": 199,
+  "time": 1798518305,
+  "title": "RSI逆張り高ボラにロンドンNY限定",
+  "hypothesis": "実トレードでロンドン時間帯が不調。RSI逆張り高ボラで時間帯を絞ると質が上がるか",
+  "base": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high",
+    "f_session": "london_ny"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high f_session=london_ny／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 980,
+     "net": 85971,
+     "win_rate": 45.1,
+     "pf": 1.08,
+     "avg_win": 2510,
+     "avg_loss": -1902,
+     "expectancy": 88,
+     "ret_pct_per_pair": 6.14
+    },
+    "test": {
+     "n": 370,
+     "net": 51531,
+     "win_rate": 45.1,
+     "pf": 1.14,
+     "avg_win": 2483,
+     "avg_loss": -1789,
+     "expectancy": 139,
+     "ret_pct_per_pair": 3.68
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 687,
+     "net": 12413,
+     "win_rate": 43.5,
+     "pf": 1.02,
+     "avg_win": 2438,
+     "avg_loss": -1847,
+     "expectancy": 18,
+     "ret_pct_per_pair": 0.89
+    },
+    "test": {
+     "n": 262,
+     "net": 53022,
+     "win_rate": 46.9,
+     "pf": 1.21,
+     "avg_win": 2483,
+     "avg_loss": -1815,
+     "expectancy": 202,
+     "ret_pct_per_pair": 3.79
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -978,
+    "variant": -15621
+   },
+   "EURJPY": {
+    "base": -5628,
+    "variant": 6536
+   },
+   "GBPJPY": {
+    "base": -24855,
+    "variant": -10756
+   },
+   "AUDJPY": {
+    "base": -6443,
+    "variant": 1697
+   },
+   "EURUSD": {
+    "base": 61199,
+    "variant": 46540
+   },
+   "GBPUSD": {
+    "base": -2907,
+    "variant": 601
+   },
+   "AUDUSD": {
+    "base": 31143,
+    "variant": 24025
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_session\": \"london_ny\", \"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "RSI逆張り高ボラのロンドンNY限定は検証のみ改善、学習+86k→+12kに悪化で判定保留。時間帯絞りは不採用。次はペア別除外かRSI逆張りのperiod変更。"
+ },
+ {
+  "id": 200,
+  "time": 1798518306,
+  "title": "ボリンジャー高ボラにトレンド200絞り",
+  "hypothesis": "トレンド逆行が実トレードで負け(PF0.79)。f_trend=200をボリンジャー高ボラ+sl2/tp3で未検証",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high",
+    "f_trend": 200
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high f_trend=200／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2298,
+     "net": 170918,
+     "win_rate": 44.3,
+     "pf": 1.07,
+     "avg_win": 2536,
+     "avg_loss": -1880,
+     "expectancy": 74,
+     "ret_pct_per_pair": 12.21
+    },
+    "test": {
+     "n": 906,
+     "net": 123221,
+     "win_rate": 45.5,
+     "pf": 1.13,
+     "avg_win": 2541,
+     "avg_loss": -1870,
+     "expectancy": 136,
+     "ret_pct_per_pair": 8.8
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1027,
+     "net": 85813,
+     "win_rate": 42.6,
+     "pf": 1.08,
+     "avg_win": 2732,
+     "avg_loss": -1886,
+     "expectancy": 84,
+     "ret_pct_per_pair": 6.13
+    },
+    "test": {
+     "n": 430,
+     "net": -685,
+     "win_rate": 40.7,
+     "pf": 1.0,
+     "avg_win": 2589,
+     "avg_loss": -1779,
+     "expectancy": -2,
+     "ret_pct_per_pair": -0.05
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 8632,
+    "variant": -3677
+   },
+   "EURJPY": {
+    "base": 8982,
+    "variant": -19923
+   },
+   "GBPJPY": {
+    "base": 18132,
+    "variant": 591
+   },
+   "AUDJPY": {
+    "base": -35947,
+    "variant": -23853
+   },
+   "EURUSD": {
+    "base": 94001,
+    "variant": 43181
+   },
+   "GBPUSD": {
+    "base": 20991,
+    "variant": 14656
+   },
+   "AUDUSD": {
+    "base": 8430,
+    "variant": -11660
+   }
+  },
+  "pairs_improved": 1,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_trend\": 200, \"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラのトレンド200絞りは件数半減し両期間で悪化(検証+123k→-0.7k)。ボリンジャーは逆行でも稼ぐので絞り込み不要。入口の絞りは打ち止め。"
  }
 ]

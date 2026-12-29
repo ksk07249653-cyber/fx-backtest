@@ -2867,5 +2867,40 @@
   "balance_after": 202468,
   "run_id": 166,
   "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "GBPUSD",
+  "strat": "dual_thrust",
+  "params": {
+   "n": 4,
+   "k": 0.3
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": -1,
+  "units": 4000,
+  "entry_t": 1798477200,
+  "entry_px": 1.2765,
+  "sl": 1.27939,
+  "tp": 1.27218,
+  "entry_atr": 0.0014409252575465611,
+  "bars_held": 9,
+  "ctx": {
+   "hour": 2,
+   "session": "NY",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 81,
+  "exit_t": 1798509600,
+  "exit_px": 1.27877,
+  "reason": "反対シグナル",
+  "pnl": -1477,
+  "pips": -22.7,
+  "balance_after": 200991,
+  "run_id": 169,
+  "desc": "デュアル・スラスト（n=4 k=0.3／損切りATR×2.0・利確ATR×3.0）"
  }
 ]
