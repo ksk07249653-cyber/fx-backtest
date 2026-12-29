@@ -25623,5 +25623,257 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "breakout売り高ボラのlookback100は学習のみ改善、検証は+30.5k→+28.9kで判定保留。breakoutは学習期間が赤字のままで不採用。lookback探索は打ち止め。次は別系統(bb_squeeze等)の診断。"
+ },
+ {
+  "id": 206,
+  "time": 1798575904,
+  "title": "MAクロス(トレール2.0)に売り限定",
+  "hypothesis": "analyzeで買いが-13kで売りが+13.5k。トレール2.0採用後のMAクロスに売り限定を足すと改善するか（トレール版では未試験）",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 2.0
+   }
+  },
+  "base_desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×2.0）",
+  "variant_desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2916,
+     "net": -240758,
+     "win_rate": 29.6,
+     "pf": 0.91,
+     "avg_win": 2685,
+     "avg_loss": -1244,
+     "expectancy": -83,
+     "ret_pct_per_pair": -17.2
+    },
+    "test": {
+     "n": 1194,
+     "net": 21941,
+     "win_rate": 33.2,
+     "pf": 1.02,
+     "avg_win": 2996,
+     "avg_loss": -1465,
+     "expectancy": 18,
+     "ret_pct_per_pair": 1.57
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1395,
+     "net": -150186,
+     "win_rate": 29.9,
+     "pf": 0.89,
+     "avg_win": 3006,
+     "avg_loss": -1435,
+     "expectancy": -108,
+     "ret_pct_per_pair": -10.73
+    },
+    "test": {
+     "n": 583,
+     "net": 63907,
+     "win_rate": 34.6,
+     "pf": 1.11,
+     "avg_win": 3195,
+     "avg_loss": -1526,
+     "expectancy": 110,
+     "ret_pct_per_pair": 4.56
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 16539,
+    "variant": -18923
+   },
+   "EURJPY": {
+    "base": 13635,
+    "variant": 15957
+   },
+   "GBPJPY": {
+    "base": 32252,
+    "variant": 43240
+   },
+   "AUDJPY": {
+    "base": 13981,
+    "variant": 8770
+   },
+   "EURUSD": {
+    "base": -19979,
+    "variant": 13949
+   },
+   "GBPUSD": {
+    "base": -35508,
+    "variant": 4392
+   },
+   "AUDUSD": {
+    "base": 1021,
+    "variant": -3478
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 2.0}, \"params\": {\"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "合計では改善したが、改善したのは7ペア中4ペアだけ（5ペア以上が必要）。一部のペアの結果に頼った改善の可能性",
+  "adopted": false,
+  "lesson": "MAクロス(トレール2.0)の売り限定は損益は両期間で改善したが、7ペア中4ペアのみで判定保留。USDJPY・AUDUSDで悪化。不採用。次はペア別の偏りを避ける別の入口条件を試す。"
+ },
+ {
+  "id": 207,
+  "time": 1798575905,
+  "title": "MAクロス(トレール2.0)に高ボラ限定",
+  "hypothesis": "低ボラで負けが集中(-13k)。トレール2.0採用後のMAクロスに高ボラ限定を足すと改善するか（トレール版では未試験）",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 2.0
+   }
+  },
+  "base_desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×2.0）",
+  "variant_desc": "移動平均クロス（fast=10 slow=30 f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2916,
+     "net": -240758,
+     "win_rate": 29.6,
+     "pf": 0.91,
+     "avg_win": 2685,
+     "avg_loss": -1244,
+     "expectancy": -83,
+     "ret_pct_per_pair": -17.2
+    },
+    "test": {
+     "n": 1194,
+     "net": 21941,
+     "win_rate": 33.2,
+     "pf": 1.02,
+     "avg_win": 2996,
+     "avg_loss": -1465,
+     "expectancy": 18,
+     "ret_pct_per_pair": 1.57
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1298,
+     "net": -121419,
+     "win_rate": 30.0,
+     "pf": 0.9,
+     "avg_win": 2777,
+     "avg_loss": -1327,
+     "expectancy": -94,
+     "ret_pct_per_pair": -8.67
+    },
+    "test": {
+     "n": 502,
+     "net": -40482,
+     "win_rate": 32.3,
+     "pf": 0.92,
+     "avg_win": 2863,
+     "avg_loss": -1483,
+     "expectancy": -81,
+     "ret_pct_per_pair": -2.89
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 16539,
+    "variant": -7137
+   },
+   "EURJPY": {
+    "base": 13635,
+    "variant": 34276
+   },
+   "GBPJPY": {
+    "base": 32252,
+    "variant": 17622
+   },
+   "AUDJPY": {
+    "base": 13981,
+    "variant": -5298
+   },
+   "EURUSD": {
+    "base": -19979,
+    "variant": -31741
+   },
+   "GBPUSD": {
+    "base": -35508,
+    "variant": -37600
+   },
+   "AUDUSD": {
+    "base": 1021,
+    "variant": -10604
+   }
+  },
+  "pairs_improved": 1,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 2.0}, \"params\": {\"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "MAクロス(トレール2.0)の高ボラ限定は検証-40kに悪化で判定保留。トレール版でも高ボラ限定は不向き。MAクロスの入口絞り(方向・ボラ)は打ち止め。"
  }
 ]

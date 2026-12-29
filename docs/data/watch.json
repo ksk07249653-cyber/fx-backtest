@@ -259,16 +259,16 @@
  "decided": null,
  "stats": {
   "flagged": {
-   "n": 11,
-   "net": 4100,
-   "pf": 1.49,
-   "win_rate": 45.5
+   "n": 12,
+   "net": 5328,
+   "pf": 1.64,
+   "win_rate": 50.0
   },
   "plain": {
-   "n": 45,
-   "net": -10128,
-   "pf": 0.79,
-   "win_rate": 35.6
+   "n": 48,
+   "net": -9967,
+   "pf": 0.8,
+   "win_rate": 35.4
   }
  },
  "skipped": []

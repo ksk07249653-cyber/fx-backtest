@@ -645,5 +645,42 @@
   "balance_after": 205200,
   "run_id": 166,
   "desc": "RSI逆張り（period=14 low=30 high=70 trend=200 f_vol=high／損切りATR×1.5・利確ATR×2.0・最長12本）"
+ },
+ {
+  "pair": "EURJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.5,
+   "f_vol": "high",
+   "f_sma": 400
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": -1,
+  "units": 7000,
+  "entry_t": 1798549200,
+  "entry_px": 173.556,
+  "sl": 173.84282,
+  "tp": 173.17358,
+  "entry_atr": 0.19121224539620535,
+  "bars_held": 4,
+  "ctx": {
+   "hour": 22,
+   "session": "NY",
+   "trend": "上昇",
+   "vol": "高"
+  },
+  "id": 18,
+  "exit_t": 1798560000,
+  "exit_px": 173.17358,
+  "reason": "利確",
+  "pnl": 2677,
+  "pips": 38.2,
+  "balance_after": 207877,
+  "run_id": 173,
+  "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
  }
 ]
