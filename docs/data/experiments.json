@@ -25249,5 +25249,254 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中5ペアで改善",
   "adopted": true,
   "lesson": "MAクロスのトレール2.0は学習・検証とも改善(検証-43k→+18k, 7ペア中5改善)。exitsに追加(24通り上限のためsl2.0/tp3.0を外した)。次はトレール2.5や他手法への適用。"
+ },
+ {
+  "id": 203,
+  "time": 1798547101,
+  "title": "MAクロスにトレール2.5",
+  "hypothesis": "前回trail2.0が改善。さらに広いトレールで利を伸ばせるか",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 2.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×2.0）",
+  "variant_desc": "移動平均クロス（fast=10 slow=30／損切りATR×1.5・利確ATR×3.0・トレールATR×2.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2911,
+     "net": -236260,
+     "win_rate": 29.6,
+     "pf": 0.91,
+     "avg_win": 2688,
+     "avg_loss": -1246,
+     "expectancy": -81,
+     "ret_pct_per_pair": -16.88
+    },
+    "test": {
+     "n": 1191,
+     "net": 19388,
+     "win_rate": 33.1,
+     "pf": 1.02,
+     "avg_win": 3012,
+     "avg_loss": -1465,
+     "expectancy": 16,
+     "ret_pct_per_pair": 1.38
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2910,
+     "net": -277267,
+     "win_rate": 28.4,
+     "pf": 0.9,
+     "avg_win": 2974,
+     "avg_loss": -1314,
+     "expectancy": -95,
+     "ret_pct_per_pair": -19.8
+    },
+    "test": {
+     "n": 1191,
+     "net": 8966,
+     "win_rate": 32.4,
+     "pf": 1.01,
+     "avg_win": 3258,
+     "avg_loss": -1551,
+     "expectancy": 8,
+     "ret_pct_per_pair": 0.64
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 15014,
+    "variant": -3716
+   },
+   "EURJPY": {
+    "base": 12525,
+    "variant": 16438
+   },
+   "GBPJPY": {
+    "base": 34893,
+    "variant": 35546
+   },
+   "AUDJPY": {
+    "base": 13981,
+    "variant": 10810
+   },
+   "EURUSD": {
+    "base": -19979,
+    "variant": -23990
+   },
+   "GBPUSD": {
+    "base": -36037,
+    "variant": -35300
+   },
+   "AUDUSD": {
+    "base": -1009,
+    "variant": 9178
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 2.0}, \"params\": {\"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 2.5}, \"params\": {\"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "MAクロスのトレール2.5は両期間で悪化。トレールは2.0が上限で打ち止め。次は別手法(ボリンジャー)のsl/tp組合せ以外の入口条件を検討。"
+ },
+ {
+  "id": 204,
+  "time": 1798547101,
+  "title": "デュアル・スラストにトレール1.5",
+  "hypothesis": "AUDJPY採用のデュアルスラストにトレールを足すと利が伸びるか(他手法へのtrail適用)",
+  "base": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 2,
+    "k": 0.5
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 2,
+    "k": 0.5
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "デュアル・スラスト（n=2 k=0.5／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "デュアル・スラスト（n=2 k=0.5／損切りATR×2.0・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2357,
+     "net": -70623,
+     "win_rate": 38.8,
+     "pf": 0.97,
+     "avg_win": 2589,
+     "avg_loss": -1692,
+     "expectancy": -30,
+     "ret_pct_per_pair": -5.04
+    },
+    "test": {
+     "n": 998,
+     "net": -4097,
+     "win_rate": 39.4,
+     "pf": 1.0,
+     "avg_win": 2636,
+     "avg_loss": -1719,
+     "expectancy": -4,
+     "ret_pct_per_pair": -0.29
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2675,
+     "net": -166132,
+     "win_rate": 36.1,
+     "pf": 0.9,
+     "avg_win": 1620,
+     "avg_loss": -1014,
+     "expectancy": -62,
+     "ret_pct_per_pair": -11.87
+    },
+    "test": {
+     "n": 1135,
+     "net": -63763,
+     "win_rate": 35.2,
+     "pf": 0.92,
+     "avg_win": 1735,
+     "avg_loss": -1031,
+     "expectancy": -56,
+     "ret_pct_per_pair": -4.55
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -22624,
+    "variant": -28095
+   },
+   "EURJPY": {
+    "base": -9500,
+    "variant": -16251
+   },
+   "GBPJPY": {
+    "base": -26069,
+    "variant": -16760
+   },
+   "AUDJPY": {
+    "base": 98834,
+    "variant": 34329
+   },
+   "EURUSD": {
+    "base": -16229,
+    "variant": -21006
+   },
+   "GBPUSD": {
+    "base": -9203,
+    "variant": -9754
+   },
+   "AUDUSD": {
+    "base": -19306,
+    "variant": -6226
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"k\": 0.5, \"n\": 2}, \"strat\": \"dual_thrust\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"k\": 0.5, \"n\": 2}, \"strat\": \"dual_thrust\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "デュアル・スラストへのトレール1.5は両期間で大幅悪化(検証-4k→-64k)。ブレイクアウト系にトレールは不向き。固定利確を維持。"
  }
 ]
