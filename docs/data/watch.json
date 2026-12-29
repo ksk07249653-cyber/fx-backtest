@@ -242,6 +242,17 @@
    ],
    "level": "mid",
    "reason": "USDJPY 162.7円台で2026年7月の介入水準に接近、財務省の口先警戒継続・年末薄商い（FXStreet/AlJazeera 12/16報道ベース）"
+  },
+  {
+   "id": 23,
+   "made": 1798561529,
+   "from": 1798653600,
+   "until": 1798664400,
+   "cur": [
+    "USD"
+   ],
+   "level": "mid",
+   "reason": "FOMC議事要旨 19:00 UTC（FXNX経済カレンダー報道。当日唯一の米高重要度イベント）"
   }
  ],
  "enforce": false,

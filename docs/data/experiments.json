@@ -25498,5 +25498,130 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "デュアル・スラストへのトレール1.5は両期間で大幅悪化(検証-4k→-64k)。ブレイクアウト系にトレールは不向き。固定利確を維持。"
+ },
+ {
+  "id": 205,
+  "time": 1798561511,
+  "title": "ブレイクアウト売り高ボラ lookback60→100",
+  "hypothesis": "breakout系は赤字傾向。より長い高値安値更新(100本)だけがダマシが少ないか。lookback100は未検証",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 60,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 100,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=60 f_dir=short f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ブレイクアウト（lookback=100 f_dir=short f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 698,
+     "net": -186050,
+     "win_rate": 34.5,
+     "pf": 0.76,
+     "avg_win": 2443,
+     "avg_loss": -1696,
+     "expectancy": -267,
+     "ret_pct_per_pair": -13.29
+    },
+    "test": {
+     "n": 332,
+     "net": 30546,
+     "win_rate": 41.9,
+     "pf": 1.09,
+     "avg_win": 2683,
+     "avg_loss": -1774,
+     "expectancy": 92,
+     "ret_pct_per_pair": 2.18
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 539,
+     "net": -145412,
+     "win_rate": 34.5,
+     "pf": 0.76,
+     "avg_win": 2431,
+     "avg_loss": -1693,
+     "expectancy": -270,
+     "ret_pct_per_pair": -10.39
+    },
+    "test": {
+     "n": 264,
+     "net": 28871,
+     "win_rate": 42.4,
+     "pf": 1.11,
+     "avg_win": 2654,
+     "avg_loss": -1765,
+     "expectancy": 109,
+     "ret_pct_per_pair": 2.06
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -12639,
+    "variant": -1293
+   },
+   "EURJPY": {
+    "base": 4972,
+    "variant": -2970
+   },
+   "GBPJPY": {
+    "base": -2684,
+    "variant": 2359
+   },
+   "AUDJPY": {
+    "base": 19345,
+    "variant": 8385
+   },
+   "EURUSD": {
+    "base": 10825,
+    "variant": 11336
+   },
+   "GBPUSD": {
+    "base": 12101,
+    "variant": 10095
+   },
+   "AUDUSD": {
+    "base": -1374,
+    "variant": 959
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 60}, \"strat\": \"breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 100}, \"strat\": \"breakout\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "breakout売り高ボラのlookback100は学習のみ改善、検証は+30.5k→+28.9kで判定保留。breakoutは学習期間が赤字のままで不採用。lookback探索は打ち止め。次は別系統(bb_squeeze等)の診断。"
  }
 ]
