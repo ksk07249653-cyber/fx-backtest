@@ -26127,5 +26127,129 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "ボリンジャー高ボラの保有上限48本も両期間で悪化。時間切れは24/48本とも不採用で打ち止め。固定利確・損切りのまま維持。"
+ },
+ {
+  "id": 210,
+  "time": 1798604711,
+  "title": "デュアル・スラストに高ボラ限定",
+  "hypothesis": "ブレイクアウト系は高ボラで伸びやすい。採用中のAUDJPYデュアルスラストの低ボラのダマシを除く",
+  "base": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 2,
+    "k": 0.5
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "dual_thrust",
+   "params": {
+    "n": 2,
+    "k": 0.5,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "デュアル・スラスト（n=2 k=0.5／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "デュアル・スラスト（n=2 k=0.5 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2359,
+     "net": -73298,
+     "win_rate": 38.7,
+     "pf": 0.97,
+     "avg_win": 2589,
+     "avg_loss": -1688,
+     "expectancy": -31,
+     "ret_pct_per_pair": -5.24
+    },
+    "test": {
+     "n": 999,
+     "net": -11577,
+     "win_rate": 39.2,
+     "pf": 0.99,
+     "avg_win": 2628,
+     "avg_loss": -1716,
+     "expectancy": -12,
+     "ret_pct_per_pair": -0.83
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 1359,
+     "net": -92269,
+     "win_rate": 38.1,
+     "pf": 0.93,
+     "avg_win": 2502,
+     "avg_loss": -1651,
+     "expectancy": -68,
+     "ret_pct_per_pair": -6.59
+    },
+    "test": {
+     "n": 550,
+     "net": -46203,
+     "win_rate": 38.2,
+     "pf": 0.92,
+     "avg_win": 2561,
+     "avg_loss": -1718,
+     "expectancy": -84,
+     "ret_pct_per_pair": -3.3
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -23595,
+    "variant": -24518
+   },
+   "EURJPY": {
+    "base": -9724,
+    "variant": 7848
+   },
+   "GBPJPY": {
+    "base": -29949,
+    "variant": -25556
+   },
+   "AUDJPY": {
+    "base": 97113,
+    "variant": 51283
+   },
+   "EURUSD": {
+    "base": -12587,
+    "variant": 4605
+   },
+   "GBPUSD": {
+    "base": -11715,
+    "variant": -38037
+   },
+   "AUDUSD": {
+    "base": -21120,
+    "variant": -21828
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"k\": 0.5, \"n\": 2}, \"strat\": \"dual_thrust\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 0.5, \"n\": 2}, \"strat\": \"dual_thrust\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "デュアル・スラストの高ボラ限定は両期間で悪化(検証-12k→-46k)。AUDJPYの利益が半減。入口のボラ絞りは不向きで不採用。次はデュアルスラストのk値やペア別診断。"
  }
 ]
