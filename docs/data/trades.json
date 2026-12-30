@@ -3085,5 +3085,41 @@
   "balance_after": 199846,
   "run_id": 176,
   "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "EURUSD",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.0,
+   "f_vol": "high"
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 2000,
+  "entry_t": 1798578000,
+  "entry_px": 1.06296,
+  "sl": 1.06032,
+  "tp": 1.0669,
+  "entry_atr": 0.0013161897659301758,
+  "bars_held": 17,
+  "ctx": {
+   "hour": 6,
+   "session": "早朝",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "id": 87,
+  "exit_t": 1798635600,
+  "exit_px": 1.06032,
+  "reason": "損切り",
+  "pnl": -858,
+  "pips": -26.4,
+  "balance_after": 198988,
+  "run_id": 178,
+  "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）"
  }
 ]

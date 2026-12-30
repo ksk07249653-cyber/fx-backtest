@@ -26756,5 +26756,135 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "ロンドン除外は両期間で悪化(検証+162k→+54k)。ロンドンの実トレード不振は偶然で、ボリンジャー高ボラは時間帯を絞らない方が良い。時間帯絞りは打ち止め。"
+ },
+ {
+  "id": 215,
+  "time": 1798647910,
+  "title": "RSI逆張り高ボラ トレール1.5",
+  "hypothesis": "RSI逆張りの利確拡大は悪化したが、トレールなら伸びた利益だけ拾えるかを確認する",
+  "base": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 25,
+    "high": 70,
+    "trend": 0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "RSI逆張り（period=14 low=25 high=70 trend=0 f_vol=high／損切りATR×1.5・利確ATR×2.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 975,
+     "net": 85359,
+     "win_rate": 45.1,
+     "pf": 1.08,
+     "avg_win": 2503,
+     "avg_loss": -1899,
+     "expectancy": 88,
+     "ret_pct_per_pair": 6.1
+    },
+    "test": {
+     "n": 370,
+     "net": 55666,
+     "win_rate": 45.4,
+     "pf": 1.15,
+     "avg_win": 2492,
+     "avg_loss": -1797,
+     "expectancy": 150,
+     "ret_pct_per_pair": 3.98
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 981,
+     "net": 57038,
+     "win_rate": 38.1,
+     "pf": 1.07,
+     "avg_win": 2294,
+     "avg_loss": -1320,
+     "expectancy": 58,
+     "ret_pct_per_pair": 4.07
+    },
+    "test": {
+     "n": 371,
+     "net": 47057,
+     "win_rate": 40.7,
+     "pf": 1.17,
+     "avg_win": 2171,
+     "avg_loss": -1276,
+     "expectancy": 127,
+     "ret_pct_per_pair": 3.36
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 1789,
+    "variant": 12115
+   },
+   "EURJPY": {
+    "base": -4260,
+    "variant": 4322
+   },
+   "GBPJPY": {
+    "base": -24855,
+    "variant": -8979
+   },
+   "AUDJPY": {
+    "base": -6443,
+    "variant": -14557
+   },
+   "EURUSD": {
+    "base": 61199,
+    "variant": 44325
+   },
+   "GBPUSD": {
+    "base": -2907,
+    "variant": -8389
+   },
+   "AUDUSD": {
+    "base": 31143,
+    "variant": 18220
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0, \"trail_atr\": 1.5}, \"params\": {\"f_vol\": \"high\", \"high\": 70, \"low\": 25, \"period\": 14, \"trend\": 0}, \"strat\": \"rsi_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "RSI逆張り高ボラのトレール1.5は勝率45→38%に落ち両期間で悪化。RSI逆張りの決済調整(sl/tp/trail/時間切れ)は打ち止め。次はbb_squeezeやrsi2_pullbackのペア別診断。"
  }
 ]
