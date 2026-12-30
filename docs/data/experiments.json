@@ -25875,5 +25875,257 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "MAクロス(トレール2.0)の高ボラ限定は検証-40kに悪化で判定保留。トレール版でも高ボラ限定は不向き。MAクロスの入口絞り(方向・ボラ)は打ち止め。"
+ },
+ {
+  "id": 208,
+  "time": 1798590316,
+  "title": "ブレイクアウト売り高ボラにトレンド50",
+  "hypothesis": "ブレイクアウト売り高ボラは学習期間が赤字。下降トレンド順張りに絞れば学習期間も改善するか",
+  "base": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 60,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "breakout",
+   "params": {
+    "lookback": 60,
+    "f_dir": "short",
+    "f_vol": "high",
+    "f_trend": 50
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ブレイクアウト（lookback=60 f_dir=short f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ブレイクアウト（lookback=60 f_dir=short f_vol=high f_trend=50／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 695,
+     "net": -181255,
+     "win_rate": 34.7,
+     "pf": 0.77,
+     "avg_win": 2457,
+     "avg_loss": -1704,
+     "expectancy": -261,
+     "ret_pct_per_pair": -12.95
+    },
+    "test": {
+     "n": 334,
+     "net": 31858,
+     "win_rate": 42.2,
+     "pf": 1.09,
+     "avg_win": 2654,
+     "avg_loss": -1774,
+     "expectancy": 95,
+     "ret_pct_per_pair": 2.28
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 609,
+     "net": -164338,
+     "win_rate": 34.3,
+     "pf": 0.76,
+     "avg_win": 2453,
+     "avg_loss": -1693,
+     "expectancy": -270,
+     "ret_pct_per_pair": -11.74
+    },
+    "test": {
+     "n": 287,
+     "net": 23518,
+     "win_rate": 41.8,
+     "pf": 1.08,
+     "avg_win": 2649,
+     "avg_loss": -1763,
+     "expectancy": 82,
+     "ret_pct_per_pair": 1.68
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -12639,
+    "variant": -10461
+   },
+   "EURJPY": {
+    "base": 4972,
+    "variant": 4824
+   },
+   "GBPJPY": {
+    "base": -2684,
+    "variant": -9406
+   },
+   "AUDJPY": {
+    "base": 19345,
+    "variant": 15979
+   },
+   "EURUSD": {
+    "base": 11718,
+    "variant": 8588
+   },
+   "GBPUSD": {
+    "base": 12520,
+    "variant": 16114
+   },
+   "AUDUSD": {
+    "base": -1374,
+    "variant": -2120
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"lookback\": 60}, \"strat\": \"breakout\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_dir\": \"short\", \"f_trend\": 50, \"f_vol\": \"high\", \"lookback\": 60}, \"strat\": \"breakout\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "ブレイクアウト売り高ボラのトレンド50絞りは学習のみ改善、検証+31.9k→+23.5kで判定保留。不採用。ブレイクアウトの入口絞りは打ち止め。次はbb_squeezeやrsi2のペア別診断。"
+ },
+ {
+  "id": 209,
+  "time": 1798590322,
+  "title": "ボリンジャー逆張りに保有上限48本",
+  "hypothesis": "高ボラボリンジャーは24本上限で悪化済みだが、48本なら極端に長い保有だけを切れて質が上がるか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0,
+    "max_bars": 48
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×2.0・利確ATR×3.0・最長48本）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2292,
+     "net": 184791,
+     "win_rate": 44.4,
+     "pf": 1.08,
+     "avg_win": 2542,
+     "avg_loss": -1883,
+     "expectancy": 81,
+     "ret_pct_per_pair": 13.2
+    },
+    "test": {
+     "n": 913,
+     "net": 122967,
+     "win_rate": 45.5,
+     "pf": 1.13,
+     "avg_win": 2533,
+     "avg_loss": -1864,
+     "expectancy": 135,
+     "ret_pct_per_pair": 8.78
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2314,
+     "net": 171203,
+     "win_rate": 44.8,
+     "pf": 1.07,
+     "avg_win": 2448,
+     "avg_loss": -1854,
+     "expectancy": 74,
+     "ret_pct_per_pair": 12.23
+    },
+    "test": {
+     "n": 924,
+     "net": 100819,
+     "win_rate": 46.2,
+     "pf": 1.11,
+     "avg_win": 2339,
+     "avg_loss": -1807,
+     "expectancy": 109,
+     "ret_pct_per_pair": 7.2
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 8568,
+    "variant": 2585
+   },
+   "EURJPY": {
+    "base": 11814,
+    "variant": 18903
+   },
+   "GBPJPY": {
+    "base": 17239,
+    "variant": 6089
+   },
+   "AUDJPY": {
+    "base": -36681,
+    "variant": -41552
+   },
+   "EURUSD": {
+    "base": 93857,
+    "variant": 83869
+   },
+   "GBPUSD": {
+    "base": 18726,
+    "variant": 16970
+   },
+   "AUDUSD": {
+    "base": 9444,
+    "variant": 13955
+   }
+  },
+  "pairs_improved": 2,
+  "pairs_counted": 7,
+  "window_days": 1021,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"max_bars\": 48, \"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラの保有上限48本も両期間で悪化。時間切れは24/48本とも不採用で打ち止め。固定利確・損切りのまま維持。"
  }
 ]
