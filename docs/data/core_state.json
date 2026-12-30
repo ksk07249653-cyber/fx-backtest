@@ -2,19 +2,19 @@
  "created": 1796747070,
  "initial_balance": 200000,
  "leverage": 10,
- "balance": 206041,
+ "balance": 201677,
  "positions": {},
  "last_t": {
-  "USDJPY": 1798599600,
-  "EURJPY": 1798599600,
-  "GBPJPY": 1798599600,
-  "AUDJPY": 1798599600,
-  "EURUSD": 1798599600,
-  "GBPUSD": 1798599600,
-  "AUDUSD": 1798599600
+  "USDJPY": 1798614000,
+  "EURJPY": 1798614000,
+  "GBPJPY": 1798614000,
+  "AUDJPY": 1798614000,
+  "EURUSD": 1798614000,
+  "GBPUSD": 1798614000,
+  "AUDUSD": 1798614000
  },
- "next_trade_id": 20,
+ "next_trade_id": 23,
  "promoted": null,
  "events": [],
- "updated": 1798604692
+ "updated": 1798619084
 }

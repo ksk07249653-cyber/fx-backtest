@@ -719,5 +719,118 @@
   "balance_after": 206041,
   "run_id": 175,
   "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=200／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.5,
+   "f_vol": "high",
+   "f_sma": 200
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 9000,
+  "entry_t": 1798610400,
+  "entry_px": 162.55399,
+  "sl": 162.33939,
+  "tp": 162.84014,
+  "entry_atr": 0.14307076590401785,
+  "bars_held": 2,
+  "ctx": {
+   "hour": 15,
+   "session": "東京",
+   "trend": "上昇",
+   "vol": "高"
+  },
+  "id": 20,
+  "exit_t": 1798614000,
+  "exit_px": 162.33939,
+  "reason": "損切り",
+  "pnl": -1931,
+  "pips": -21.5,
+  "balance_after": 204110,
+  "run_id": 176,
+  "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=200／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "USDJPY",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.5,
+   "f_vol": "high",
+   "f_sma": 400
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0
+  },
+  "side": 1,
+  "units": 3000,
+  "entry_t": 1798610400,
+  "entry_px": 162.55399,
+  "sl": 162.33939,
+  "tp": 162.84014,
+  "entry_atr": 0.14307076590401785,
+  "bars_held": 2,
+  "ctx": {
+   "hour": 15,
+   "session": "東京",
+   "trend": "上昇",
+   "vol": "高"
+  },
+  "id": 21,
+  "exit_t": 1798614000,
+  "exit_px": 162.33939,
+  "reason": "損切り",
+  "pnl": -644,
+  "pips": -21.5,
+  "balance_after": 203466,
+  "run_id": 176,
+  "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high f_sma=400／損切りATR×1.5・利確ATR×2.0）"
+ },
+ {
+  "pair": "AUDJPY",
+  "strat": "rsi_reversion",
+  "params": {
+   "period": 14,
+   "low": 30,
+   "high": 70,
+   "trend": 200,
+   "f_vol": "high"
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0,
+   "max_bars": 12
+  },
+  "side": 1,
+  "units": 7000,
+  "entry_t": 1798610400,
+  "entry_px": 105.559,
+  "sl": 105.30336,
+  "tp": 105.89986,
+  "entry_atr": 0.1704286847795759,
+  "bars_held": 2,
+  "ctx": {
+   "hour": 15,
+   "session": "東京",
+   "trend": "上昇",
+   "vol": "高"
+  },
+  "id": 22,
+  "exit_t": 1798614000,
+  "exit_px": 105.30336,
+  "reason": "損切り",
+  "pnl": -1789,
+  "pips": -25.6,
+  "balance_after": 201677,
+  "run_id": 176,
+  "desc": "RSI逆張り（period=14 low=30 high=70 trend=200 f_vol=high／損切りATR×1.5・利確ATR×2.0・最長12本）"
  }
 ]

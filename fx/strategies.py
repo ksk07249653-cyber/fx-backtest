@@ -294,6 +294,11 @@ STRATEGIES = {
         "label": "ボリンジャー逆張り",
         "func": bollinger_reversion,
         "grid": _grid(period=[20, 40], k=[2.0, 2.5]) + [{"period": 20, "k": 2.0, "f_vol": "high"}, {"period": 20, "k": 2.5, "f_vol": "high"}],
+        "exits": [
+            {"sl_atr": 1.5, "tp_atr": 2.0},
+            {"sl_atr": 2.0, "tp_atr": 3.0},
+            {"sl_atr": 1.5, "tp_atr": 3.0},
+        ],
     },
     "london_breakout": {
         "label": "ロンドン・ブレイクアウト",

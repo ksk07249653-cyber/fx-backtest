@@ -123,5 +123,30 @@
   },
   "verdict": "改善",
   "reason": "損益が増え、最大の落ち込みも1割以上は悪化していない"
+ },
+ {
+  "id": 6,
+  "time": 1798619101,
+  "mode": "candidate",
+  "strategy": "nr_breakout",
+  "label": "NRブレイクアウト",
+  "weeks": 52,
+  "window_days": 180,
+  "with": {
+   "pnl": 56030,
+   "trades": 705,
+   "weeks_pos": 26,
+   "weeks": 52,
+   "max_dd": 54740
+  },
+  "without": {
+   "pnl": 69567,
+   "trades": 621,
+   "weeks_pos": 26,
+   "weeks": 52,
+   "max_dd": 55791
+  },
+  "verdict": "悪化",
+  "reason": "損益が減った"
  }
 ]
