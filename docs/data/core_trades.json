@@ -832,5 +832,44 @@
   "balance_after": 201677,
   "run_id": 176,
   "desc": "RSI逆張り（period=14 low=30 high=70 trend=200 f_vol=high／損切りATR×1.5・利確ATR×2.0・最長12本）"
+ },
+ {
+  "pair": "AUDJPY",
+  "strat": "rsi_reversion",
+  "params": {
+   "period": 14,
+   "low": 30,
+   "high": 70,
+   "trend": 200,
+   "f_vol": "high"
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 2.0,
+   "max_bars": 12
+  },
+  "side": 1,
+  "units": 7000,
+  "entry_t": 1798628400,
+  "entry_px": 105.332,
+  "sl": 105.04796,
+  "tp": 105.71071,
+  "entry_atr": 0.18935721261160715,
+  "bars_held": 7,
+  "ctx": {
+   "hour": 20,
+   "session": "ロンドン",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 23,
+  "exit_t": 1798650000,
+  "exit_px": 105.04796,
+  "reason": "損切り",
+  "pnl": -1988,
+  "pips": -28.4,
+  "balance_after": 199689,
+  "run_id": 179,
+  "desc": "RSI逆張り（period=14 low=30 high=70 trend=200 f_vol=high／損切りATR×1.5・利確ATR×2.0・最長12本）"
  }
 ]
