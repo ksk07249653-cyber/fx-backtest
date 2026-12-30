@@ -3,18 +3,49 @@
  "initial_balance": 200000,
  "leverage": 10,
  "balance": 201677,
- "positions": {},
+ "positions": {
+  "AUDJPY|rsi_reversion|f_vol=high,high=70,low=30,period=14,trend=200|max_bars=12/sl_atr=1.5/tp_atr=2.0": {
+   "pair": "AUDJPY",
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 30,
+    "high": 70,
+    "trend": 200,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0,
+    "max_bars": 12
+   },
+   "side": 1,
+   "units": 7000,
+   "entry_t": 1798628400,
+   "entry_px": 105.332,
+   "sl": 105.04796,
+   "tp": 105.71071,
+   "entry_atr": 0.18935721261160715,
+   "bars_held": 1,
+   "ctx": {
+    "hour": 20,
+    "session": "ロンドン",
+    "trend": "レンジ",
+    "vol": "高"
+   }
+  }
+ },
  "last_t": {
-  "USDJPY": 1798614000,
-  "EURJPY": 1798614000,
-  "GBPJPY": 1798614000,
-  "AUDJPY": 1798614000,
-  "EURUSD": 1798614000,
-  "GBPUSD": 1798614000,
-  "AUDUSD": 1798614000
+  "USDJPY": 1798628400,
+  "EURJPY": 1798628400,
+  "GBPJPY": 1798628400,
+  "AUDJPY": 1798628400,
+  "EURUSD": 1798628400,
+  "GBPUSD": 1798628400,
+  "AUDUSD": 1798628400
  },
  "next_trade_id": 23,
  "promoted": null,
  "events": [],
- "updated": 1798619084
+ "updated": 1798633486
 }

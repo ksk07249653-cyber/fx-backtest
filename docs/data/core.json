@@ -1,11 +1,46 @@
 {
- "updated": 1798619084,
+ "updated": 1798633486,
  "started": 1796747070,
  "initial_balance": 200000,
  "balance": 201677,
- "unrealized": 0,
- "equity": 201677,
- "open_positions": [],
+ "unrealized": -511,
+ "equity": 201166,
+ "open_positions": [
+  {
+   "pair": "AUDJPY",
+   "strat": "rsi_reversion",
+   "params": {
+    "period": 14,
+    "low": 30,
+    "high": 70,
+    "trend": 200,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0,
+    "max_bars": 12
+   },
+   "side": 1,
+   "units": 7000,
+   "entry_t": 1798628400,
+   "entry_px": 105.332,
+   "sl": 105.04796,
+   "tp": 105.71071,
+   "entry_atr": 0.18935721261160715,
+   "bars_held": 1,
+   "ctx": {
+    "hour": 20,
+    "session": "ロンドン",
+    "trend": "レンジ",
+    "vol": "高"
+   },
+   "key": "AUDJPY|rsi_reversion|f_vol=high,high=70,low=30,period=14,trend=200|max_bars=12/sl_atr=1.5/tp_atr=2.0",
+   "unrealized": -511,
+   "last_px": 105.259,
+   "desc": "RSI逆張り（period=14 low=30 high=70 trend=200 f_vol=high／損切りATR×1.5・利確ATR×2.0・最長12本）"
+  }
+ ],
  "total": {
   "trades": 22,
   "net": 1677,
@@ -61,7 +96,7 @@
   }
  ],
  "compare": {
-  "days": 21.7,
+  "days": 21.8,
   "core": {
    "n": 22,
    "net": 1677,
