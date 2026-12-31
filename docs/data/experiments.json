@@ -28133,5 +28133,252 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が改善し、7ペア中5ペアで改善",
   "adopted": false,
   "lesson": "売り限定+高ボラは両期間改善(検証-9k→+64k, PF1.07)。学習期間は依然赤字(-317k)で絶対評価は不十分。gridには既に含まれる。次は1/13以降にnr_breakoutを本採用再検証。"
+ },
+ {
+  "id": 226,
+  "time": 1798734319,
+  "title": "ボリンジャー高ボラ k1.8",
+  "hypothesis": "k2.0より少し緩めると件数が増え総利益が増えるか(k2.5は悪化済み、逆方向)",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 1.8,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=1.8 f_vol=high／損切りATR×1.5・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2453,
+     "net": 234204,
+     "win_rate": 37.1,
+     "pf": 1.08,
+     "avg_win": 3648,
+     "avg_loss": -2003,
+     "expectancy": 95,
+     "ret_pct_per_pair": 16.73
+    },
+    "test": {
+     "n": 982,
+     "net": 157459,
+     "win_rate": 38.0,
+     "pf": 1.13,
+     "avg_win": 3576,
+     "avg_loss": -1932,
+     "expectancy": 160,
+     "ret_pct_per_pair": 11.25
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2844,
+     "net": 241535,
+     "win_rate": 37.9,
+     "pf": 1.07,
+     "avg_win": 3482,
+     "avg_loss": -1992,
+     "expectancy": 85,
+     "ret_pct_per_pair": 17.25
+    },
+    "test": {
+     "n": 1115,
+     "net": 177054,
+     "win_rate": 39.0,
+     "pf": 1.13,
+     "avg_win": 3442,
+     "avg_loss": -1942,
+     "expectancy": 159,
+     "ret_pct_per_pair": 12.65
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 27417,
+    "variant": 25182
+   },
+   "EURJPY": {
+    "base": -15472,
+    "variant": -4793
+   },
+   "GBPJPY": {
+    "base": 871,
+    "variant": 7257
+   },
+   "AUDJPY": {
+    "base": -34878,
+    "variant": -43206
+   },
+   "EURUSD": {
+    "base": 79733,
+    "variant": 90083
+   },
+   "GBPUSD": {
+    "base": 53395,
+    "variant": 59766
+   },
+   "AUDUSD": {
+    "base": 46393,
+    "variant": 42765
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 1.8, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "合計では改善したが、改善したのは7ペア中4ペアだけ（5ペア以上が必要）。一部のペアの結果に頼った改善の可能性",
+  "adopted": false,
+  "lesson": "k1.8は合計では両期間改善だが改善ペアは4/7で判定保留。不採用。k2.0維持。次はAUDJPYだけ負け続けるので、ペア別の除外やinside_barのペア別診断を試す。"
+ },
+ {
+  "id": 227,
+  "time": 1798734329,
+  "title": "インサイドバー売り限定",
+  "hypothesis": "実トレードで売りが優位(PF1.48)。inside_barを売り限定にして検証が改善するか",
+  "base": {
+   "strat": "inside_bar",
+   "params": {
+    "n": 1
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "inside_bar",
+   "params": {
+    "n": 1,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "インサイドバー・ブレイクアウト（n=1／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "インサイドバー・ブレイクアウト（n=1 f_dir=short／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 5705,
+     "net": -355317,
+     "win_rate": 39.2,
+     "pf": 0.92,
+     "avg_win": 1891,
+     "avg_loss": -1323,
+     "expectancy": -62,
+     "ret_pct_per_pair": -25.38
+    },
+    "test": {
+     "n": 2625,
+     "net": -348079,
+     "win_rate": 37.3,
+     "pf": 0.83,
+     "avg_win": 1795,
+     "avg_loss": -1281,
+     "expectancy": -133,
+     "ret_pct_per_pair": -24.86
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2666,
+     "net": -377383,
+     "win_rate": 39.3,
+     "pf": 0.85,
+     "avg_win": 2080,
+     "avg_loss": -1583,
+     "expectancy": -142,
+     "ret_pct_per_pair": -26.96
+    },
+    "test": {
+     "n": 1287,
+     "net": -145723,
+     "win_rate": 39.9,
+     "pf": 0.89,
+     "avg_win": 2225,
+     "avg_loss": -1663,
+     "expectancy": -113,
+     "ret_pct_per_pair": -10.41
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -61068,
+    "variant": -52017
+   },
+   "EURJPY": {
+    "base": -52922,
+    "variant": -12275
+   },
+   "GBPJPY": {
+    "base": -40419,
+    "variant": -28947
+   },
+   "AUDJPY": {
+    "base": -30333,
+    "variant": 6346
+   },
+   "EURUSD": {
+    "base": -68323,
+    "variant": -34872
+   },
+   "GBPUSD": {
+    "base": -99347,
+    "variant": -56533
+   },
+   "AUDUSD": {
+    "base": 4333,
+    "variant": 32575
+   }
+  },
+  "pairs_improved": 7,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"n\": 1}, \"strat\": \"inside_bar\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_dir\": \"short\", \"n\": 1}, \"strat\": \"inside_bar\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "inside_bar売り限定は検証のみ改善(-348k→-146k)、学習は悪化し絶対値も赤字で判定保留。不採用。inside_barは入口自体が負けているため、次はf_vol=highやn違いを試す。"
  }
 ]
