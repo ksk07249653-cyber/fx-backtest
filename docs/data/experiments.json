@@ -28380,5 +28380,259 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "inside_bar売り限定は検証のみ改善(-348k→-146k)、学習は悪化し絶対値も赤字で判定保留。不採用。inside_barは入口自体が負けているため、次はf_vol=highやn違いを試す。"
+ },
+ {
+  "id": 228,
+  "time": 1798748696,
+  "title": "MAクロス売り限定にロンドンNY限定",
+  "hypothesis": "実トレードでロンドン時間帯が負け。時間帯絞りは未試験",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_dir": "short",
+    "f_session": "london_ny"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=10 slow=30 f_dir=short f_session=london_ny／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1410,
+     "net": -148361,
+     "win_rate": 32.6,
+     "pf": 0.88,
+     "avg_win": 2338,
+     "avg_loss": -1284,
+     "expectancy": -105,
+     "ret_pct_per_pair": -10.6
+    },
+    "test": {
+     "n": 575,
+     "net": 61727,
+     "win_rate": 36.7,
+     "pf": 1.13,
+     "avg_win": 2612,
+     "avg_loss": -1345,
+     "expectancy": 107,
+     "ret_pct_per_pair": 4.41
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 967,
+     "net": -73277,
+     "win_rate": 33.2,
+     "pf": 0.92,
+     "avg_win": 2516,
+     "avg_loss": -1364,
+     "expectancy": -76,
+     "ret_pct_per_pair": -5.23
+    },
+    "test": {
+     "n": 367,
+     "net": 51006,
+     "win_rate": 37.9,
+     "pf": 1.16,
+     "avg_win": 2645,
+     "avg_loss": -1389,
+     "expectancy": 139,
+     "ret_pct_per_pair": 3.64
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -14464,
+    "variant": -16321
+   },
+   "EURJPY": {
+    "base": 10868,
+    "variant": 10383
+   },
+   "GBPJPY": {
+    "base": 52447,
+    "variant": 26994
+   },
+   "AUDJPY": {
+    "base": 6165,
+    "variant": 13907
+   },
+   "EURUSD": {
+    "base": 15070,
+    "variant": 17200
+   },
+   "GBPUSD": {
+    "base": -9032,
+    "variant": -170
+   },
+   "AUDUSD": {
+    "base": 673,
+    "variant": -987
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_session\": \"london_ny\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "MAクロス売り限定のロンドンNY限定は学習-148k→-73kと改善、検証は+61k→+51kで悪化し判定保留。不採用。時間帯絞りは期間で割れる。次はRSI逆張りやbb_squeezeのペア別診断。"
+ },
+ {
+  "id": 229,
+  "time": 1798748702,
+  "title": "ボリンジャー高ボラ 東京時間除外",
+  "hypothesis": "時間帯絞りが未試験。高ボラ限定に東京除外を重ねる",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high",
+    "f_session": "no_tokyo"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high f_session=no_tokyo／損切りATR×1.5・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2454,
+     "net": 217527,
+     "win_rate": 37.1,
+     "pf": 1.07,
+     "avg_win": 3627,
+     "avg_loss": -1997,
+     "expectancy": 89,
+     "ret_pct_per_pair": 15.54
+    },
+    "test": {
+     "n": 983,
+     "net": 165318,
+     "win_rate": 38.3,
+     "pf": 1.14,
+     "avg_win": 3564,
+     "avg_loss": -1935,
+     "expectancy": 168,
+     "ret_pct_per_pair": 11.81
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2124,
+     "net": 57429,
+     "win_rate": 35.9,
+     "pf": 1.02,
+     "avg_win": 3381,
+     "avg_loss": -1853,
+     "expectancy": 27,
+     "ret_pct_per_pair": 4.1
+    },
+    "test": {
+     "n": 873,
+     "net": 194792,
+     "win_rate": 38.8,
+     "pf": 1.19,
+     "avg_win": 3648,
+     "avg_loss": -1951,
+     "expectancy": 223,
+     "ret_pct_per_pair": 13.91
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 27447,
+    "variant": 31268
+   },
+   "EURJPY": {
+    "base": -15172,
+    "variant": -9756
+   },
+   "GBPJPY": {
+    "base": 1985,
+    "variant": 11220
+   },
+   "AUDJPY": {
+    "base": -33804,
+    "variant": -39622
+   },
+   "EURUSD": {
+    "base": 79733,
+    "variant": 97752
+   },
+   "GBPUSD": {
+    "base": 53395,
+    "variant": 42016
+   },
+   "AUDUSD": {
+    "base": 51734,
+    "variant": 61914
+   }
+  },
+  "pairs_improved": 5,
+  "pairs_counted": 7,
+  "window_days": 1022,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0}, \"params\": {\"f_session\": \"no_tokyo\", \"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "ボリンジャー高ボラの東京除外は検証+165k→+195kと改善だが学習+217k→+57kと大幅悪化で判定保留。不採用。東京時間は学習期間で稼いでいる。時間帯絞りは打ち止め。"
  }
 ]

@@ -1,10 +1,10 @@
 {
- "updated": 1798734290,
+ "updated": 1798748674,
  "initial_balance": 200000,
  "leverage": 10,
  "balance": 200306,
- "unrealized": -79,
- "equity": 200227,
+ "unrealized": 1484,
+ "equity": 201790,
  "open_positions": [
   {
    "pair": "AUDUSD",
@@ -25,7 +25,7 @@
    "sl": 0.65083,
    "tp": 0.64692,
    "entry_atr": 0.0007827111652919225,
-   "bars_held": 13,
+   "bars_held": 17,
    "ctx": {
     "hour": 12,
     "session": "東京",
@@ -33,12 +33,40 @@
     "vol": "高"
    },
    "key": "AUDUSD|rsi2_pullback|high=80,low=20,trend=200|sl_atr=2.0/tp_atr=3.0",
-   "unrealized": -79,
-   "last_px": 0.64935,
+   "unrealized": 1484,
+   "last_px": 0.64775,
    "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×2.0・利確ATR×3.0）"
   }
  ],
  "active": [
+  {
+   "pair": "AUDUSD",
+   "strat": "rsi2_pullback",
+   "label": "RSI(2)押し目",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   },
+   "key": "AUDUSD|rsi2_pullback|high=80,low=20,trend=200|sl_atr=2.0/tp_atr=3.0",
+   "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×2.0・利確ATR×3.0）",
+   "score": 33.03,
+   "dsr": 0.158,
+   "pbo": 0.401,
+   "long": {
+    "trades": 723,
+    "net": 53325,
+    "ret_pct": 26.66,
+    "win_rate": 41.6,
+    "pf": 1.07,
+    "max_dd_pct": 26.87,
+    "days": 1022
+   }
+  },
   {
    "pair": "EURUSD",
    "strat": "bollinger_reversion",
@@ -55,43 +83,15 @@
    "key": "EURUSD|bollinger_reversion|f_vol=high,k=2.0,period=20|sl_atr=1.5/tp_atr=3.0",
    "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×3.0）",
    "score": 30.57,
-   "dsr": 0.228,
-   "pbo": 0.218,
+   "dsr": 0.237,
+   "pbo": 0.23,
    "long": {
     "trades": 529,
-    "net": 53370,
-    "ret_pct": 26.68,
+    "net": 53375,
+    "ret_pct": 26.69,
     "win_rate": 37.1,
     "pf": 1.08,
     "max_dd_pct": 25.1,
-    "days": 1022
-   }
-  },
-  {
-   "pair": "AUDUSD",
-   "strat": "rsi2_pullback",
-   "label": "RSI(2)押し目",
-   "params": {
-    "trend": 200,
-    "low": 20,
-    "high": 80
-   },
-   "exit": {
-    "sl_atr": 2.0,
-    "tp_atr": 3.0
-   },
-   "key": "AUDUSD|rsi2_pullback|high=80,low=20,trend=200|sl_atr=2.0/tp_atr=3.0",
-   "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×2.0・利確ATR×3.0）",
-   "score": 28.7,
-   "dsr": 0.14,
-   "pbo": 0.405,
-   "long": {
-    "trades": 723,
-    "net": 50201,
-    "ret_pct": 25.1,
-    "win_rate": 41.5,
-    "pf": 1.06,
-    "max_dd_pct": 26.87,
     "days": 1022
    }
   },
@@ -112,15 +112,15 @@
    "key": "GBPJPY|ma_cross|f_dir=short,fast=10,slow=30|sl_atr=1.5/tp_atr=3.0/trail_atr=1.5",
    "desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
    "score": 27.77,
-   "dsr": 0.453,
-   "pbo": 0.139,
+   "dsr": 0.466,
+   "pbo": 0.155,
    "long": {
-    "trades": 286,
-    "net": -19409,
-    "ret_pct": -9.7,
-    "win_rate": 34.6,
-    "pf": 0.91,
-    "max_dd_pct": 34.73,
+    "trades": 285,
+    "net": -14827,
+    "ret_pct": -7.41,
+    "win_rate": 34.7,
+    "pf": 0.93,
+    "max_dd_pct": 33.35,
     "days": 1022
    }
   },
@@ -140,20 +140,20 @@
    "key": "USDJPY|bollinger_reversion|f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
    "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
    "score": 18.4,
-   "dsr": 0.301,
-   "pbo": 0.23,
+   "dsr": 0.311,
+   "pbo": 0.198,
    "long": {
-    "trades": 252,
-    "net": 15706,
-    "ret_pct": 7.85,
-    "win_rate": 44.4,
-    "pf": 1.07,
-    "max_dd_pct": 17.8,
+    "trades": 250,
+    "net": 19677,
+    "ret_pct": 9.84,
+    "win_rate": 44.8,
+    "pf": 1.08,
+    "max_dd_pct": 16.58,
     "days": 1022
    }
   }
  ],
- "run_count": 184,
+ "run_count": 185,
  "started": 1795082569,
  "total": {
   "trades": 91,
@@ -165,16 +165,16 @@
  },
  "research": {
   "trials": 1029,
-  "sr_var": 0.006966,
-  "sr_expected_max": 0.2723,
+  "sr_var": 0.00685,
+  "sr_expected_max": 0.2701,
   "pbo": {
-   "USDJPY": 0.23,
-   "EURJPY": 0.417,
-   "GBPJPY": 0.139,
-   "AUDJPY": 0.528,
-   "EURUSD": 0.218,
-   "GBPUSD": 0.548,
-   "AUDUSD": 0.405
+   "USDJPY": 0.198,
+   "EURJPY": 0.421,
+   "GBPJPY": 0.155,
+   "AUDJPY": 0.52,
+   "EURUSD": 0.23,
+   "GBPUSD": 0.54,
+   "AUDUSD": 0.401
   },
   "pbo_max": 0.5,
   "long_min_pf": 1.0,
