@@ -253,22 +253,33 @@
    ],
    "level": "mid",
    "reason": "FOMC議事要旨 19:00 UTC（FXNX経済カレンダー報道。当日唯一の米高重要度イベント）"
+  },
+  {
+   "id": 24,
+   "made": 1798691128,
+   "from": 1798693200,
+   "until": 1798776000,
+   "cur": [
+    "JPY"
+   ],
+   "level": "mid",
+   "reason": "年末の薄商いで円買い介入への警戒（ドル円が7月の介入水準に接近との報道。ザイFX・OANDA年末レポート）"
   }
  ],
  "enforce": false,
  "decided": null,
  "stats": {
   "flagged": {
-   "n": 12,
-   "net": 5328,
-   "pf": 1.64,
-   "win_rate": 50.0
+   "n": 13,
+   "net": 3392,
+   "pf": 1.33,
+   "win_rate": 46.2
   },
   "plain": {
-   "n": 56,
-   "net": -17023,
-   "pf": 0.72,
-   "win_rate": 32.1
+   "n": 57,
+   "net": -14554,
+   "pf": 0.76,
+   "win_rate": 33.3
   }
  },
  "skipped": []

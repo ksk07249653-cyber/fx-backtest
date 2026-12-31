@@ -3159,5 +3159,79 @@
   "balance_after": 201699,
   "run_id": 179,
   "desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
+ },
+ {
+  "pair": "GBPUSD",
+  "strat": "dual_thrust",
+  "params": {
+   "n": 4,
+   "k": 0.3
+  },
+  "exit": {
+   "sl_atr": 2.0,
+   "tp_atr": 3.0
+  },
+  "side": -1,
+  "units": 3000,
+  "entry_t": 1798563600,
+  "entry_px": 1.27419,
+  "sl": 1.27758,
+  "tp": 1.26912,
+  "entry_atr": 0.0016910348619733537,
+  "bars_held": 33,
+  "ctx": {
+   "hour": 2,
+   "session": "NY",
+   "trend": "レンジ",
+   "vol": "高"
+  },
+  "id": 89,
+  "exit_t": 1798678800,
+  "exit_px": 1.26912,
+  "reason": "利確",
+  "pnl": 2469,
+  "pips": 50.7,
+  "balance_after": 204168,
+  "run_id": 181,
+  "desc": "デュアル・スラスト（n=4 k=0.3／損切りATR×2.0・利確ATR×3.0）"
+ },
+ {
+  "pair": "EURUSD",
+  "strat": "bollinger_reversion",
+  "params": {
+   "period": 20,
+   "k": 2.0,
+   "f_vol": "high"
+  },
+  "exit": {
+   "sl_atr": 1.5,
+   "tp_atr": 3.0
+  },
+  "side": 1,
+  "units": 8000,
+  "entry_t": 1798653600,
+  "entry_px": 1.06081,
+  "sl": 1.05932,
+  "tp": 1.06381,
+  "entry_atr": 0.0009982841355460031,
+  "bars_held": 9,
+  "ctx": {
+   "hour": 3,
+   "session": "NY",
+   "trend": "下降",
+   "vol": "高"
+  },
+  "watch": [
+   23
+  ],
+  "id": 90,
+  "exit_t": 1798682400,
+  "exit_px": 1.05932,
+  "reason": "損切り",
+  "pnl": -1936,
+  "pips": -14.9,
+  "balance_after": 202232,
+  "run_id": 181,
+  "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×3.0）"
  }
 ]
