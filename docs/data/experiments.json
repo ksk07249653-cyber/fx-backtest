@@ -28634,5 +28634,259 @@
   "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
   "adopted": false,
   "lesson": "ボリンジャー高ボラの東京除外は検証+165k→+195kと改善だが学習+217k→+57kと大幅悪化で判定保留。不採用。東京時間は学習期間で稼いでいる。時間帯絞りは打ち止め。"
+ },
+ {
+  "id": 230,
+  "time": 1798763113,
+  "title": "ボリンジャー高ボラ トレール追加",
+  "hypothesis": "高ボラボリンジャーは長く持つほど良い(#13)。利確3.0にトレール1.5を足すと伸びた利益を守れるか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2456,
+     "net": 234942,
+     "win_rate": 37.2,
+     "pf": 1.08,
+     "avg_win": 3655,
+     "avg_loss": -2014,
+     "expectancy": 96,
+     "ret_pct_per_pair": 16.78
+    },
+    "test": {
+     "n": 981,
+     "net": 162845,
+     "win_rate": 38.3,
+     "pf": 1.14,
+     "avg_win": 3553,
+     "avg_loss": -1939,
+     "expectancy": 166,
+     "ret_pct_per_pair": 11.63
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2525,
+     "net": 113621,
+     "win_rate": 37.9,
+     "pf": 1.05,
+     "avg_win": 2371,
+     "avg_loss": -1372,
+     "expectancy": 45,
+     "ret_pct_per_pair": 8.12
+    },
+    "test": {
+     "n": 1025,
+     "net": 71110,
+     "win_rate": 37.8,
+     "pf": 1.09,
+     "avg_win": 2273,
+     "avg_loss": -1267,
+     "expectancy": 69,
+     "ret_pct_per_pair": 5.08
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 28379,
+    "variant": 20979
+   },
+   "EURJPY": {
+    "base": -15207,
+    "variant": 5293
+   },
+   "GBPJPY": {
+    "base": 871,
+    "variant": -23978
+   },
+   "AUDJPY": {
+    "base": -33846,
+    "variant": -44449
+   },
+   "EURUSD": {
+    "base": 80875,
+    "variant": 51208
+   },
+   "GBPUSD": {
+    "base": 56937,
+    "variant": 52383
+   },
+   "AUDUSD": {
+    "base": 44836,
+    "variant": 9674
+   }
+  },
+  "pairs_improved": 1,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "トレール1.5追加は両期間で悪化(検証+163k→+71k)。高ボラボリンジャーは利確3.0固定が最良で、決済側の調整は打ち止め。"
+ },
+ {
+  "id": 231,
+  "time": 1798763113,
+  "title": "MAクロス売り限定に高ボラ",
+  "hypothesis": "実トレードで高ボラPF1.27/低ボラ0.63。売り限定MAクロスに高ボラ限定で低ボラの負けを避ける",
+  "base": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_dir": "short"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "variant": {
+   "strat": "ma_cross",
+   "params": {
+    "fast": 10,
+    "slow": 30,
+    "f_dir": "short",
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0,
+    "trail_atr": 1.5
+   }
+  },
+  "base_desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "variant_desc": "移動平均クロス（fast=10 slow=30 f_dir=short f_vol=high／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 1410,
+     "net": -154208,
+     "win_rate": 32.4,
+     "pf": 0.87,
+     "avg_win": 2337,
+     "avg_loss": -1282,
+     "expectancy": -109,
+     "ret_pct_per_pair": -11.01
+    },
+    "test": {
+     "n": 574,
+     "net": 66220,
+     "win_rate": 36.8,
+     "pf": 1.14,
+     "avg_win": 2627,
+     "avg_loss": -1345,
+     "expectancy": 115,
+     "ret_pct_per_pair": 4.73
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 662,
+     "net": -92362,
+     "win_rate": 33.1,
+     "pf": 0.84,
+     "avg_win": 2173,
+     "avg_loss": -1283,
+     "expectancy": -140,
+     "ret_pct_per_pair": -6.6
+    },
+    "test": {
+     "n": 227,
+     "net": 29329,
+     "win_rate": 36.6,
+     "pf": 1.15,
+     "avg_win": 2708,
+     "avg_loss": -1357,
+     "expectancy": 129,
+     "ret_pct_per_pair": 2.09
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -14559,
+    "variant": -3097
+   },
+   "EURJPY": {
+    "base": 14146,
+    "variant": 6491
+   },
+   "GBPJPY": {
+    "base": 52388,
+    "variant": 14016
+   },
+   "AUDJPY": {
+    "base": 7657,
+    "variant": 1297
+   },
+   "EURUSD": {
+    "base": 15070,
+    "variant": 3889
+   },
+   "GBPUSD": {
+    "base": -9032,
+    "variant": -6301
+   },
+   "AUDUSD": {
+    "base": 550,
+    "variant": 13034
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0, \"trail_atr\": 1.5}, \"params\": {\"f_dir\": \"short\", \"f_vol\": \"high\", \"fast\": 10, \"slow\": 30}, \"strat\": \"ma_cross\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "片方の期間だけ改善（過去への合わせ込みの可能性）",
+  "adopted": false,
+  "lesson": "MAクロス売り限定の高ボラ限定は学習のみ改善(-154k→-92k)、検証は+66k→+29kで悪化し判定保留。不採用。MAクロス売り限定は学習期間で赤字のため、次は別手法のペア別診断を試す。"
  }
 ]
