@@ -1,10 +1,10 @@
 {
- "updated": 1798777485,
+ "updated": 1798791882,
  "initial_balance": 200000,
  "leverage": 10,
  "balance": 200306,
- "unrealized": 3221,
- "equity": 203527,
+ "unrealized": 2701,
+ "equity": 203007,
  "open_positions": [
   {
    "pair": "AUDUSD",
@@ -25,7 +25,7 @@
    "sl": 0.65083,
    "tp": 0.64692,
    "entry_atr": 0.0007827111652919225,
-   "bars_held": 25,
+   "bars_held": 29,
    "ctx": {
     "hour": 12,
     "session": "東京",
@@ -33,8 +33,8 @@
     "vol": "高"
    },
    "key": "AUDUSD|rsi2_pullback|high=80,low=20,trend=200|sl_atr=2.0/tp_atr=3.0",
-   "unrealized": 1975,
-   "last_px": 0.64725,
+   "unrealized": 1439,
+   "last_px": 0.64779,
    "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×2.0・利確ATR×3.0）"
   },
   {
@@ -56,7 +56,7 @@
    "sl": 1.05177,
    "tp": 1.05843,
    "entry_atr": 0.001479191439492362,
-   "bars_held": 2,
+   "bars_held": 4,
    "ctx": {
     "hour": 5,
     "session": "NY",
@@ -88,7 +88,7 @@
    "sl": 206.6391,
    "tp": 205.57879,
    "entry_atr": 0.29007175990513395,
-   "bars_held": 4,
+   "bars_held": 8,
    "ctx": {
     "hour": 6,
     "session": "早朝",
@@ -100,8 +100,8 @@
    ],
    "trailed": true,
    "key": "GBPJPY|ma_cross|f_dir=short,fast=10,slow=30|sl_atr=1.5/tp_atr=3.0/trail_atr=1.5",
-   "unrealized": 272,
-   "last_px": 206.313,
+   "unrealized": 288,
+   "last_px": 206.30499,
    "desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）"
   }
  ],
@@ -121,13 +121,13 @@
    },
    "key": "AUDUSD|rsi2_pullback|high=80,low=20,trend=200|sl_atr=2.0/tp_atr=3.0",
    "desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×2.0・利確ATR×3.0）",
-   "score": 35.29,
-   "dsr": 0.18,
-   "pbo": 0.373,
+   "score": 34.99,
+   "dsr": 0.163,
+   "pbo": 0.365,
    "long": {
     "trades": 722,
-    "net": 42008,
-    "ret_pct": 21.0,
+    "net": 41027,
+    "ret_pct": 20.51,
     "win_rate": 41.6,
     "pf": 1.05,
     "max_dd_pct": 27.9,
@@ -150,7 +150,7 @@
    "key": "EURUSD|bollinger_reversion|f_vol=high,k=2.0,period=20|sl_atr=1.5/tp_atr=3.0",
    "desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×3.0）",
    "score": 31.13,
-   "dsr": 0.239,
+   "dsr": 0.231,
    "pbo": 0.262,
    "long": {
     "trades": 529,
@@ -179,12 +179,12 @@
    "key": "GBPJPY|ma_cross|f_dir=short,fast=10,slow=30|sl_atr=1.5/tp_atr=3.0/trail_atr=1.5",
    "desc": "移動平均クロス（fast=10 slow=30 f_dir=short／損切りATR×1.5・利確ATR×3.0・トレールATR×1.5）",
    "score": 28.53,
-   "dsr": 0.484,
+   "dsr": 0.473,
    "pbo": 0.179,
    "long": {
     "trades": 286,
-    "net": -14083,
-    "ret_pct": -7.04,
+    "net": -14051,
+    "ret_pct": -7.03,
     "win_rate": 35.0,
     "pf": 0.93,
     "max_dd_pct": 33.35,
@@ -207,8 +207,8 @@
    "key": "USDJPY|bollinger_reversion|f_vol=high,k=2.5,period=20|sl_atr=1.5/tp_atr=2.0",
    "desc": "ボリンジャー逆張り（period=20 k=2.5 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
    "score": 18.4,
-   "dsr": 0.309,
-   "pbo": 0.21,
+   "dsr": 0.3,
+   "pbo": 0.198,
    "long": {
     "trades": 252,
     "net": 15706,
@@ -220,7 +220,7 @@
    }
   }
  ],
- "run_count": 187,
+ "run_count": 188,
  "started": 1795082569,
  "total": {
   "trades": 91,
@@ -232,16 +232,16 @@
  },
  "research": {
   "trials": 1029,
-  "sr_var": 0.006822,
-  "sr_expected_max": 0.2695,
+  "sr_var": 0.006923,
+  "sr_expected_max": 0.2715,
   "pbo": {
-   "USDJPY": 0.21,
-   "EURJPY": 0.429,
+   "USDJPY": 0.198,
+   "EURJPY": 0.421,
    "GBPJPY": 0.179,
-   "AUDJPY": 0.5,
+   "AUDJPY": 0.512,
    "EURUSD": 0.262,
-   "GBPUSD": 0.512,
-   "AUDUSD": 0.373
+   "GBPUSD": 0.516,
+   "AUDUSD": 0.365
   },
   "pbo_max": 0.5,
   "long_min_pf": 1.0,

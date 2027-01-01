@@ -29014,5 +29014,129 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "RSI2押し目にtp4.0+trail2.0は両期間で悪化。RSI2の決済側調整は打ち止め。次はUSDJPY/EURJPYのペア別除外を診断。"
+ },
+ {
+  "id": 233,
+  "time": 1798791911,
+  "title": "BBスクイーズ 高ボラ限定",
+  "hypothesis": "スクイーズ後のブレイクは高ボラ局面でダマシが減ると考える",
+  "base": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "variant": {
+   "strat": "bb_squeeze",
+   "params": {
+    "period": 20,
+    "look": 120,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 2.0
+   }
+  },
+  "base_desc": "ボリンジャー・スクイーズ（period=20 look=120／損切りATR×1.5・利確ATR×2.0）",
+  "variant_desc": "ボリンジャー・スクイーズ（period=20 look=120 f_vol=high／損切りATR×1.5・利確ATR×2.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 829,
+     "net": -42658,
+     "win_rate": 41.1,
+     "pf": 0.95,
+     "avg_win": 2393,
+     "avg_loss": -1760,
+     "expectancy": -51,
+     "ret_pct_per_pair": -3.05
+    },
+    "test": {
+     "n": 363,
+     "net": -15807,
+     "win_rate": 41.0,
+     "pf": 0.96,
+     "avg_win": 2495,
+     "avg_loss": -1811,
+     "expectancy": -44,
+     "ret_pct_per_pair": -1.13
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 155,
+     "net": -57224,
+     "win_rate": 34.2,
+     "pf": 0.69,
+     "avg_win": 2391,
+     "avg_loss": -1803,
+     "expectancy": -369,
+     "ret_pct_per_pair": -4.09
+    },
+    "test": {
+     "n": 46,
+     "net": -16581,
+     "win_rate": 34.8,
+     "pf": 0.7,
+     "avg_win": 2408,
+     "avg_loss": -1837,
+     "expectancy": -360,
+     "ret_pct_per_pair": -1.18
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -1401,
+    "variant": -582
+   },
+   "EURJPY": {
+    "base": 5009,
+    "variant": -742
+   },
+   "GBPJPY": {
+    "base": -11240,
+    "variant": 1999
+   },
+   "AUDJPY": {
+    "base": 9611,
+    "variant": -8428
+   },
+   "EURUSD": {
+    "base": 2215,
+    "variant": 29
+   },
+   "GBPUSD": {
+    "base": -6654,
+    "variant": -2063
+   },
+   "AUDUSD": {
+    "base": -13347,
+    "variant": -6794
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 2.0}, \"params\": {\"f_vol\": \"high\", \"look\": 120, \"period\": 20}, \"strat\": \"bb_squeeze\"}, \"window\": 0}",
+  "verdict": "悪化",
+  "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
+  "adopted": false,
+  "lesson": "BBスクイーズの高ボラ限定は件数激減で両期間悪化(PF0.95→0.69)。スクイーズは低ボラ後のブレイクが本質で高ボラ絞りは逆効果。次はスクイーズのペア別除外かlook違いを診断。"
  }
 ]

@@ -1,5 +1,5 @@
 {
- "updated": 1798777485,
+ "updated": 1798791882,
  "started": 1796747070,
  "initial_balance": 200000,
  "balance": 199689,
@@ -61,7 +61,7 @@
   }
  ],
  "compare": {
-  "days": 23.5,
+  "days": 23.7,
   "core": {
    "n": 23,
    "net": -311,
