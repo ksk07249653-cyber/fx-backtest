@@ -29138,5 +29138,130 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "BBスクイーズの高ボラ限定は件数激減で両期間悪化(PF0.95→0.69)。スクイーズは低ボラ後のブレイクが本質で高ボラ絞りは逆効果。次はスクイーズのペア別除外かlook違いを診断。"
+ },
+ {
+  "id": 234,
+  "time": 1798806314,
+  "title": "ボリンジャー高ボラ period10",
+  "hypothesis": "period30は悪化だったので逆方向のperiod10で反応を速めたらどうか",
+  "base": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 20,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "bollinger_reversion",
+   "params": {
+    "period": 10,
+    "k": 2.0,
+    "f_vol": "high"
+   },
+   "exit": {
+    "sl_atr": 1.5,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "ボリンジャー逆張り（period=20 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×3.0）",
+  "variant_desc": "ボリンジャー逆張り（period=10 k=2.0 f_vol=high／損切りATR×1.5・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 2457,
+     "net": 249209,
+     "win_rate": 37.2,
+     "pf": 1.08,
+     "avg_win": 3670,
+     "avg_loss": -2016,
+     "expectancy": 101,
+     "ret_pct_per_pair": 17.8
+    },
+    "test": {
+     "n": 979,
+     "net": 160945,
+     "win_rate": 38.4,
+     "pf": 1.14,
+     "avg_win": 3541,
+     "avg_loss": -1941,
+     "expectancy": 164,
+     "ret_pct_per_pair": 11.5
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2517,
+     "net": 273099,
+     "win_rate": 38.7,
+     "pf": 1.09,
+     "avg_win": 3389,
+     "avg_loss": -1966,
+     "expectancy": 109,
+     "ret_pct_per_pair": 19.51
+    },
+    "test": {
+     "n": 1003,
+     "net": 174920,
+     "win_rate": 39.9,
+     "pf": 1.15,
+     "avg_win": 3414,
+     "avg_loss": -1975,
+     "expectancy": 174,
+     "ret_pct_per_pair": 12.49
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": 28379,
+    "variant": 66148
+   },
+   "EURJPY": {
+    "base": -15422,
+    "variant": -19487
+   },
+   "GBPJPY": {
+    "base": -2732,
+    "variant": -11080
+   },
+   "AUDJPY": {
+    "base": -31949,
+    "variant": -10937
+   },
+   "EURUSD": {
+    "base": 81381,
+    "variant": 54319
+   },
+   "GBPUSD": {
+    "base": 56295,
+    "variant": 83615
+   },
+   "AUDUSD": {
+    "base": 44993,
+    "variant": 12342
+   }
+  },
+  "pairs_improved": 3,
+  "pairs_counted": 7,
+  "window_days": 1019,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 20}, \"strat\": \"bollinger_reversion\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 1.5, \"tp_atr\": 3.0}, \"params\": {\"f_vol\": \"high\", \"k\": 2.0, \"period\": 10}, \"strat\": \"bollinger_reversion\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "合計では改善したが、改善したのは7ペア中3ペアだけ（5ペア以上が必要）。一部のペアの結果に頼った改善の可能性",
+  "adopted": false,
+  "lesson": "period10は合計では両期間微増だが改善ペアは3/7で判定保留。不採用。ボリンジャー高ボラのperiod調整は10/30とも打ち止め。次はペア別(AUDJPY/EURJPY)の除外診断や別手法の入口改良。"
  }
 ]
