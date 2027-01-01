@@ -29388,5 +29388,130 @@
   "verdict_reason": "学習期間・検証期間の両方で損益が悪化",
   "adopted": false,
   "lesson": "sl1.5/tp2.0は件数増で両期間悪化(検証-74k→-118k)。RSI2押し目の決済側調整は全て打ち止め。次は手法自体の入口(low/high閾値)かペア別(AUDUSDのみ好調)の診断。"
+ },
+ {
+  "id": 236,
+  "time": 1798835113,
+  "title": "RSI(2)押し目 閾値15/85",
+  "hypothesis": "入口をより極端にして質を上げる",
+  "base": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 20,
+    "high": 80
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "variant": {
+   "strat": "rsi2_pullback",
+   "params": {
+    "trend": 200,
+    "low": 15,
+    "high": 85
+   },
+   "exit": {
+    "sl_atr": 2.0,
+    "tp_atr": 3.0
+   }
+  },
+  "base_desc": "RSI(2)押し目（trend=200 low=20 high=80／損切りATR×2.0・利確ATR×3.0）",
+  "variant_desc": "RSI(2)押し目（trend=200 low=15 high=85／損切りATR×2.0・利確ATR×3.0）",
+  "pairs": [
+   "USDJPY",
+   "EURJPY",
+   "GBPJPY",
+   "AUDJPY",
+   "EURUSD",
+   "GBPUSD",
+   "AUDUSD"
+  ],
+  "result": {
+   "base": {
+    "train": {
+     "n": 3152,
+     "net": -1421,
+     "win_rate": 39.9,
+     "pf": 1.0,
+     "avg_win": 2869,
+     "avg_loss": -1909,
+     "expectancy": 0,
+     "ret_pct_per_pair": -0.1
+    },
+    "test": {
+     "n": 1351,
+     "net": -82729,
+     "win_rate": 38.3,
+     "pf": 0.94,
+     "avg_win": 2533,
+     "avg_loss": -1674,
+     "expectancy": -61,
+     "ret_pct_per_pair": -5.91
+    }
+   },
+   "variant": {
+    "train": {
+     "n": 2892,
+     "net": 5000,
+     "win_rate": 40.1,
+     "pf": 1.0,
+     "avg_win": 2971,
+     "avg_loss": -1984,
+     "expectancy": 2,
+     "ret_pct_per_pair": 0.36
+    },
+    "test": {
+     "n": 1228,
+     "net": -68137,
+     "win_rate": 39.0,
+     "pf": 0.95,
+     "avg_win": 2514,
+     "avg_loss": -1699,
+     "expectancy": -55,
+     "ret_pct_per_pair": -4.87
+    }
+   }
+  },
+  "per_pair_test": {
+   "USDJPY": {
+    "base": -31000,
+    "variant": -33617
+   },
+   "EURJPY": {
+    "base": -3275,
+    "variant": -4668
+   },
+   "GBPJPY": {
+    "base": -52213,
+    "variant": -37463
+   },
+   "AUDJPY": {
+    "base": -15877,
+    "variant": 4360
+   },
+   "EURUSD": {
+    "base": -22388,
+    "variant": -3680
+   },
+   "GBPUSD": {
+    "base": 129,
+    "variant": 5313
+   },
+   "AUDUSD": {
+    "base": 41895,
+    "variant": 1618
+   }
+  },
+  "pairs_improved": 4,
+  "pairs_counted": 7,
+  "window_days": 1020,
+  "signature": "{\"base\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"high\": 80, \"low\": 20, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"pairs\": [\"AUDJPY\", \"AUDUSD\", \"EURJPY\", \"EURUSD\", \"GBPJPY\", \"GBPUSD\", \"USDJPY\"], \"variant\": {\"exit\": {\"sl_atr\": 2.0, \"tp_atr\": 3.0}, \"params\": {\"high\": 85, \"low\": 15, \"trend\": 200}, \"strat\": \"rsi2_pullback\"}, \"window\": 0}",
+  "verdict": "判定保留",
+  "verdict_reason": "合計では改善したが、改善したのは7ペア中4ペアだけ（5ペア以上が必要）。一部のペアの結果に頼った改善の可能性",
+  "adopted": false,
+  "lesson": "RSI2押し目の閾値15/85は合計では両期間改善だが改善ペアは4/7で判定保留。不採用。AUDUSDだけ悪化(+41k→+1.6k)でペア依存。入口調整も打ち止め。次はbb_squeezeのlook違いかペア別診断。"
  }
 ]
